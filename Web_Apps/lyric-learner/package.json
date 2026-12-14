@@ -16,7 +16,8 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "postinstall": "node scripts/patch-react-scripts-wds5.js"
   },
   "eslintConfig": {
     "extends": [
@@ -35,5 +36,22 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "overrides": {
+    "cross-spawn": "7.1.2",
+    "picomatch": "2.3.2",
+    "underscore": "1.13.8",
+    "websocket-driver": "0.8.3",
+    "@tootallnate/once": "2.0.1",
+    "uuid": "11.1.1",
+    "postcss@8": "8.5.23",
+    "resolve-url-loader": "5.0.0",
+    "svgo": "2.8.4",
+    "serialize-javascript": "7.1.5",
+    "glob": "14.0.9",
+    "minimatch@9": "11.0.13",
+    "webpack-dev-server": "5.2.7",
+    "webpack-dev-middleware": "7.4.6",
+    "css-what": "8.1.0"
   }
 }
