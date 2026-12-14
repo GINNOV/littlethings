@@ -1004,7 +1004,6 @@
 		"@vscode/debugprotocol": "^1.68.0",
 		"await-notify": "^1.0.1",
 		"axios": "^1.20.0",
-		"extract-zip": "^2.0.1",
 		"glob": "^14.0.6",
 		"uae-dap": "^1.1.5",
 		"uuid": "^11.1.1",
@@ -1015,19 +1014,21 @@
 		"lru-cache": "10.4.3"
 	},
 	"overrides": {
-		"brace-expansion": "5.0.9",
+		"brace-expansion": "5.0.12",
 		"braces": "3.0.3",
 		"debug": "4.4.3",
 		"diff": "8.0.4",
-		"fast-uri": "3.1.5",
+		"fast-uri": "3.1.9",
 		"flatted": "3.4.2",
-		"follow-redirects": "1.16.0",
+		"follow-redirects": "1.16.3",
 		"form-data": "4.0.6",
-		"js-yaml": "4.3.0",
+		"js-yaml": "4.3.2",
 		"lodash": "4.18.0",
-		"minimatch": "10.2.6",
+		"minimatch": "11.0.13",
 		"picomatch": "2.3.2",
-		"serialize-javascript": "7.0.5",
-		"postcss": "8.5.23"
+		"serialize-javascript": "7.1.5",
+		"postcss": "8.5.23",
+		"terser": "5.51.4",
+		"glob": "$glob"
 	}
 }

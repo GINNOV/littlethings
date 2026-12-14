@@ -571,7 +571,7 @@
 		"eslint-plugin-jsdoc": "^48.0.6",
 		"eslint-plugin-prefer-arrow": "^1.2.3",
 		"fork-ts-checker-webpack-plugin": "^9.0.2",
-		"glob": "^8.1.0",
+		"glob": "^14.0.6",
 		"markdown-to-jsx": "^7.4.1",
 		"mocha": "^10.2.0",
 		"preact": "^10.19.3",
@@ -613,12 +613,17 @@
 		"debug": "4.4.3",
 		"diff": "8.0.4",
 		"flatted": "3.4.2",
-		"js-yaml": "4.3.0",
-		"minimatch": "10.2.6",
+		"js-yaml": "4.3.2",
+		"minimatch": "11.0.13",
 		"picomatch": "2.3.2",
 		"postcss": "8.5.23",
-		"serialize-javascript": "7.0.5",
-		"fast-uri": "3.1.5",
-		"brace-expansion": "5.0.9"
+		"serialize-javascript": "7.1.5",
+		"fast-uri": "3.1.9",
+		"brace-expansion": "5.0.12",
+		"source-map-js": "1.2.4",
+		"browserslist": "4.29.6",
+		"baseline-browser-mapping": "2.11.44",
+		"unzipper": "0.12.5",
+		"glob": "$glob"
 	}
 }
