@@ -2,7 +2,7 @@
 name = "amila-fine-tuning"
 version = "0.1.0"
 description = "MLX-LM fine-tuning pipeline for the Antigravity Amiga 68k model."
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "amitools>=0.8.1",
     "google-genai>=0.1.0",
