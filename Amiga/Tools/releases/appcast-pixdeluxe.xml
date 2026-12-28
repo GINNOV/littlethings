@@ -1,7 +1,35 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
   <channel>
     <title>PixDeluxe Changelog</title>
+    <item>
+      <title>Version 1.1 (Build 113)</title>
+      <description><![CDATA[
+<h4>Added</h4>
+<ul>
+    <li>Migrated IFF/ILBM/PBM decoding to the shared, sanitizer-verified <code>swiftlibIFF</code> 1.0.0 SwiftPM package (<code>CSafeIFF</code> + <code>SwiftLibIFF</code>).</li>
+    <li>Restored <strong>Utilities → Generate and Copy Hexdump</strong> (<code>Cmd+Shift+H</code>) with decoded chunky pixel output.</li>
+    <li>Added save location prompt (<code>NSSavePanel</code>) for single-file <strong>Convert to IFF…</strong> and overlap protection for batch conversions.</li>
+    <li>Added multi-color PNG/JPEG round-trip pixel assertions, metadata/Hexdump tests, and malformed IFF rejection coverage.</li>
+</ul>
+<h4>Changed</h4>
+<ul>
+    <li>Reworked Image Browser scanning and thumbnail generation off the main thread with cancellation, batched updates, and downsampled thumbnails.</li>
+    <li>Replaced per-pixel <code>NSColor</code> allocations and <code>pow</code> math in <code>ImageConverter</code> with value-type RGB quantization and ImageIO off-main-thread loading.</li>
+    <li>Updated Export to default to the opened document's filename and present alerts on write failures.</li>
+    <li>Tightened sandbox entitlements (removed unused Pictures and Downloads permissions) and removed legacy arm64-only <code>libCILBM.a</code> and unused C/Swift decoder code.</li>
+    <li>Hardened Sparkle signing (<code>--ed-key-file -</code> via stdin), live <code>canCheckForUpdates</code> menu state, and universal DMG packaging.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+    <li>Fixed per-scanline HAM hold reset, premultiplied transparent RGB zeroing, CMAP-less grayscale decoding, and odd-width PBM row padding via <code>swiftlibIFF</code> 1.0.0.</li>
+    <li>Fixed byte-swapped <code>pageDimensions</code> and verbatim <code>CAMG</code> <code>viewportMode</code> metadata reporting.</li>
+    <li>Fixed Swift undefined-behavior dangling pointers and empty-image edge cases in <code>ImageConverter.quantize</code>.</li>
+    <li>Fixed Image Browser launch/dock reopen when zero or multiple documents are open, real document file URL propagation for <strong>Copy File Path</strong>, Batch Conversion dialog Auto Layout &amp; scrollable summaries, Image Details sheet close action, distinct toolbar icons, and <code>AboutView</code> links/typos.</li>
+</ul>]]></description>
+      <pubDate>Mon, 28 Dec 2026 20:14:12 +0100</pubDate>
+      <enclosure url="https://github.com/GINNOV/PixDeluxe/releases/download/v1.1.113/PixDeluxe-1.1_113.zip" sparkle:version="113" sparkle:shortVersionString="1.1" length="5988953" type="application/octet-stream" sparkle:edSignature="6TvT0CmjFY8A4sKdraSrelzTRLcb5YurJ+uQNX6ebIIM8RoNuUwd+FUCEf1UIOf12SV0VLLMqLoFsoY/wU+aCg==" />
+    </item>
     <item>
       <title>Version 1.0</title>
       <description><![CDATA[
