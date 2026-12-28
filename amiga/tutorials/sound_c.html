@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/littlethings/common/style.css?v=1791476490" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798474265" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -269,7 +269,7 @@
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run --rm -v <span style="color:#66d9ef">$(</span>pwd<span style="color:#66d9ef">)</span>:/work -w /work sebastianbergmann/amitools:latest vamos button_sound
 </span></span></code></pre></div><hr>
 <h2 id="creating-an-adf-floppy-disk-image-with-send2adf">Creating an ADF Floppy Disk Image with <code>send2adf</code></h2>
-<p>To test your compiled binary on hardware or in emulators as a bootable floppy disk image (<code>.adf</code>), you can package your executable and sound sample using the repository&rsquo;s <a href="https://github.com/GINNOV/littlethings/tree/main/Amiga/Tools/send2adf"><code>send2adf</code></a> tool:</p>
+<p>To test your compiled binary on hardware or in emulators as a bootable floppy disk image (<code>.adf</code>), you can package your executable and sound sample using the standalone <a href="https://github.com/GINNOV/send2adf"><code>send2adf</code></a> tool:</p>
 <h3 id="1-packaging-files-into-an-adf-disk-image">1. Packaging Files into an <code>.adf</code> Disk Image</h3>
 <p>Run <code>send2adf</code> in Terminal to build an 880 KiB Amiga disk file containing <code>button_sound</code> and <code>sound.8svx</code>:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>send2adf -o disk.adf -N SoundDemo -B 1.3 button_sound sound.8svx
