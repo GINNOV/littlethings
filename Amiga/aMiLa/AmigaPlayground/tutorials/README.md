@@ -1,5 +1,7 @@
 # Amiga Playground Tutorials
 
+> **Legacy mirror:** Canonical tutorials now live at [GINNOV/AmigaPlayground/tree/master/tutorials](https://github.com/GINNOV/AmigaPlayground/tree/master/tutorials). This folder remains in `GINNOV/littlethings` as a read-only runtime mirror for Amiga Playground Build 43 and earlier.
+
 These files are **ready-to-assemble** sources for Amiga Playground.
 They are fetched from this folder on app launch and cached locally.
 

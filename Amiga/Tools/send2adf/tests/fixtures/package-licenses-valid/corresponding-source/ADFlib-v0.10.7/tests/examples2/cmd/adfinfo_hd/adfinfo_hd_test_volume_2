@@ -1,7 +1,0 @@
-cmd(){
-    ${adfinfo} "$dumpFile" 2
-}
-
-comment(){
-    echo "Volume 2"
-}

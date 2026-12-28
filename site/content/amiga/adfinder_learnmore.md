@@ -14,7 +14,7 @@ temporarily paused while new packages are rebuilt with verified dependency
 provenance, approved notices, and complete corresponding source. No release
 version or download URL is announced until those exact bytes pass the hosted
 arm64 and x86_64 release gates. The
-[release history](https://github.com/GINNOV/littlethings/blob/master/Amiga/Tools/ADFinder/CHANGELOG.md)
+[release history](https://github.com/GINNOV/ADFinder/blob/master/CHANGELOG.md)
 remains available.
 
 <div class="slideshow-container" data-source="../images/slideshow/adfinder">

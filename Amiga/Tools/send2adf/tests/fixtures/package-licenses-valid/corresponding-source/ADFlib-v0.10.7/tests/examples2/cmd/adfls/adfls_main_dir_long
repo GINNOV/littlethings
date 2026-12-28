@@ -1,7 +1,0 @@
-cmd(){
-    ${adfls} -p 0 -l "$dumpFile"
-}
-
-comment(){
-    echo "List main directory (long)"
-}
