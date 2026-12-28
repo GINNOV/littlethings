@@ -2,6 +2,14 @@
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
   <channel>
     <title>AuDeluxe Changelog</title>
+    <item><title>Version 1.9</title><description><![CDATA[
+<h4>Tools menu and WAV conversion</h4>
+<ul>
+    <li>Added a Tools menu with Convert to WAV… (⌘E) to export any tracker module offline to WAV without interrupting playback.</li>
+    <li>Added persisted WAV export settings (sample rate, bit depth, channels, stereo separation, interpolation, and extra loops) in Settings → Export and the converter sheet.</li>
+    <li>Added live conversion progress, cancellation, and Reveal in Finder after export.</li>
+</ul>
+]]></description><pubDate>Mon, 28 Dec 2026 19:59:00 +0100</pubDate><enclosure url="https://github.com/GINNOV/AuDeluxe/releases/download/v1.9.84/AuDeluxe-1.9_84.zip" sparkle:version="84" sparkle:shortVersionString="1.9" length="11991842" type="application/octet-stream" sparkle:edSignature="jaZ20QZSAKjJdbJOdRkKdNeSVAFVyQnNfC5jRmX1JBaDKol7J9SH7BbaBR+uS1yhsOVbtYRJEx2eslrU0xI0CA==" /></item>
     <item><title>Version 1.8.1</title><description><![CDATA[
 <h4>Stability, audio engine, and macOS hardening</h4>
 <ul>
