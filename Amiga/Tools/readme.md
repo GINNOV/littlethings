@@ -21,9 +21,9 @@ Live interactive showcases, details, and video demos live on the **[Amiga Dev Hu
 
 ---
 
-## 📦 Update Bridges & Temporary Releases
+## 📦 Update Bridges
 
-Sparkle `appcast-*.xml` bridge feeds and temporary `.dmg` / `.zip` installers remain in [`./releases/`](./releases/) until the initial GitHub Releases are uploaded to each standalone repository:
+Sparkle `appcast-*.xml` bridge feeds remain in [`./releases/`](./releases/) pointing directly to each standalone repository's GitHub Releases:
 
 👉 **[Browse Releases & Bridge Feeds](./releases/readme.md)**
 

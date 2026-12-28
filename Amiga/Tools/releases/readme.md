@@ -3,7 +3,7 @@
 All Amiga tools have moved into their own standalone GitHub repositories under [`GINNOV`](https://github.com/GINNOV).
 
 > [!NOTE]
-> The 10 current `.dmg` / `.zip` binaries in this folder remain **temporarily** as bridge assets so existing Sparkle `SUFeedURL` feeds and website download links continue returning HTTP 200 until the initial GitHub Releases are uploaded to each standalone repository. Once migrated, those binaries will be removed and the `appcast-*.xml` bridge feeds here will point directly to each standalone repo's GitHub Releases.
+> All release binaries are now hosted on each standalone repository's GitHub Releases. The `appcast-*.xml` bridge feeds and `changelogs.html` remain here so existing Sparkle `SUFeedURL` installations seamlessly receive updates directly from each standalone repository.
 
 ## Standalone Repositories
 

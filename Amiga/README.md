@@ -28,7 +28,7 @@ Each Amiga project now lives in its own repository under [`GINNOV`](https://gith
 
 | Folder | Purpose |
 | --- | --- |
-| [`Tools/releases/`](Tools/releases/) | Sparkle `appcast-*.xml` bridge feeds, `changelogs.html`, and temporary release binaries pending migration to each standalone repo's GitHub Releases. |
+| [`Tools/releases/`](Tools/releases/) | Sparkle `appcast-*.xml` bridge feeds (pointing to each standalone repo's GitHub Releases) and legacy `changelogs.html`. |
 | [`aMiLa/AmigaPlayground/tutorials/`](aMiLa/AmigaPlayground/tutorials/) | Legacy read-only tutorial mirror for Amiga Playground Build 43 and earlier. |
 | [`setup_env/`](setup_env/) | Shared Amiga environment setup scripts. |
 | `docker_toolchain.sh` | Helper script for the Amiga Docker toolchain. |
