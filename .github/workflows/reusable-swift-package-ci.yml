@@ -1,0 +1,67 @@
+# Reusable GitHub Actions workflow for standalone Amiga Swift Packages.
+
+name: Reusable Swift Package CI
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        description: GitHub-hosted runner label
+        required: false
+        default: macos-15
+        type: string
+      pre_test_script:
+        description: Optional repository-relative shell script to run before swift test (e.g. Tests/run_c_safety_tests.sh)
+        required: false
+        default: ""
+        type: string
+      run_tests:
+        description: Run swift test
+        required: false
+        default: true
+        type: boolean
+      build_universal_release:
+        description: Build universal macOS release binary (arm64 + x86_64)
+        required: false
+        default: true
+        type: boolean
+      timeout_minutes:
+        description: Job timeout in minutes
+        required: false
+        default: 20
+        type: number
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: ${{ inputs.timeout_minutes }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Run pre-test script
+        if: inputs.pre_test_script != ''
+        shell: bash
+        env:
+          PRE_TEST_SCRIPT: ${{ inputs.pre_test_script }}
+        run: |
+          set -euo pipefail
+          if [[ "$PRE_TEST_SCRIPT" == /* || "$PRE_TEST_SCRIPT" == *".."* ]]; then
+            echo "::error::Invalid pre_test_script path: $PRE_TEST_SCRIPT"
+            exit 1
+          fi
+          bash "$PRE_TEST_SCRIPT"
+
+      - name: Run Swift test suite
+        if: inputs.run_tests
+        run: swift test
+
+      - name: Build universal release
+        if: inputs.build_universal_release
+        run: swift build -c release --arch arm64 --arch x86_64

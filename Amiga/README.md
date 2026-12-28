@@ -33,6 +33,17 @@ Each Amiga project now lives in its own repository under [`GINNOV`](https://gith
 | [`setup_env/`](setup_env/) | Shared Amiga environment setup scripts. |
 | `docker_toolchain.sh` | Helper script for the Amiga Docker toolchain. |
 | `vamiga_upgrade.md` | Notes on vAmiga integration upgrades. |
+| [`.github/workflows/`](../.github/workflows/) | Shared reusable GitHub Actions workflows for standalone Amiga repositories. |
+
+## Shared CI Workflows
+
+Standalone Amiga repositories run independently on GitHub Actions while reusing shared workflow templates hosted here:
+
+- [`reusable-macos-xcode-ci.yml`](../.github/workflows/reusable-macos-xcode-ci.yml) — Runs Debug builds/tests and verifies Universal (`arm64` + `x86_64`) Release builds for macOS Xcode apps.
+- [`reusable-macos-dmg-release.yml`](../.github/workflows/reusable-macos-dmg-release.yml) — Builds and packages native macOS Xcode apps via `distribution/build_and_package.sh`, uploads `.dmg` (and optional Sparkle `.zip`) artifacts, and optionally publishes a GitHub Release (`v<version>.<build>`).
+- [`reusable-swift-package-ci.yml`](../.github/workflows/reusable-swift-package-ci.yml) — Runs optional C safety tests, `swift test`, and universal (`arm64` + `x86_64`) release builds for Swift Packages.
+
+Repositories with specialized pipelines (such as `ADFinder`'s dual-arch offline `adflib` verification and `send2adf`'s cross-platform CMake triplet builds) keep their custom workflows locally.
 
 ## Website
 

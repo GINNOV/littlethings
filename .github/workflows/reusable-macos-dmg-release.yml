@@ -1,0 +1,236 @@
+# Reusable GitHub Actions workflow for standalone Amiga macOS apps packaged via
+# distribution/build_and_package.sh.
+#
+# Callers control permissions explicitly:
+#   - CI validation only (publish_release: false): permissions: { contents: read }
+#   - Release publishing (publish_release: true):  permissions: { contents: write }
+
+name: Reusable macOS DMG Build and Release
+
+on:
+  workflow_call:
+    inputs:
+      app_name:
+        description: Application bundle and DMG filename prefix (e.g. IFFViewer, PixDeluxe)
+        required: true
+        type: string
+      project:
+        description: Xcode project path relative to repository root (e.g. IFFViewer.xcodeproj)
+        required: true
+        type: string
+      scheme:
+        description: Xcode scheme to build (e.g. "IFFViewer - Release")
+        required: true
+        type: string
+      configuration:
+        description: Xcode build configuration
+        required: false
+        default: Release
+        type: string
+      runner:
+        description: GitHub-hosted macOS runner label
+        required: false
+        default: macos-15
+        type: string
+      min_xcode_major:
+        description: Minimum required Xcode major version
+        required: false
+        default: 16
+        type: number
+      distribution_dir:
+        description: Directory containing build_and_package.sh and gendmg.sh
+        required: false
+        default: distribution
+        type: string
+      dist_dir:
+        description: Output directory where build_and_package.sh writes DMG/ZIP files
+        required: false
+        default: dist
+        type: string
+      include_zip:
+        description: Also collect and attach matching Sparkle ZIP artifact if produced
+        required: false
+        default: false
+        type: boolean
+      publish_release:
+        description: Publish produced artifacts to a GitHub Release tagged v<version>.<build>
+        required: false
+        default: false
+        type: boolean
+      upload_artifact:
+        description: Upload packaged DMG/ZIP files as workflow artifacts
+        required: false
+        default: true
+        type: boolean
+      artifact_retention_days:
+        description: Retention period in days for uploaded workflow artifacts
+        required: false
+        default: 7
+        type: number
+    secrets:
+      SPARKLE_PRIVATE_KEY:
+        description: Optional base64 Sparkle EdDSA private key for signing update ZIPs
+        required: false
+      SPARKLE_PUBLIC_KEY:
+        description: Optional base64 Sparkle EdDSA public key for verification
+        required: false
+
+jobs:
+  build-and-package:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install create-dmg
+        run: brew install create-dmg
+
+      - name: Select Xcode version
+        shell: bash
+        env:
+          MIN_XCODE_MAJOR: ${{ inputs.min_xcode_major }}
+        run: |
+          set -euo pipefail
+          echo "Default Xcode version:"
+          xcodebuild -version
+          echo "Available Xcode installations:"
+          ls -d /Applications/Xcode*.app
+
+          current_major="$(xcodebuild -version | awk '/Xcode/ {print $2}' | cut -d. -f1)"
+          if [ "$current_major" -lt "$MIN_XCODE_MAJOR" ]; then
+            for candidate in $(ls -d /Applications/Xcode*.app | sort -rV); do
+              sudo xcode-select -s "${candidate}/Contents/Developer"
+              current_major="$(xcodebuild -version | awk '/Xcode/ {print $2}' | cut -d. -f1)"
+              if [ "$current_major" -ge "$MIN_XCODE_MAJOR" ]; then
+                echo "Selected ${candidate}"
+                break
+              fi
+            done
+          fi
+
+          echo "Active Xcode version:"
+          xcodebuild -version
+          if [ "$current_major" -lt "$MIN_XCODE_MAJOR" ]; then
+            echo "::error::Failed to select Xcode >= ${MIN_XCODE_MAJOR}. Active version is ${current_major}."
+            exit 1
+          fi
+
+      - name: Build .app and package DMG
+        id: build_step
+        shell: bash
+        env:
+          APP_NAME: ${{ inputs.app_name }}
+          PROJECT_PATH: ${{ inputs.project }}
+          SCHEME: ${{ inputs.scheme }}
+          CONFIGURATION: ${{ inputs.configuration }}
+          DISTRIBUTION_DIR: ${{ inputs.distribution_dir }}
+          DIST_DIR: ${{ inputs.dist_dir }}
+          INCLUDE_ZIP: ${{ inputs.include_zip }}
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+          SPARKLE_PUBLIC_KEY: ${{ secrets.SPARKLE_PUBLIC_KEY }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$DISTRIBUTION_DIR" == /* || "$DISTRIBUTION_DIR" == *".."* ]]; then
+            echo "::error::Invalid distribution_dir: $DISTRIBUTION_DIR"
+            exit 1
+          fi
+          if [[ "$DIST_DIR" == /* || "$DIST_DIR" == *".."* ]]; then
+            echo "::error::Invalid dist_dir: $DIST_DIR"
+            exit 1
+          fi
+          if [[ "$PROJECT_PATH" == /* || "$PROJECT_PATH" == *".."* ]]; then
+            echo "::error::Invalid project path: $PROJECT_PATH"
+            exit 1
+          fi
+
+          abs_project="${GITHUB_WORKSPACE}/${PROJECT_PATH}"
+          chmod +x "${DISTRIBUTION_DIR}/build_and_package.sh"
+          if [ -f "${DISTRIBUTION_DIR}/gendmg.sh" ]; then
+            chmod +x "${DISTRIBUTION_DIR}/gendmg.sh"
+          fi
+
+          (
+            cd "$DISTRIBUTION_DIR"
+            ./build_and_package.sh \
+              --project "$abs_project" \
+              --scheme "$SCHEME" \
+              --configuration "$CONFIGURATION"
+          )
+
+          dmg_file="$(find "$DIST_DIR" -name "${APP_NAME}-*_*.dmg" -type f -print0 | xargs -0 ls -t | head -n1 || true)"
+          if [ -z "$dmg_file" ]; then
+            echo "::error::Could not find created DMG matching ${APP_NAME}-*_*.dmg in ${DIST_DIR}/."
+            exit 1
+          fi
+
+          zip_file=""
+          if [ "$INCLUDE_ZIP" = "true" ]; then
+            zip_file="$(find "$DIST_DIR" -name "${APP_NAME}-*_*.zip" -type f -print0 | xargs -0 ls -t | head -n1 || true)"
+          fi
+
+          base_name="$(basename "$dmg_file" .dmg)"
+          version_build="${base_name#${APP_NAME}-}"
+          version="${version_build%_*}"
+          build_number="${version_build##*_}"
+          if [ -z "$version" ] || [ -z "$build_number" ] || [ "$version" = "$version_build" ]; then
+            echo "::error::Could not parse version and build number from DMG filename: $(basename "$dmg_file")"
+            exit 1
+          fi
+
+          tag="v${version}.${build_number}"
+          echo "Found DMG: ${dmg_file} (version=${version}, build=${build_number}, tag=${tag})"
+          if [ -n "$zip_file" ]; then
+            echo "Found ZIP: ${zip_file}"
+          fi
+
+          {
+            echo "dmg_file=${dmg_file}"
+            echo "zip_file=${zip_file}"
+            echo "version=${version}"
+            echo "build_number=${build_number}"
+            echo "tag=${tag}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload packaged artifacts
+        if: inputs.upload_artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.app_name }}-${{ steps.build_step.outputs.version }}_${{ steps.build_step.outputs.build_number }}
+          path: |
+            ${{ steps.build_step.outputs.dmg_file }}
+            ${{ steps.build_step.outputs.zip_file }}
+          retention-days: ${{ inputs.artifact_retention_days }}
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: inputs.publish_release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_NAME: ${{ inputs.app_name }}
+          TAG: ${{ steps.build_step.outputs.tag }}
+          VERSION: ${{ steps.build_step.outputs.version }}
+          BUILD_NUMBER: ${{ steps.build_step.outputs.build_number }}
+          DMG_FILE: ${{ steps.build_step.outputs.dmg_file }}
+          ZIP_FILE: ${{ steps.build_step.outputs.zip_file }}
+        run: |
+          set -euo pipefail
+
+          assets=("$DMG_FILE")
+          if [ -n "$ZIP_FILE" ] && [ -f "$ZIP_FILE" ]; then
+            assets+=("$ZIP_FILE")
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release ${TAG} already exists; uploading updated assets..."
+            gh release upload "$TAG" "${assets[@]}" --clobber
+          else
+            echo "Creating release ${TAG}..."
+            gh release create "$TAG" "${assets[@]}" \
+              --title "${APP_NAME} ${VERSION} (Build ${BUILD_NUMBER})" \
+              --generate-notes
+          fi

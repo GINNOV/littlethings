@@ -1,0 +1,134 @@
+# Reusable GitHub Actions CI workflow for standalone Amiga macOS Xcode apps.
+# Runs on GitHub-hosted macOS runners to validate Debug builds/tests and
+# verify Universal (arm64 + x86_64) Release builds.
+
+name: Reusable macOS Xcode CI
+
+on:
+  workflow_call:
+    inputs:
+      project:
+        description: Xcode project path relative to repository root (e.g. PixDeluxe.xcodeproj)
+        required: true
+        type: string
+      debug_scheme:
+        description: Xcode scheme for Debug build and optional tests (e.g. PixDeluxe)
+        required: true
+        type: string
+      release_scheme:
+        description: Xcode scheme for Universal Release build (e.g. "PixDeluxe - Release")
+        required: false
+        default: ""
+        type: string
+      run_tests:
+        description: Run xcodebuild test instead of xcodebuild build for the Debug scheme
+        required: false
+        default: false
+        type: boolean
+      verify_universal_binaries:
+        description: Newline-separated paths relative to DerivedData/Build/Products/Release to verify with lipo (arm64 + x86_64)
+        required: false
+        default: ""
+        type: string
+      runner:
+        description: GitHub-hosted macOS runner label
+        required: false
+        default: macos-15
+        type: string
+      timeout_minutes:
+        description: Job timeout in minutes
+        required: false
+        default: 25
+        type: number
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: ${{ inputs.timeout_minutes }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build Debug (and run tests if enabled)
+        shell: bash
+        env:
+          PROJECT_PATH: ${{ inputs.project }}
+          DEBUG_SCHEME: ${{ inputs.debug_scheme }}
+          RUN_TESTS: ${{ inputs.run_tests }}
+        run: |
+          set -euo pipefail
+          if [[ "$PROJECT_PATH" == /* || "$PROJECT_PATH" == *".."* ]]; then
+            echo "::error::Invalid project path: $PROJECT_PATH"
+            exit 1
+          fi
+
+          action="build"
+          if [ "$RUN_TESTS" = "true" ]; then
+            action="test"
+          fi
+
+          xcodebuild "$action" \
+            -project "$PROJECT_PATH" \
+            -scheme "$DEBUG_SCHEME" \
+            -configuration Debug \
+            -destination 'platform=macOS' \
+            -derivedDataPath "${RUNNER_TEMP}/DerivedData" \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            DEVELOPMENT_TEAM=""
+
+      - name: Build Universal Release (arm64 + x86_64)
+        if: inputs.release_scheme != ''
+        shell: bash
+        env:
+          PROJECT_PATH: ${{ inputs.project }}
+          RELEASE_SCHEME: ${{ inputs.release_scheme }}
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project "$PROJECT_PATH" \
+            -scheme "$RELEASE_SCHEME" \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -derivedDataPath "${RUNNER_TEMP}/DerivedData" \
+            ARCHS="arm64 x86_64" \
+            ONLY_ACTIVE_ARCH=NO \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            DEVELOPMENT_TEAM=""
+
+      - name: Verify Universal Binaries (arm64 + x86_64)
+        if: inputs.release_scheme != '' && inputs.verify_universal_binaries != ''
+        shell: bash
+        env:
+          VERIFY_BINARIES: ${{ inputs.verify_universal_binaries }}
+        run: |
+          set -euo pipefail
+          products_dir="${RUNNER_TEMP}/DerivedData/Build/Products/Release"
+          while IFS= read -r rel_path; do
+            rel_path="$(printf '%s' "$rel_path" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+            [ -z "$rel_path" ] && continue
+            if [[ "$rel_path" == /* || "$rel_path" == *".."* ]]; then
+              echo "::error::Invalid binary path: $rel_path"
+              exit 1
+            fi
+            bin="${products_dir}/${rel_path}"
+            if [ ! -f "$bin" ]; then
+              echo "::error::Missing expected binary: ${bin}"
+              exit 1
+            fi
+            archs_out="$(lipo -archs "$bin")"
+            echo "${rel_path}: ${archs_out}"
+            echo "$archs_out" | grep -qw arm64
+            echo "$archs_out" | grep -qw x86_64
+          done <<< "$VERIFY_BINARIES"
