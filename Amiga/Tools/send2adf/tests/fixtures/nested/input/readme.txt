@@ -1,1 +1,0 @@
-Nested fixture root payload.

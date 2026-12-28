@@ -2,32 +2,42 @@
 
 # Amiga
 
-If it were not for the Commodore Amiga, I would have never started the career that shaped my future and self-growth. Decades later, this folder is where I collect the tools, source archives, tutorials, and notes from that flashback journey.
+If it were not for the Commodore Amiga, I would have never started the career that shaped my future and self-growth. Decades later, this is where I collect the tools, source archives, tutorials, and notes from that flashback journey.
 
-The friendlier website version is here: <https://ginnov.github.io/littlethings/>.
+The friendlier website version is here: <https://ginnov.github.io/littlethings/amiga/index.html>.
 
-## Start Here
+## Standalone Repositories
+
+Each Amiga project now lives in its own repository under [`GINNOV`](https://github.com/GINNOV):
+
+| Repository | Purpose |
+| --- | --- |
+| [GINNOV/ADFinder](https://github.com/GINNOV/ADFinder) | Native macOS ADF and HDF disk image manager (built on ADFlib). |
+| [GINNOV/AmigaLoginScreen](https://github.com/GINNOV/AmigaLoginScreen) | macOS droplet & CLI utility to set classic Kickstart boot screens as wallpaper/lock screen. |
+| [GINNOV/AmigaPlayground](https://github.com/GINNOV/AmigaPlayground) | Native macOS 68k assembly IDE with local MLX AI assistant, compiler, and emulator integration. |
+| [GINNOV/AmigaROMExplorer](https://github.com/GINNOV/AmigaROMExplorer) | Native macOS Amiga Kickstart ROM and firmware atlas with local ROM matching. |
+| [GINNOV/AuDeluxe](https://github.com/GINNOV/AuDeluxe) | Native macOS player & QuickLook preview for Amiga audio formats via OpenMPT. |
+| [GINNOV/IFFViewer](https://github.com/GINNOV/IFFViewer) | Modern macOS QuickLook preview extension for Amiga IFF images in Finder. |
+| [GINNOV/PixDeluxe](https://github.com/GINNOV/PixDeluxe) | Native macOS IFF image manager, format inspector, and PNG batch converter. |
+| [GINNOV/send2adf](https://github.com/GINNOV/send2adf) | Lightweight C CLI tool to package files and directories into bootable ADFs. |
+| [GINNOV/aMiLa](https://github.com/GINNOV/aMiLa) | Amiga 68k AI fine-tuning suite, dataset corpus, and vAmigaWeb MCP server. |
+| [GINNOV/amiga-tutorials](https://github.com/GINNOV/amiga-tutorials) | Amiga 68k assembly tutorials, *Total Amiga Assembler* archive, and starter project. |
+| [GINNOV/swiftlibIFF](https://github.com/GINNOV/swiftlibIFF) | Swift Package wrapper setup for `libiff` and `libilbm` on macOS. |
+
+## What Remains Here
 
 | Folder | Purpose |
 | --- | --- |
-| `Tools/` | macOS and Amiga utilities, plus release builds when available. |
-| `aMiLa/amiga_sources/` | LLM-oriented Amiga source corpus. Start with `aMiLa/amiga_sources/README.md` and `_catalog/` for the index. |
-| `aMiLa/fine_tuning/fused_model/` | Fine-tuned Antigravity Amiga 68k model output and [model card](aMiLa/fine_tuning/fused_model/README.md). |
-| `Tutorials/` | Notes and walkthroughs from experiments and learning sessions. |
-| `setup_env/` | Environment setup material used by some Amiga workflows. |
-
-## What To Expect
-
-- `Tools/` is the best starting point if you want to run something.
-- `aMiLa/amiga_sources/` is the organized source corpus for LLM learning and fine-tuning. The catalog in `aMiLa/amiga_sources/_catalog/` classifies projects by learning value, category, and proposed future location.
-- The fine-tuned model is documented in the [Antigravity Amiga 68k model card](aMiLa/fine_tuning/fused_model/README.md).
-- Large manuals, PDFs, generated artifacts, model files, and media should stay out of normal Git history and use Git LFS when they need to be tracked.
-- Some tools are tested in FS-UAE, vAmiga, or on an Amiga 1200, but coverage varies by project.
+| [`Tools/releases/`](Tools/releases/) | Sparkle `appcast-*.xml` bridge feeds, `changelogs.html`, and temporary release binaries pending migration to each standalone repo's GitHub Releases. |
+| [`aMiLa/AmigaPlayground/tutorials/`](aMiLa/AmigaPlayground/tutorials/) | Legacy read-only tutorial mirror for Amiga Playground Build 43 and earlier. |
+| [`setup_env/`](setup_env/) | Shared Amiga environment setup scripts. |
+| `docker_toolchain.sh` | Helper script for the Amiga Docker toolchain. |
+| `vamiga_upgrade.md` | Notes on vAmiga integration upgrades. |
 
 ## Website
 
 The website collects the public-facing list of tools, tutorials, and things learned along the way:
 
-<https://ginnov.github.io/littlethings/>
+<https://ginnov.github.io/littlethings/amiga/index.html>
 
 Reach out if you have questions or cool things to share.

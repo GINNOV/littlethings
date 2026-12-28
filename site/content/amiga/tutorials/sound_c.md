@@ -217,7 +217,7 @@ docker run --rm -v $(pwd):/work -w /work sebastianbergmann/amitools:latest vamos
 
 ## Creating an ADF Floppy Disk Image with `send2adf`
 
-To test your compiled binary on hardware or in emulators as a bootable floppy disk image (`.adf`), you can package your executable and sound sample using the repository's [`send2adf`](https://github.com/GINNOV/littlethings/tree/main/Amiga/Tools/send2adf) tool:
+To test your compiled binary on hardware or in emulators as a bootable floppy disk image (`.adf`), you can package your executable and sound sample using the standalone [`send2adf`](https://github.com/GINNOV/send2adf) tool:
 
 ### 1. Packaging Files into an `.adf` Disk Image
 Run `send2adf` in Terminal to build an 880 KiB Amiga disk file containing `button_sound` and `sound.8svx`:
