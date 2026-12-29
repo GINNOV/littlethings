@@ -90,10 +90,47 @@ Every edit in the **ROM Workshop** happens non-destructively in memory with full
 
 Amiga ROM Explorer works 100% offline using its shipped 148-profile research cache. To generate deeper AI notes for uncached or custom ROMs:
 
-1. Install [Ollama](https://ollama.com/download) and pull a model (e.g., `ollama pull llama3.2`).
+1. Install [Ollama](https://ollama.com/download) and pull a compact model (e.g., `ollama pull qwen2.5:1.5b` — ~986 MB; or `gemma3:1b` at ~815 MB for minimal disk footprint).
 2. Enable **LLM sub-agents** in **Settings** and click **Test Ollama Connection** — installed models populate automatically in the model picker.
 3. For on-disk ROMs, prompts are grounded in verified binary telemetry (header, checksum status, and actual `$4AFC` Resident modules).
 4. Use **Re-research with Ollama** per ROM or **Refresh Missing Research** / **Cancel** in the sidebar.
+
+---
+
+## 7. Built-In MCP Server (Claude, Cursor, Codex & Antigravity)
+
+When you prefer an external AI agent instead of running Ollama locally, **Amiga ROM Explorer** ships with a headless stdio MCP server (`--mcp-server`) — zero Dock icon, zero background daemon.
+
+Open **Settings (`⌘,`) → MCP Server** to copy your exact config snippet and run **Test MCP Server**:
+
+```json
+{
+  "mcpServers": {
+    "amiga-rom-explorer": {
+      "command": "/Applications/AmigaROMExplorer.app/Contents/MacOS/AmigaROMExplorer",
+      "args": ["--mcp-server"]
+    }
+  }
+}
+```
+
+Or add it directly in Codex CLI:
+
+```bash
+codex mcp add amiga-rom-explorer -- "/Applications/AmigaROMExplorer.app/Contents/MacOS/AmigaROMExplorer" --mcp-server
+```
+
+### Exposed MCP Tools (9)
+
+- `search_catalog` — Search bundled ROM profiles by keyword, category, or machine.
+- `inspect_rom` — Inspect headers, native checksums, encoding, hashes, catalog match, and `$4AFC` Resident modules (supports `.zip`).
+- `scan_library` — Scan local ROM folders and report matches, skipped archives, mismatches, and unrecognized files.
+- `hardware_readiness` — Check canonical Kickstart & Extended ROM readiness across all 13 Amiga models.
+- `compare_roms` — Diff two ROMs (metadata, Resident version changes, and changed byte ranges).
+- `save_research_profile` — Save AI-generated research straight into Amiga ROM Explorer's local cache.
+- `prep_eprom` — Run `repair_checksum`, `byte_swap`, `double_256_to_512`, `split_hi_lo`, or `decrypt_cloanto`.
+- `patch_rom` — Apply `.ips`/`.bps` patches or create shareable `.ips` binary deltas.
+- `kickstart13_boot_screen` — Inspect, recolor (by preset or 4 `$0RGB` colors), or export SVG for Kickstart 1.3 (`r34.005`).
 
 ---
 
@@ -103,7 +140,7 @@ Ready for concrete walkthroughs? See **[Practical Recipes](#amiga-rom-explorer--
 
 # Amiga ROM Explorer — Practical Recipes
 
-Step-by-step walkthroughs for real-world Amiga ROM tasks using **Amiga ROM Explorer 3.1**.
+Step-by-step walkthroughs for real-world Amiga ROM tasks using **Amiga ROM Explorer 3.2**.
 
 ---
 

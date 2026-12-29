@@ -4,22 +4,29 @@ layout: "single"
 ---
 
 <p>
-  <strong>Amiga ROM Explorer 3.1 (Build 11)</strong> is a native macOS Kickstart ROM workbench, firmware atlas, EPROM prep tool, IPS/BPS patcher, visual Kickstart 1.3 boot screen editor, and custom 512 KB / 1 MB Kickstart builder for Commodore Amiga preservationists, retro-hardware owners, and emulator users.
+  <strong>Amiga ROM Explorer 3.2 (Build 12)</strong> is a native macOS Kickstart ROM workbench, firmware atlas, EPROM prep tool, IPS/BPS patcher, visual Kickstart 1.3 boot screen editor, built-in MCP server for AI agents, and custom 512 KB / 1 MB Kickstart builder for Commodore Amiga preservationists, retro-hardware owners, and emulator users.
 </p>
 
 <img
   src="../images/tools/amiga-rom-explorer-screenshot.png"
-  alt="Amiga ROM Explorer 3.1 main window"
+  alt="Amiga ROM Explorer 3.2 main window"
   style="max-width: 100%; border-radius: 12px; margin: 16px 0;"
 />
 
 Requires **macOS 15 or later** (universal Apple silicon & Intel binary):
 
-- [Download Amiga ROM Explorer 3.1 (Build 11) DMG](https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.1.11/AmigaROMExplorer-3.1_11.dmg)
+- [Download Amiga ROM Explorer 3.2 (Build 12) DMG](https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.2.12/AmigaROMExplorer-3.2_12.dmg)
 - **[Read the User Guide & 9 Practical Recipes](amigaromexplorer_guide.html)**
-- [All releases & Sparkle ZIP](https://github.com/GINNOV/AmigaROMExplorer/releases/tag/v3.1.11) · [Release history (CHANGELOG)](https://github.com/GINNOV/AmigaROMExplorer/blob/master/CHANGELOG.md) · [Source on GitHub](https://github.com/GINNOV/AmigaROMExplorer)
+- [All releases & Sparkle ZIP](https://github.com/GINNOV/AmigaROMExplorer/releases/tag/v3.2.12) · [Release history (CHANGELOG)](https://github.com/GINNOV/AmigaROMExplorer/blob/master/CHANGELOG.md) · [Source on GitHub](https://github.com/GINNOV/AmigaROMExplorer)
 
-## What's new in v3.1
+## What's new in v3.2
+
+- **Interactive Welcome Dashboard & Modal 3-Tab Settings:** Clickable 8-card launchpad straight into every tool (plus upgraded Setup Wizard & About), and a modal Settings sheet (`⌘,`) organized into **Library**, **Ollama AI**, and **MCP Server** tabs.
+- **Built-In Headless Stdio MCP Server (`--mcp-server`):** Connect Claude Desktop, Cursor, Codex, or Antigravity with zero Dock icon or background daemon. Exposes **9 tools** (`search_catalog`, `inspect_rom`, `scan_library`, `hardware_readiness`, `compare_roms`, `save_research_profile`, `prep_eprom`, `patch_rom`, `kickstart13_boot_screen`), copyable JSON/Codex setup snippets, and a live handshake tester.
+- **Space-Efficient Ollama Default:** Switched recommended local model to **`qwen2.5:1.5b` (~986 MB)** and hardened JSON decoding for compact 1B–1.5B models.
+- **Improved ROM Folder & Archive Scanning:** Scans `.adf` and WHDLoad machine suffixes (`.a500`–`.a4000t`, `.cd32`, `.cdtv`) inside `.zip` archives, fixes macOS skipping `Encrypted-Needs-rom.key` folders as Keynote `.key` bundles, deduplicates loose + zipped copies, and adds missing bootable beta `.adf` MD5s.
+
+## Highlights from v3.1
 
 - **Visual Kickstart 1.3 Boot Screen Palette & Vector Editor (`ROM Workshop → Boot Screen`):** Pixel-accurate live **320×200** preview of the classic Kickstart 1.3 (`r34.005`) hand-and-disk screen (supports 256 KB ROMs and doubled 512 KB `27C400` images, automatically mirroring edits across both halves).
 - **4-Color 12-bit `$0RGB` Palette Editor & Presets:** Native macOS color pickers, `R`/`G`/`B` nibble steppers (`0`–`F`), coalesced Undo/Redo, and one-click presets (**Original**, **Midnight Dark**, **Amber CRT**, **Phosphor Green**, **Synthwave**, **WB 2.x Grey**).
