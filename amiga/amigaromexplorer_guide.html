@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798549021" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798558768" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -173,6 +173,23 @@
 <h1 id="amiga-rom-explorer--practical-recipes">Amiga ROM Explorer — Practical Recipes</h1>
 <p>Step-by-step walkthroughs for real-world Amiga ROM tasks using <strong>Amiga ROM Explorer 3.0</strong>.</p>
 <hr>
+<h2 id="why-create-or-customize-your-own-amiga-rom">Why Create or Customize Your Own Amiga ROM?</h2>
+<p>Most Amiga owners start with stock Commodore Kickstarts, which still work wonderfully for classic floppy software — so why build, patch, or modify your own ROM?</p>
+<ul>
+<li><strong>Cold-boot modern &gt;4 GB storage (no double-reboot):</strong> Bake updated <code>scsi.device</code>, <code>compactflash.device</code>, or <code>PFS3AIO</code> directly into a 512 KB or 1 MB custom Kickstart so A600, A1200, and A4000 machines mount large CF/SD drives immediately on power-up instead of waiting for <code>LoadModule</code> to soft-reboot every single time.</li>
+<li><strong>Faster startup &amp; more free RAM:</strong> Resident modules running straight from ROM (<code>$E00000</code> / <code>$F80000</code>) save precious Chip and Fast RAM that <code>SetPatch</code> or <code>LoadModule</code> would otherwise allocate. Stripping unused residents (or moving <code>workbench.library</code> to disk) frees space for faster modern replacements such as an updated <code>icon.library</code>.</li>
+<li><strong>Keep real hardware alive:</strong> Replace aging mask ROMs or upgrade classic machines by preparing byte-swapped <code>27C400</code>/<code>27C4096</code> EPROMs (A500/A600/A2000) or paired <code>U6A</code>/<code>U6B</code> chips (A1200/A3000/A4000).</li>
+<li><strong>Use legally owned ROMs everywhere:</strong> Decrypt Cloanto <em>Amiga Forever</em> <code>AMIROMTYPE1</code> images using your own <code>rom.key</code> so they run natively on MiSTer FPGA, PiStorm, vAmiga, FS-UAE, and real EPROMs.</li>
+<li><strong>Personalize your Amiga:</strong> Customize version banners or recolor and redraw the iconic Kickstart boot screen, testing every edit safely in an emulator before touching real hardware.</li>
+<li><strong>Share tweaks legally:</strong> Export your edits as tiny <code>.ips</code> binary delta patches so anyone who owns the same base Kickstart can apply your customization without anyone redistributing copyrighted ROM images.</li>
+</ul>
+<h3 id="quick-index">Quick Index</h3>
+<ul>
+<li><strong>Inspect &amp; Organize:</strong> <a href="#recipe-1-identify-an-unknown-rom-or-zip-file">Recipe 1</a> (Identify files) · <a href="#recipe-7-set-up-whdload-vamiga-fs-uae--retroarch-in-one-shot">Recipe 7</a> (Emulator &amp; WHDLoad setup)</li>
+<li><strong>Prep Real Hardware &amp; Decrypt:</strong> <a href="#recipe-2-prep-a-kickstart-13-rom-for-a-27c400-eprom-amiga-500">Recipe 2</a> (27C400 EPROM) · <a href="#recipe-3-split-a-512-kb-amiga-1200-kickstart-into-u6a-hi--u6b-lo-chips">Recipe 3</a> (HI/LO split) · <a href="#recipe-4-decrypt-an-amiga-forever-cloanto-rom-with-your-romkey">Recipe 4</a> (Cloanto decrypt)</li>
+<li><strong>Patch, Build &amp; Personalize:</strong> <a href="#recipe-5-apply-a-community-ipsbps-patch-or-create-your-own-ips-patch">Recipe 5</a> (IPS/BPS patches) · <a href="#recipe-6-build-a-custom-1-mb-kickstart-rom-e00000--f80000">Recipe 6</a> (1 MB custom ROM) · <a href="#recipe-8-customize-a-rom-banner-string-safely-no-pointer-corruption">Recipe 8</a> (Banner strings) · <a href="#recipe-9-alter-the-famous-hand-holding-the-disk-boot-screen-kickstart-13">Recipe 9</a> (Hand-and-disk boot screen)</li>
+</ul>
+<hr>
 <h2 id="recipe-1-identify-an-unknown-rom-or-zip-file">Recipe 1: Identify an Unknown <code>.rom</code> or <code>.zip</code> File</h2>
 <p><strong>Goal:</strong> Find out which Kickstart version an unknown file is, whether its dump is healthy, and what modules are inside — without adding it to your library.</p>
 <ol>
@@ -287,6 +304,55 @@
 <li>With <strong>Auto-repair checksum</strong> enabled, click <strong>Apply</strong>.</li>
 <li>Use <strong>Undo</strong> / <strong>Redo</strong> anytime, verify <strong>Live Diff vs Original</strong>, test in an emulator, and export via <strong>Export ROM…</strong>.</li>
 </ol>
+<hr>
+<h2 id="recipe-9-alter-the-famous-hand-holding-the-disk-boot-screen-kickstart-13">Recipe 9: Alter the Famous &ldquo;Hand Holding the Disk&rdquo; Boot Screen (Kickstart 1.3)</h2>
+<p><strong>Goal:</strong> Recolor or redraw the iconic Kickstart 1.3 (<code>r34.005</code>, 256 KB) &ldquo;Insert Workbench disk&rdquo; hand graphic, verify it live in an emulator, and share your theme as a legal <code>.ips</code> patch (or prep it for a real EPROM).</p>
+<h3 id="how-the-graphic-actually-works">How the Graphic Actually Works</h3>
+<p>Contrary to popular myth, the Kickstart 1.2/1.3 hand-and-disk image is <strong>not</strong> a flat bitmap. To squeeze it into scarce 256 KB ROM space, Commodore&rsquo;s <code>strap</code> module renders it on a 320×200 4-color screen using three tiny blocks inside standard <strong>Kickstart 1.3 (<code>r34.005</code>, 256 KB)</strong>:</p>
+<ol>
+<li><strong>4-Color OCS/ECS Palette (8 bytes at <code>0x2872A</code>–<code>0x28731</code>):</strong> Four 16-bit big-endian 12-bit <code>$0RGB</code> words (<code>COLOR00</code> = background, <code>COLOR01</code>–<code>COLOR03</code> = outlines, disk body, and hand/label fills).</li>
+<li><strong>Vector &amp; Flood-Fill Stream (412 bytes at <code>0x289D0</code>–<code>0x28B6B</code>):</strong> Byte pairs drawn relative to screen origin <code>(70, 40)</code> via <code>graphics.library</code> (<code>FF &lt;pen&gt;</code> starts a polyline stroke, <code>FE &lt;pen&gt;</code> sets a flood-fill seed point, and <code>FF FF</code> terminates the stream).</li>
+<li><strong>1-Bit Text/Label Bitmaps (310 bytes at <code>0x28B6C</code>–<code>0x28CA1</code>):</strong> Small monochrome templates rendered with <code>BltTemplate</code> (6-byte header + bitmap words, terminated by <code>FF FF</code>).</li>
+</ol>
+<blockquote>
+<p><strong>Revision note:</strong> The exact offsets above are for standard <strong>Kickstart 1.3 <code>r34.005</code> (256 KB, A500/A1000/A2000)</strong>. Always confirm your dump&rsquo;s version and checksum in the ROM Inspector first, and test changes in an emulator before burning an EPROM.</p>
+</blockquote>
+<h3 id="part-a--recolor-the-hand--disk-in-60-seconds-100-inside-rom-workshop">Part A — Recolor the Hand &amp; Disk in 60 Seconds (100% Inside ROM Workshop)</h3>
+<ol>
+<li>Open your clean 256 KB <strong>Kickstart 1.3 (<code>r34.005</code>)</strong> in <strong>ROM Workshop</strong> (<code>⌘E</code>) and switch to <strong>Patch &amp; Hex</strong>.</li>
+<li>Leave <strong>Auto-repair checksum</strong> turned on.</li>
+<li>In <strong>Hex Patcher</strong>, set <strong>Offset</strong> to <code>0x2872A</code>.</li>
+<li>Enter 8 hex bytes representing four 12-bit <code>$0RGB</code> colors (each 2-byte word is <code>0R GB</code>, where <code>R</code>, <code>G</code>, <code>B</code> are <code>0</code>–<code>F</code>, e.g., <code>0F FF</code> = white, <code>00 00</code> = black, <code>00 6F</code> = blue):
+<ul>
+<li><strong>Midnight / Dark Mode:</strong> <code>01 13 00 00 0E EF 03 8F</code> (deep navy background with bright, high-contrast hand and disk tones — tweak individual 2-byte slots and use <strong>Undo</strong> / <strong>Redo</strong> to dial in your exact look).</li>
+<li><strong>Amber CRT Terminal:</strong> <code>01 00 04 20 0F A0 0F D4</code></li>
+</ul>
+</li>
+<li>Click <strong>Write Bytes</strong>. Amiga ROM Explorer patches the 8 bytes and automatically updates the native 32-bit checksum (<strong>Checksum valid</strong>).</li>
+<li>Click <strong>Test in Emulator</strong> (<code>vAmiga</code> / <code>FS-UAE</code>) to boot straight into your themed Kickstart 1.3 screen!</li>
+<li>Click <strong>Export .ips Patch…</strong> to share your color theme legally as a tiny ~25-byte patch, or switch to <strong>EPROM Prep</strong> (<a href="#recipe-2-prep-a-kickstart-13-rom-for-a-27c400-eprom-amiga-500">Recipe 2</a>) to double and byte-swap it for a real Amiga 500 <code>27C400</code> chip.</li>
+</ol>
+<h3 id="part-b--redraw-the-vector-artwork-itself-svg--kickstart-13">Part B — Redraw the Vector Artwork Itself (SVG → Kickstart 1.3)</h3>
+<p>Because the hand and disk are a 412-byte vector/flood-fill program (<code>0x289D0</code>–<code>0x28B6B</code>), you can extract and redraw them in any SVG editor (such as Inkscape) using the open-source <a href="https://github.com/JensRestemeier/AmigaBootLogo"><code>AmigaBootLogo</code></a> scripts (<code>kick2svg.py</code> and <code>svg2kick.py</code>, requires Python 3 + Pillow):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. Extract the original Kickstart 1.3 artwork to SVG</span>
+</span></span><span style="display:flex;"><span>python3 kick2svg.py --svg hand.svg kick13.rom
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. Edit hand.svg in Inkscape (up to 4 colors, straight lines/polygons,</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#    small circles for flood-fill seeds, staying within the 412-byte budget)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. Patch your edited SVG into a copy of your ROM</span>
+</span></span><span style="display:flex;"><span>python3 svg2kick.py --out kick13-custom.rom kick13.rom hand.svg
+</span></span></code></pre></div><p>Then bring the result back into <strong>Amiga ROM Explorer</strong>:</p>
+<ol>
+<li>Open <code>kick13-custom.rom</code> in <strong>ROM Workshop</strong> (<code>⌘E</code>) to confirm <strong>Checksum valid</strong> and click <strong>Test in Emulator</strong> to preview your custom logo live.</li>
+<li>Open <strong>Compare ROMs</strong> (<code>⌘D</code>) against your clean <code>kick13.rom</code> to verify only the expected ranges (<code>0x2872A</code> palette and <code>0x289D0</code>+ vector/image area, plus checksum at <code>end − $18</code>) changed.</li>
+<li>Prep <code>kick13-custom.rom</code> on the <strong>EPROM Prep</strong> tab (<a href="#recipe-2-prep-a-kickstart-13-rom-for-a-27c400-eprom-amiga-500">Recipe 2</a>) if you plan to burn it to hardware. <em>(Note: <strong>Export .ips Patch…</strong> diffs edits made inside the current Workshop session against the loaded original; for external <code>svg2kick.py</code> outputs, use ROM Workshop to verify, test, and prep EPROMs, and Compare ROMs to inspect exact byte changes.)</em></li>
+</ol>
+<blockquote>
+<p><strong>Quick hex experiment:</strong> Inside <strong>Patch &amp; Hex</strong>, try writing <code>FF FF</code> at <code>0x289D0</code> to hide the vector hand and disk while leaving the bitmap labels visible — or <code>FF FF</code> at <code>0x28B6C</code> to hide the bitmap labels while keeping the hand and disk. Click <strong>Undo</strong> or <strong>Reset</strong> when finished!</p>
+</blockquote>
+<h3 id="part-c--what-about-kickstart-204--30--31-animated-floppy-screen">Part C — What About Kickstart 2.04 / 3.0 / 3.1 (Animated Floppy Screen)?</h3>
+<p>Kickstart 2.x and 3.x replaced the 1.x hand with the animated purple/grey diskette-insertion screen inside <code>strap</code> (<code>v37</code>–<code>v40</code>), which uses a different internal format. On those ROMs, customize the boot screen by either applying a community boot-logo <code>.ips</code>/<code>.bps</code> patch on the <strong>Patch &amp; Hex</strong> tab (<a href="#recipe-5-apply-a-community-ipsbps-patch-or-create-your-own-ips-patch">Recipe 5</a>) or swapping/injecting a custom boot module via <strong>Module Builder</strong> on a 512 KB or 1 MB Extended Kickstart (<a href="#recipe-6-build-a-custom-1-mb-kickstart-rom-e00000--f80000">Recipe 6</a>).</p>
 
 </section>
 
