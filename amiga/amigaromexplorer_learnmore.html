@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798558768" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798559098" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -89,20 +89,26 @@
 <section>
   <h2>Amiga ROM Explorer at a glance</h2>
   <p>
-  <strong>Amiga ROM Explorer 3.0 (Build 10)</strong> is a native macOS Kickstart ROM workbench, firmware atlas, EPROM prep tool, IPS/BPS patcher, and custom 512 KB / 1 MB Kickstart builder for Commodore Amiga preservationists, retro-hardware owners, and emulator users.
+  <strong>Amiga ROM Explorer 3.1 (Build 11)</strong> is a native macOS Kickstart ROM workbench, firmware atlas, EPROM prep tool, IPS/BPS patcher, visual Kickstart 1.3 boot screen editor, and custom 512 KB / 1 MB Kickstart builder for Commodore Amiga preservationists, retro-hardware owners, and emulator users.
 </p>
 <p><img
 src="../images/tools/amiga-rom-explorer-screenshot.png"
-alt="Amiga ROM Explorer 3.0 main window"
+alt="Amiga ROM Explorer 3.1 main window"
 style="max-width: 100%; border-radius: 12px; margin: 16px 0;"
 /></p>
 <p>Requires <strong>macOS 15 or later</strong> (universal Apple silicon &amp; Intel binary):</p>
 <ul>
-<li><a href="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.0.10/AmigaROMExplorer-3.0_10.dmg">Download Amiga ROM Explorer 3.0 (Build 10) DMG</a></li>
+<li><a href="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.1.11/AmigaROMExplorer-3.1_11.dmg">Download Amiga ROM Explorer 3.1 (Build 11) DMG</a></li>
 <li><strong><a href="amigaromexplorer_guide.html">Read the User Guide &amp; 9 Practical Recipes</a></strong></li>
-<li><a href="https://github.com/GINNOV/AmigaROMExplorer/releases/tag/v3.0.10">All releases &amp; Sparkle ZIP</a> · <a href="https://github.com/GINNOV/AmigaROMExplorer/blob/master/CHANGELOG.md">Release history (CHANGELOG)</a> · <a href="https://github.com/GINNOV/AmigaROMExplorer">Source on GitHub</a></li>
+<li><a href="https://github.com/GINNOV/AmigaROMExplorer/releases/tag/v3.1.11">All releases &amp; Sparkle ZIP</a> · <a href="https://github.com/GINNOV/AmigaROMExplorer/blob/master/CHANGELOG.md">Release history (CHANGELOG)</a> · <a href="https://github.com/GINNOV/AmigaROMExplorer">Source on GitHub</a></li>
 </ul>
-<h2 id="whats-new-in-v30">What&rsquo;s new in v3.0</h2>
+<h2 id="whats-new-in-v31">What&rsquo;s new in v3.1</h2>
+<ul>
+<li><strong>Visual Kickstart 1.3 Boot Screen Palette &amp; Vector Editor (<code>ROM Workshop → Boot Screen</code>):</strong> Pixel-accurate live <strong>320×200</strong> preview of the classic Kickstart 1.3 (<code>r34.005</code>) hand-and-disk screen (supports 256 KB ROMs and doubled 512 KB <code>27C400</code> images, automatically mirroring edits across both halves).</li>
+<li><strong>4-Color 12-bit <code>$0RGB</code> Palette Editor &amp; Presets:</strong> Native macOS color pickers, <code>R</code>/<code>G</code>/<code>B</code> nibble steppers (<code>0</code>–<code>F</code>), coalesced Undo/Redo, and one-click presets (<strong>Original</strong>, <strong>Midnight Dark</strong>, <strong>Amber CRT</strong>, <strong>Phosphor Green</strong>, <strong>Synthwave</strong>, <strong>WB 2.x Grey</strong>).</li>
+<li><strong>Interactive Vector &amp; Flood-Fill Canvas + SVG Round-Trip:</strong> Drag vertices/seeds, draw polyline strokes, place flood-fill seeds, toggle <strong>Nodes</strong>, <strong>Text Layer</strong>, and <strong>4:3 CRT</strong> aspect ratio, monitor live <strong>412 B Vector / 310 B Bitmap</strong> budgets, <strong>Export SVG… / Import SVG…</strong> (Inkscape / <code>AmigaBootLogo</code> compatible), and share themes legally via <strong>Export .ips Patch…</strong>.</li>
+</ul>
+<h2 id="highlights-from-v30">Highlights from v3.0</h2>
 <ul>
 <li><strong>ROM Workshop (<code>⌘E</code>) — EPROM Prep:</strong> Repair native Amiga 32-bit checksums, 16-bit byte-swap for XGecu/TL866 programmers, double 256 KB → 512 KB (<code>27C400</code>/<code>27C4096</code>), split 32-bit Kickstarts into <code>HI (U6A)</code> + <code>LO (U6B)</code> chips, join them back together, and decrypt Cloanto <code>AMIROMTYPE1</code> ROMs with your <code>rom.key</code>.</li>
 <li><strong>IPS &amp; BPS Patcher + Bounded String / Hex Editor:</strong> Apply <code>.ips</code> (including RLE) and <code>.bps</code> (<code>BPS1</code> with full CRC32 verification) patches, export <code>.ips</code> deltas, edit ASCII strings strictly in-place with a live byte budget, patch hex bytes, Undo/Redo, and review a live byte-level diff.</li>
