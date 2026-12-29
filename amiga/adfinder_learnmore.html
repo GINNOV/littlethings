@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798569056" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798569390" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -92,11 +92,11 @@
   A few screenshots to give you an idea of what the tool looks like and what it does. I spent many hours
   developing this tool, and I hope it will be useful for you. And so the people that enabled me with the <a href="https://github.com/adflib/ADFlib" target="_blank" rel="noopener noreferrer">ADFlib library</a>, which is a key asset behind this tool.
 </p>
-<p>ADFinder requires macOS 15 or later. Download the latest release (<strong>v1.4.0</strong>, Build 1245):</p>
+<p>ADFinder requires macOS 15 or later. Download the latest release (<strong>v1.4.1</strong>, Build 1246):</p>
 <ul>
-<li><a href="https://github.com/GINNOV/ADFinder/releases/download/v1.4.0/ADFinder-1.4.0_1245-arm64.dmg">Download for Apple Silicon (arm64 DMG)</a></li>
-<li><a href="https://github.com/GINNOV/ADFinder/releases/download/v1.4.0/ADFinder-1.4.0_1245-x86_64.dmg">Download for Intel (x86_64 DMG)</a></li>
-<li><a href="https://github.com/GINNOV/ADFinder/releases/tag/v1.4.0">All releases &amp; checksums</a> · <a href="https://github.com/GINNOV/ADFinder/blob/master/CHANGELOG.md">Release history (CHANGELOG)</a> · <a href="https://github.com/GINNOV/ADFinder">Source on GitHub</a></li>
+<li><a href="https://github.com/GINNOV/ADFinder/releases/download/v1.4.1/ADFinder-1.4.1_1246-arm64.dmg">Download for Apple Silicon (arm64 DMG)</a></li>
+<li><a href="https://github.com/GINNOV/ADFinder/releases/download/v1.4.1/ADFinder-1.4.1_1246-x86_64.dmg">Download for Intel (x86_64 DMG)</a></li>
+<li><a href="https://github.com/GINNOV/ADFinder/releases/tag/v1.4.1">All releases &amp; checksums</a> · <a href="https://github.com/GINNOV/ADFinder/blob/master/CHANGELOG.md">Release history (CHANGELOG)</a> · <a href="https://github.com/GINNOV/ADFinder">Source on GitHub</a></li>
 </ul>
 <div class="slideshow-container" data-source="../images/slideshow/adfinder">
   <div class="slide">
@@ -116,7 +116,12 @@
     <i class="fas fa-pause"></i><span>Pause</span>
   </button>
 </div>
-<h2 id="whats-new-in-v140">What&rsquo;s new in v1.4.0</h2>
+<h2 id="whats-new-in-v141">What&rsquo;s new in v1.4.1</h2>
+<ul>
+<li><strong>Classic X-Copy Pro Artwork &amp; Full-Window CRT Layout:</strong> Added a pixel-art <code>X-COPY PRO</code> 3D bitmap banner with Amiga Copper raster bars, scanlines, and a 3.5&quot; Amiga floppy icon with live drive LED, and eliminated the empty dark-gray bands at any window size.</li>
+<li><strong>Flicker-Free, Deduplicated Menus:</strong> Identity-stable menu command routing keeps the macOS menu bar responsive without flickering, with disk actions under <strong>File</strong>, Amiga operations under <strong>Amiga</strong>, and <strong>X-Copy Pro</strong>, <strong>Disk Comparator</strong>, and <strong>ADFlib Console</strong> under <strong>Tools</strong>.</li>
+</ul>
+<h2 id="highlights-from-v140">Highlights from v1.4.0</h2>
 <ul>
 <li><strong>X-Copy Pro (<code>⇧⌘X</code> / Tools → X-Copy Pro…):</strong> Amiga X-Copy Pro homage with dual <code>LOWER</code>/<code>UPPER</code> 80-track matrix, optional Chinon floppy stepper audio, and 6 modes — <code>DOSCOPY</code>, <code>RAW COPY</code> + <code>VERIFY</code>, <code>CHECKDISK</code>, <code>DIFF</code>, <code>FORMAT</code>, and <code>BATCH</code>.</li>
 <li><strong>NDOS / Custom Trackloader Support:</strong> Inspect non-DOS and <code>DOS\0</code> trackloader <code>.adf</code> images in read-only mode with geometry, bootblock checksum status, active track counts, and extracted bootblock text.</li>
