@@ -3,6 +3,35 @@
   <channel>
     <title>ADFinder Changelog</title>
     <item>
+      <title>Version 1.4.1 (Build 1246)</title>
+      <description><![CDATA[
+<h4>Classic X-Copy Pro Artwork &amp; Flicker-Free Menus</h4>
+<ul>
+    <li><strong>Classic X-Copy Pro Artwork &amp; Full-Window CRT Layout:</strong> Added a pixel-art <code>X-COPY PRO</code> 3D bitmap banner with Amiga Copper raster bars, subtle CRT scanlines, and a 3.5&quot; Amiga floppy icon with live drive LED, and eliminated the empty dark-gray gap above and below the console at any window size.</li>
+    <li><strong>Flicker-Free, Responsive Menu Bar:</strong> Replaced per-render closure focused values with an identity-stable <code>WindowCommandBridge</code> and <code>Equatable</code> <code>WindowMenuState</code>, moved <code>@FocusedValue</code> reads out of <code>ADFinderApp</code>, and rendered <code>Amiga</code> menu items statically.</li>
+    <li><strong>Clean, Deduplicated Menus:</strong> Consolidated duplicate <code>WindowGroup</code> scenes and <code>CommandGroup(after: .appInfo)</code> blocks, organized disk creation/open/save items under <strong>File</strong>, disk and selection actions under <strong>Amiga</strong>, and <strong>X-Copy Pro</strong>, <strong>Disk Comparator</strong>, and <strong>ADFlib Console</strong> under <strong>Tools</strong>.</li>
+</ul>
+]]></description>
+      <pubDate>Tue, 29 Dec 2026 18:31:03 +0000</pubDate>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+      <enclosure url="https://github.com/GINNOV/ADFinder/releases/download/v1.4.1/ADFinder-1.4.1_1246-arm64.zip" sparkle:version="1246" sparkle:shortVersionString="1.4.1" length="92240270" type="application/octet-stream" sparkle:edSignature="I8EVUFSVzgy/Xy4qOHi5JiyPsvWpwf46MT9EaTbhmGnFxMspJE0VnqjRlWn1K2O1q1ce9bpFuGbznnRAemYRBQ==" />
+    </item>
+    <item>
+      <title>Version 1.4.1 (Build 1246)</title>
+      <description><![CDATA[
+<h4>Classic X-Copy Pro Artwork &amp; Flicker-Free Menus</h4>
+<ul>
+    <li><strong>Classic X-Copy Pro Artwork &amp; Full-Window CRT Layout:</strong> Added a pixel-art <code>X-COPY PRO</code> 3D bitmap banner with Amiga Copper raster bars, subtle CRT scanlines, and a 3.5&quot; Amiga floppy icon with live drive LED, and eliminated the empty dark-gray gap above and below the console at any window size.</li>
+    <li><strong>Flicker-Free, Responsive Menu Bar:</strong> Replaced per-render closure focused values with an identity-stable <code>WindowCommandBridge</code> and <code>Equatable</code> <code>WindowMenuState</code>, moved <code>@FocusedValue</code> reads out of <code>ADFinderApp</code>, and rendered <code>Amiga</code> menu items statically.</li>
+    <li><strong>Clean, Deduplicated Menus:</strong> Consolidated duplicate <code>WindowGroup</code> scenes and <code>CommandGroup(after: .appInfo)</code> blocks, organized disk creation/open/save items under <strong>File</strong>, disk and selection actions under <strong>Amiga</strong>, and <strong>X-Copy Pro</strong>, <strong>Disk Comparator</strong>, and <strong>ADFlib Console</strong> under <strong>Tools</strong>.</li>
+</ul>
+]]></description>
+      <pubDate>Tue, 29 Dec 2026 18:31:03 +0000</pubDate>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/GINNOV/ADFinder/releases/download/v1.4.1/ADFinder-1.4.1_1246-x86_64.zip" sparkle:version="1246" sparkle:shortVersionString="1.4.1" length="92047741" type="application/octet-stream" sparkle:edSignature="a16dQIo4i8tzvff6sa28PQm0yIQPdGRZA32R17CIeHiDU9sui6LAqkzsf9OsIbCUbHdooANPAkrB2svW8ktVBg==" />
+    </item>
+    <item>
       <title>Version 1.4.0 (Build 1245)</title>
       <description><![CDATA[
 <h4>X-Copy Pro v2, NDOS Trackloader Mode &amp; PixDeluxe Integration</h4>

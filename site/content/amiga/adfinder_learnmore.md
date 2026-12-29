@@ -9,11 +9,11 @@ slideshow: true
   developing this tool, and I hope it will be useful for you. And so the people that enabled me with the <a href="https://github.com/adflib/ADFlib" target="_blank" rel="noopener noreferrer">ADFlib library</a>, which is a key asset behind this tool.
 </p>
 
-ADFinder requires macOS 15 or later. Download the latest release (**v1.4.0**, Build 1245):
+ADFinder requires macOS 15 or later. Download the latest release (**v1.4.1**, Build 1246):
 
-- [Download for Apple Silicon (arm64 DMG)](https://github.com/GINNOV/ADFinder/releases/download/v1.4.0/ADFinder-1.4.0_1245-arm64.dmg)
-- [Download for Intel (x86_64 DMG)](https://github.com/GINNOV/ADFinder/releases/download/v1.4.0/ADFinder-1.4.0_1245-x86_64.dmg)
-- [All releases & checksums](https://github.com/GINNOV/ADFinder/releases/tag/v1.4.0) · [Release history (CHANGELOG)](https://github.com/GINNOV/ADFinder/blob/master/CHANGELOG.md) · [Source on GitHub](https://github.com/GINNOV/ADFinder)
+- [Download for Apple Silicon (arm64 DMG)](https://github.com/GINNOV/ADFinder/releases/download/v1.4.1/ADFinder-1.4.1_1246-arm64.dmg)
+- [Download for Intel (x86_64 DMG)](https://github.com/GINNOV/ADFinder/releases/download/v1.4.1/ADFinder-1.4.1_1246-x86_64.dmg)
+- [All releases & checksums](https://github.com/GINNOV/ADFinder/releases/tag/v1.4.1) · [Release history (CHANGELOG)](https://github.com/GINNOV/ADFinder/blob/master/CHANGELOG.md) · [Source on GitHub](https://github.com/GINNOV/ADFinder)
 
 <div class="slideshow-container" data-source="../images/slideshow/adfinder">
   <div class="slide">
@@ -36,7 +36,12 @@ ADFinder requires macOS 15 or later. Download the latest release (**v1.4.0**, Bu
   </button>
 </div>
 
-## What's new in v1.4.0
+## What's new in v1.4.1
+
+- **Classic X-Copy Pro Artwork & Full-Window CRT Layout:** Added a pixel-art `X-COPY PRO` 3D bitmap banner with Amiga Copper raster bars, scanlines, and a 3.5" Amiga floppy icon with live drive LED, and eliminated the empty dark-gray bands at any window size.
+- **Flicker-Free, Deduplicated Menus:** Identity-stable menu command routing keeps the macOS menu bar responsive without flickering, with disk actions under **File**, Amiga operations under **Amiga**, and **X-Copy Pro**, **Disk Comparator**, and **ADFlib Console** under **Tools**.
+
+## Highlights from v1.4.0
 
 - **X-Copy Pro (`⇧⌘X` / Tools → X-Copy Pro…):** Amiga X-Copy Pro homage with dual `LOWER`/`UPPER` 80-track matrix, optional Chinon floppy stepper audio, and 6 modes — `DOSCOPY`, `RAW COPY` + `VERIFY`, `CHECKDISK`, `DIFF`, `FORMAT`, and `BATCH`.
 - **NDOS / Custom Trackloader Support:** Inspect non-DOS and `DOS\0` trackloader `.adf` images in read-only mode with geometry, bootblock checksum status, active track counts, and extracted bootblock text.
