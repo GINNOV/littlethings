@@ -3,6 +3,37 @@
   <channel>
     <title>ADFinder Changelog</title>
     <item>
+      <title>Version 1.3.0 (Build 1242)</title>
+      <description><![CDATA[
+<h4>Finder Open With, Modal Dialogs &amp; 10 Power-User Features</h4>
+<ul>
+    <li>Registered <code>CFBundleDocumentTypes</code> for <code>.adf</code> and <code>.hdf</code> (and set <code>CFBundleDisplayName</code> to <code>ADFinder</code>) so ADFinder appears in Finder's right-click <strong>Open With</strong> menu and accepts Dock drops.</li>
+    <li>Made all dialogs, alerts, About, What's New, and Settings genuinely modal in front of the active window.</li>
+    <li>Added sortable 5-column file table (<code>Name</code>, <code>Flags</code>, <code>Size</code>, <code>Date</code>, <code>Comment</code>), clickable breadcrumbs with ancestor drop targets, folder/whole-disk search, new text file creation, ISO-Latin-1 filenote editing, 1.76 MB HD floppy creation, Bootblock Manager, multi-partition RDB HDF sidebar picker, disk integrity check, create-from-folder / extract-entire-disk tools, and lazy drag-out to Finder.</li>
+    <li>Fixed ISO-Latin-1 decoding of Amiga entry names and comments in directory listings.</li>
+</ul>
+]]></description>
+      <pubDate>Tue, 29 Dec 2026 13:05:41 +0100</pubDate>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+      <enclosure url="https://github.com/GINNOV/ADFinder/releases/download/v1.3.0/ADFinder-1.3.0_1242-arm64.zip" sparkle:version="1242" sparkle:shortVersionString="1.3.0" length="91643373" type="application/octet-stream" sparkle:edSignature="74eIGialwrJ3CuT67J0C7T2jNYhgNIhlyTKSVSQMS808PPQW+4NQg5PZgbQVtooiNuqoLB+o+tPkyNDNTsDdAg==" />
+    </item>
+    <item>
+      <title>Version 1.3.0 (Build 1242)</title>
+      <description><![CDATA[
+<h4>Finder Open With, Modal Dialogs &amp; 10 Power-User Features</h4>
+<ul>
+    <li>Registered <code>CFBundleDocumentTypes</code> for <code>.adf</code> and <code>.hdf</code> (and set <code>CFBundleDisplayName</code> to <code>ADFinder</code>) so ADFinder appears in Finder's right-click <strong>Open With</strong> menu and accepts Dock drops.</li>
+    <li>Made all dialogs, alerts, About, What's New, and Settings genuinely modal in front of the active window.</li>
+    <li>Added sortable 5-column file table (<code>Name</code>, <code>Flags</code>, <code>Size</code>, <code>Date</code>, <code>Comment</code>), clickable breadcrumbs with ancestor drop targets, folder/whole-disk search, new text file creation, ISO-Latin-1 filenote editing, 1.76 MB HD floppy creation, Bootblock Manager, multi-partition RDB HDF sidebar picker, disk integrity check, create-from-folder / extract-entire-disk tools, and lazy drag-out to Finder.</li>
+    <li>Fixed ISO-Latin-1 decoding of Amiga entry names and comments in directory listings.</li>
+</ul>
+]]></description>
+      <pubDate>Tue, 29 Dec 2026 13:05:41 +0100</pubDate>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/GINNOV/ADFinder/releases/download/v1.3.0/ADFinder-1.3.0_1242-x86_64.zip" sparkle:version="1242" sparkle:shortVersionString="1.3.0" length="91672312" type="application/octet-stream" sparkle:edSignature="nxF00ILQSIQBkM2V99uMEhZkUTPqnDZdnZCdQ1x8HDDkbC+pYonkkyqHH+oOLX5ivdmZSDkcvl36bGzhP9uVBw==" />
+    </item>
+    <item>
       <title>Version 1.2.7 (Build 1241)</title>
       <description><![CDATA[
 <h4>Unified Sparkle Update Experience</h4>

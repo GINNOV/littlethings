@@ -9,11 +9,11 @@ slideshow: true
   developing this tool, and I hope it will be useful for you. And so the people that enabled me with the <a href="https://github.com/adflib/ADFlib" target="_blank" rel="noopener noreferrer">ADFlib library</a>, which is a key asset behind this tool.
 </p>
 
-ADFinder requires macOS 15 or later. Download the latest release (**v1.2.7**, Build 1241):
+ADFinder requires macOS 15 or later. Download the latest release (**v1.3.0**, Build 1242):
 
-- [Download for Apple Silicon (arm64 DMG)](https://github.com/GINNOV/ADFinder/releases/download/v1.2.7/ADFinder-1.2.7_1241-arm64.dmg)
-- [Download for Intel (x86_64 DMG)](https://github.com/GINNOV/ADFinder/releases/download/v1.2.7/ADFinder-1.2.7_1241-x86_64.dmg)
-- [All releases & checksums](https://github.com/GINNOV/ADFinder/releases/tag/v1.2.7) · [Release history](https://github.com/GINNOV/ADFinder/blob/master/CHANGELOG.md)
+- [Download for Apple Silicon (arm64 DMG)](https://github.com/GINNOV/ADFinder/releases/download/v1.3.0/ADFinder-1.3.0_1242-arm64.dmg)
+- [Download for Intel (x86_64 DMG)](https://github.com/GINNOV/ADFinder/releases/download/v1.3.0/ADFinder-1.3.0_1242-x86_64.dmg)
+- [All releases & checksums](https://github.com/GINNOV/ADFinder/releases/tag/v1.3.0) · [Release history](https://github.com/GINNOV/ADFinder/blob/master/CHANGELOG.md)
 
 <div class="slideshow-container" data-source="../images/slideshow/adfinder">
   <div class="slide">
