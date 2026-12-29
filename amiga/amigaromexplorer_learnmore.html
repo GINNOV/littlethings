@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798567173" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798569056" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -91,11 +91,24 @@
   <p>
   <strong>Amiga ROM Explorer 3.2.2 (Build 14)</strong> is a native macOS Kickstart ROM workbench, firmware atlas, EPROM prep tool, IPS/BPS patcher, visual Kickstart 1.3 boot screen editor, built-in MCP server for AI agents, and custom 512 KB / 1 MB Kickstart builder for Commodore Amiga preservationists, retro-hardware owners, and emulator users.
 </p>
-<p><img
-src="../images/tools/amiga-rom-explorer-screenshot.png"
-alt="Amiga ROM Explorer 3.2 main window"
-style="max-width: 100%; border-radius: 12px; margin: 16px 0;"
-/></p>
+<div class="slideshow-container" data-source="../images/slideshow/amigaromexplorer">
+  <div class="slide">
+    <img
+      src=""
+      alt="Slideshow Image"
+      class="slide-image"
+      id="slideImage"
+    />
+    <div class="slide-description" id="slideDescription"></div>
+  </div>
+<p><a class="slide-prev" id="prevBtn">❮</a>
+<a class="slide-next" id="nextBtn">❯</a></p>
+</div>
+<div class="slide-controls">
+  <button id="playPauseBtn" class="project-button learn-button">
+    <i class="fas fa-pause"></i><span>Pause</span>
+  </button>
+</div>
 <p>Requires <strong>macOS 15 or later</strong> (universal Apple silicon &amp; Intel binary):</p>
 <ul>
 <li><a href="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.2.2.14/AmigaROMExplorer-3.2.2_14.dmg">Download Amiga ROM Explorer 3.2.2 (Build 14) DMG</a></li>
@@ -143,6 +156,8 @@ style="max-width: 100%; border-radius: 12px; margin: 16px 0;"
 
 </section>
 
+
+<script src="/littlethings/common/js/slideshow.js"></script>
 
 
     </main>

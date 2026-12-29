@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798567173" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798569056" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -91,11 +91,24 @@
   <p>
   <strong>Amiga Playground</strong> is a native macOS workspace for writing, generating, assembling, and testing Motorola 68000 Commodore Amiga programs — bringing an editor, local Apple Silicon MLX AI assistant, <code>vasm</code> assembler, bootable ADF export, and emulator launchers into one place.
 </p>
-<p><img
-src="../images/tools/amiga-playground.png"
-alt="Amiga Playground editor and emulator workspace"
-style="max-width: 100%; border-radius: 12px; margin: 16px 0;"
-/></p>
+<div class="slideshow-container" data-source="../images/slideshow/amigaplayground">
+  <div class="slide">
+    <img
+      src=""
+      alt="Slideshow Image"
+      class="slide-image"
+      id="slideImage"
+    />
+    <div class="slide-description" id="slideDescription"></div>
+  </div>
+<p><a class="slide-prev" id="prevBtn">❮</a>
+<a class="slide-next" id="nextBtn">❯</a></p>
+</div>
+<div class="slide-controls">
+  <button id="playPauseBtn" class="project-button learn-button">
+    <i class="fas fa-pause"></i><span>Pause</span>
+  </button>
+</div>
 <p>Requires <strong>macOS 14 or later</strong>:</p>
 <ul>
 <li><a href="https://github.com/GINNOV/AmigaPlayground/releases/download/v1.0.0-b43/AmigaPlayground-1.0.0_43.dmg">Download Amiga Playground 1.0.0 (Build 43) DMG</a></li>
@@ -112,6 +125,8 @@ style="max-width: 100%; border-radius: 12px; margin: 16px 0;"
 
 </section>
 
+
+<script src="/littlethings/common/js/slideshow.js"></script>
 
 
     </main>

@@ -468,6 +468,82 @@ a.project-button:hover {
     margin-bottom: 1.5rem;
 }
 
+.quarantine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.quarantine-card {
+    background-color: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+body:not(.dark-theme) .quarantine-card {
+    background-color: #F8FAFC;
+    border-color: #CBD5E1;
+}
+
+.quarantine-card h3 {
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.quarantine-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 9999px;
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #10B981;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.quarantine-card ol {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.quarantine-card pre {
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.5rem;
+    background-color: #0F172A;
+    color: #E2E8F0;
+    overflow-x: auto;
+    font-size: 0.85rem;
+}
+
+.quarantine-card p {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.sentinel-diagram {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0.5rem;
+    border: 1px solid #334155;
+}
+
 /* Style for buttons that contain only an icon */
 a.project-button.icon-only {
     padding: 0.75rem; /* Make it more square */
