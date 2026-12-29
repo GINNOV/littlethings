@@ -3,6 +3,25 @@
   <channel>
     <title>PixDeluxe Changelog</title>
     <item>
+      <title>Version 1.3 (Build 115)</title>
+      <description><![CDATA[
+<h4>Added</h4>
+<ul>
+    <li>Built-in indexed Amiga <strong>Pixel-Art Editor</strong> that opens by default on launch (<code>New Pixel Canvas</code>) and <strong>File → New</strong> (<code>Cmd+N</code>), with toggleable Edit/View mode for opened <code>.iff</code> images.</li>
+    <li>Canvas sizing &amp; bitplane presets: pixel-art grids (<code>16×16</code>, <code>32×32</code>, <code>64×64</code>, <code>128×128</code>), classic Amiga screens (<code>320×200</code> NTSC, <code>320×256</code> PAL, <code>640×256</code> HiRes), custom <code>W × H</code> (<code>1–1024</code>), 1–8 bitplanes (<code>2–256</code> colors), and starter palettes (<strong>Deluxe Paint 16</strong>, <strong>Workbench 1.3</strong>, <strong>Deluxe Paint 32</strong>, <strong>Grayscale</strong>).</li>
+    <li>Core pixel-art tools (<strong>Pencil</strong>, <strong>Eraser</strong>, <strong>Fill</strong>, <strong>Line</strong>, <strong>Rectangle</strong>, <strong>Filled Rectangle</strong>, <strong>Eyedropper</strong>), right-click/Option-click background drawing, Undo/Redo, Flip Horizontal/Vertical, Clear Canvas, live cursor readout, toggleable pixel grid, zoom (<code>1×–32×</code>), and direct indexed RGB palette editing.</li>
+    <li>Native lossless Amiga ILBM saving via <strong>File → Save (<code>Cmd+S</code>)</strong> and <strong>Save As… (<code>Cmd+Shift+S</code>)</strong>, backed by shared <code>ImageConverter.encodeILBM</code> and bounds-checked palette extraction.</li>
+    <li>Unit tests (<code>PixelCanvasTests</code>) covering canvas presets, drawing primitives, large flood fills, resizing/depth clamping, and bit-for-bit ILBM round-trips.</li>
+</ul>
+<h4>Changed</h4>
+<ul>
+    <li>Updated the document role to <code>Editor</code> so macOS enables creating and saving <code>.iff</code> files directly.</li>
+    <li>Added <strong>Image Browser</strong>, <strong>Edit/View</strong>, and <strong>Canvas</strong> buttons to the document toolbar (keeping <strong>About</strong> in <strong>PixDeluxe → About PixDeluxe</strong>).</li>
+</ul>]]></description>
+      <pubDate>Tue, 29 Dec 2026 17:41:04 +0100</pubDate>
+      <enclosure url="https://github.com/GINNOV/PixDeluxe/releases/download/v1.3.115/PixDeluxe-1.3_115.zip" sparkle:version="115" sparkle:shortVersionString="1.3" length="6274196" type="application/octet-stream" sparkle:edSignature="mDORL8MW5M5/GR+bySnu4D7HliNF6hBJM+QqP3UXYJ/kDW9IUCurbRKBirt8V7gQOgadZAtuV2XZg4dPzKEWCQ==" />
+    </item>
+    <item>
       <title>Version 1.2 (Build 114)</title>
       <description><![CDATA[
 <h4>Added</h4>
