@@ -3,6 +3,21 @@
   <channel>
     <title>PixDeluxe Changelog</title>
     <item>
+      <title>Version 1.2 (Build 114)</title>
+      <description><![CDATA[
+<h4>Added</h4>
+<ul>
+    <li>Bundled Finder Quick Look Preview (<code>PixDeluxePreviewExtension</code>) and Thumbnail (<code>PixDeluxeThumbnailExtension</code>) extensions directly inside <code>PixDeluxe.app</code>, powered by <code>swiftlibIFF</code> 1.0.0.</li>
+    <li>Expanded exported Amiga IFF file extensions (<code>.iff</code>, <code>.ilbm</code>, <code>.lbm</code>, <code>.pbm</code>) and MIME type (<code>image/x-ilbm</code>) for Finder previews and thumbnails.</li>
+</ul>
+<h4>Changed</h4>
+<ul>
+    <li>Removed the redundant <code>(i)</code> About button from the document toolbar and wired the custom About dialog to <strong>PixDeluxe → About PixDeluxe</strong>.</li>
+</ul>]]></description>
+      <pubDate>Tue, 29 Dec 2026 16:47:09 +0100</pubDate>
+      <enclosure url="https://github.com/GINNOV/PixDeluxe/releases/download/v1.2.114/PixDeluxe-1.2_114.zip" sparkle:version="114" sparkle:shortVersionString="1.2" length="6101340" type="application/octet-stream" sparkle:edSignature="OF+VKfPRuMCtEI4MOz0usdcqEHN+j2WjkGdKXtjiNRM6Cplc1/JXxPqJJn7h64YVAXcUbnEJQv8/DxECh7MIAQ==" />
+    </item>
+    <item>
       <title>Version 1.1 (Build 113)</title>
       <description><![CDATA[
 <h4>Added</h4>
