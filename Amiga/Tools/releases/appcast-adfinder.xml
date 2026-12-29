@@ -2,7 +2,34 @@
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
   <channel>
     <title>ADFinder Changelog</title>
-    <!-- No enclosure is published until exact package bytes pass the release,
-         license, corresponding-source, signature, and hosted-platform gates. -->
+    <item>
+      <title>Version 1.2.7 (Build 1241)</title>
+      <description><![CDATA[
+<h4>Unified Sparkle Update Experience</h4>
+<ul>
+    <li>Unified Sparkle update checking with PixDeluxe and IFFViewer using a <code>@MainActor</code> <code>UpdaterController</code> with live <code>canCheckForUpdates</code> state and dedicated <code>UpdaterCommands</code> menu integration.</li>
+    <li>Published signed EdDSA Sparkle <code>appcast.xml</code> update enclosures for both Apple silicon (<code>arm64</code>) and Intel (<code>x86_64</code>).</li>
+    <li>Added Sparkle <code>Info.plist</code> metadata verification to <code>ADFinderTests</code>.</li>
+</ul>
+]]></description>
+      <pubDate>Mon, 28 Dec 2026 21:19:11 +0100</pubDate>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+      <enclosure url="https://github.com/GINNOV/ADFinder/releases/download/v1.2.7/ADFinder-1.2.7_1241-arm64.zip" sparkle:version="1241" sparkle:shortVersionString="1.2.7" length="90880203" type="application/octet-stream" sparkle:edSignature="ztkgWKLOx26MAZzeC2YWMQ96KHT43A/Ab6dBOUZ8OH80VH/N0uxnA0IdbTnlenByX2Hv0Ny250ffwpA6vMEZBg==" />
+    </item>
+    <item>
+      <title>Version 1.2.7 (Build 1241)</title>
+      <description><![CDATA[
+<h4>Unified Sparkle Update Experience</h4>
+<ul>
+    <li>Unified Sparkle update checking with PixDeluxe and IFFViewer using a <code>@MainActor</code> <code>UpdaterController</code> with live <code>canCheckForUpdates</code> state and dedicated <code>UpdaterCommands</code> menu integration.</li>
+    <li>Published signed EdDSA Sparkle <code>appcast.xml</code> update enclosures for both Apple silicon (<code>arm64</code>) and Intel (<code>x86_64</code>).</li>
+    <li>Added Sparkle <code>Info.plist</code> metadata verification to <code>ADFinderTests</code>.</li>
+</ul>
+]]></description>
+      <pubDate>Mon, 28 Dec 2026 21:19:11 +0100</pubDate>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/GINNOV/ADFinder/releases/download/v1.2.7/ADFinder-1.2.7_1241-x86_64.zip" sparkle:version="1241" sparkle:shortVersionString="1.2.7" length="90914594" type="application/octet-stream" sparkle:edSignature="YkRR4ZJr2ygOVeXd6etwpGrKqujQWT0iZiPXs/kD0Wh0/QP2obsrYjrqlTnM+zRXl4IwoaNYAlTac/1/9km/Cg==" />
+    </item>
   </channel>
 </rss>
