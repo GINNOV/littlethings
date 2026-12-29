@@ -2,6 +2,15 @@
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
   <channel>
     <title>AuDeluxe Changelog</title>
+    <item><title>Version 2.1</title><description><![CDATA[
+<h4>Amiga ProTracker 2.3D Tracker View</h4>
+<ul>
+    <li>Added a ProTracker Classic theme with beveled chrome, live LCD counters (POS, PAT, ROW, BPM, SPD), and a Modern Dark toggle.</li>
+    <li>Added a live stereo Paula oscilloscope (SCOPE) and persistent A500 low-pass filter emulation toggle.</li>
+    <li>Added channel headers with L/R Paula panning badges, 8-segment LED VU meters, click-to-Mute, and Option-click-to-Solo.</li>
+    <li>Added locked center playhead, beat/bar shading, compact PT column mode, subtle CRT scanlines, and faster channel rendering.</li>
+</ul>
+]]></description><pubDate>Tue, 29 Dec 2026 17:52:21 +0100</pubDate><enclosure url="https://github.com/GINNOV/AuDeluxe/releases/download/v2.1.87/AuDeluxe-2.1_87.zip" sparkle:version="87" sparkle:shortVersionString="2.1" length="12267673" type="application/octet-stream" sparkle:edSignature="UT+IOS5HIO3vyaOio7fIckYHF0b23BuMJmxNkXj3XyNvR0opzQ7+yh7KhA1nbzD/NLgGGDCQs1PGg8/8Ck11AQ==" /></item>
     <item><title>Version 2.0</title><description><![CDATA[
 <h4>Playable Quick Look, IFF 8SVX, and ADF audio extractor</h4>
 <ul>
