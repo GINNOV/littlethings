@@ -2,6 +2,14 @@
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
   <channel>
     <title>AuDeluxe Changelog</title>
+    <item><title>Version 2.0</title><description><![CDATA[
+<h4>Playable Quick Look, IFF 8SVX, and ADF audio extractor</h4>
+<ul>
+    <li>Made Quick Look previews playable with Play/Pause and scrubbing for tracker modules and IFF 8SVX samples.</li>
+    <li>Added Tools → Extract Audio from ADF… (⇧⌘A) with AmigaDOS OFS/FFS parsing, raw NDOS sector ripping, inline auditioning, and batch export to original or WAV.</li>
+    <li>Added classic Amiga prefix filename support (mod.song, med.intro) and native IFF 8SVX decoding (PCM and Fibonacci Delta).</li>
+</ul>
+]]></description><pubDate>Tue, 29 Dec 2026 17:36:18 +0100</pubDate><enclosure url="https://github.com/GINNOV/AuDeluxe/releases/download/v2.0.86/AuDeluxe-2.0_86.zip" sparkle:version="86" sparkle:shortVersionString="2.0" length="12192857" type="application/octet-stream" sparkle:edSignature="/vUWeaiDtP/H6S2F0SVEbv+dnevV+GSS6uWXL44yre36MHQjIp7N/MDJ7SO+P57Xf+KUtWBOAiBicL99FdIyAg==" /></item>
     <item><title>Version 1.9.1</title><description><![CDATA[
 <h4>Finder Open With and Quick Look improvements</h4>
 <ul>
