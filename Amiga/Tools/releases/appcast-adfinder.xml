@@ -3,6 +3,37 @@
   <channel>
     <title>ADFinder Changelog</title>
     <item>
+      <title>Version 1.4.0 (Build 1245)</title>
+      <description><![CDATA[
+<h4>X-Copy Pro v2, NDOS Trackloader Mode &amp; PixDeluxe Integration</h4>
+<ul>
+    <li><strong>PixDeluxe Integration:</strong> Added <code>FORM/ILBM</code> and <code>FORM/PBM </code> magic-byte sniffing and <code>iff</code>/<code>ilbm</code>/<code>lbm</code>/<code>pbm</code> prefix/extension resolution for Quick Look previews, plus <strong>Edit in PixDeluxe</strong> with automatic binary save-back into the open ADF/HDF while preserving filenotes and protection bits.</li>
+    <li><strong>X-Copy Pro (<code>&#8679;&#8984;X</code>):</strong> Added DOSCOPY, RAW COPY + VERIFY, CHECKDISK, DIFF, FORMAT, and BATCH scanner with dual-head 80-track matrix, optional Chinon drive audio, and sector inspector.</li>
+    <li><strong>NDOS / Custom Trackloader Support:</strong> Opens non-DOS and <code>DOS\0</code>-booting trackloader disks in read-only inspection mode.</li>
+    <li><strong>What&apos;s New Timeline:</strong> Bundled <code>CHANGELOG.md</code> with an interactive chronological release timeline.</li>
+</ul>
+]]></description>
+      <pubDate>Tue, 29 Dec 2026 18:16:55 +0100</pubDate>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+      <enclosure url="https://github.com/GINNOV/ADFinder/releases/download/v1.4.0/ADFinder-1.4.0_1245-arm64.zip" sparkle:version="1245" sparkle:shortVersionString="1.4.0" length="92236606" type="application/octet-stream" sparkle:edSignature="MHpnJYhB92vwffTGzaE4wAFMJC7coJvhLg2dEyk6o/h9mptuKI9cNweqNwpsL7rRFwIpeUUkSTS1Z7ESXK9kDg==" />
+    </item>
+    <item>
+      <title>Version 1.4.0 (Build 1245)</title>
+      <description><![CDATA[
+<h4>X-Copy Pro v2, NDOS Trackloader Mode &amp; PixDeluxe Integration</h4>
+<ul>
+    <li><strong>PixDeluxe Integration:</strong> Added <code>FORM/ILBM</code> and <code>FORM/PBM </code> magic-byte sniffing and <code>iff</code>/<code>ilbm</code>/<code>lbm</code>/<code>pbm</code> prefix/extension resolution for Quick Look previews, plus <strong>Edit in PixDeluxe</strong> with automatic binary save-back into the open ADF/HDF while preserving filenotes and protection bits.</li>
+    <li><strong>X-Copy Pro (<code>&#8679;&#8984;X</code>):</strong> Added DOSCOPY, RAW COPY + VERIFY, CHECKDISK, DIFF, FORMAT, and BATCH scanner with dual-head 80-track matrix, optional Chinon drive audio, and sector inspector.</li>
+    <li><strong>NDOS / Custom Trackloader Support:</strong> Opens non-DOS and <code>DOS\0</code>-booting trackloader disks in read-only inspection mode.</li>
+    <li><strong>What&apos;s New Timeline:</strong> Bundled <code>CHANGELOG.md</code> with an interactive chronological release timeline.</li>
+</ul>
+]]></description>
+      <pubDate>Tue, 29 Dec 2026 18:16:55 +0100</pubDate>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/GINNOV/ADFinder/releases/download/v1.4.0/ADFinder-1.4.0_1245-x86_64.zip" sparkle:version="1245" sparkle:shortVersionString="1.4.0" length="92029387" type="application/octet-stream" sparkle:edSignature="PCwPIX3J4cZDyZwJxabImSQYi72K8nuHyaFwJIlIIM1Wo/Wj5L5JnYj4Js0HcdyBstWspiL6k3WqGZvrxBEGCg==" />
+    </item>
+    <item>
       <title>Version 1.3.1 (Build 1243)</title>
       <description><![CDATA[
 <h4>Sparkle Installer Signing Fix</h4>
