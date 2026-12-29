@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amiga ROM Explorer at a glance - Back to Amiga Dev Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798545729" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Outfit', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('theme') || 
+                           (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          document.body?.classList.add('dark-theme');
+        } else {
+          document.documentElement.classList.remove('dark-theme');
+          document.body?.classList.remove('dark-theme');
+        }
+      })();
+    </script>
+  </head>
+  <body class="dark-theme ">
+    
+    
+      
+        <header>
+    <div class="header-content">
+        <a href="/littlethings/amiga/index.html">
+            <img src="/littlethings/images/back_to_the_amiga.png" alt="Back to Amiga Dev Hub Logo" class="header-logo" onerror="this.onerror=null;this.src='https://placehold.co/180x50/003366/FF8800?text=Amiga+Dev+Hub&font=press-start-2p';this.alt='Amiga Dev Hub';">
+        </a>
+        <button class="menu-toggle" id="menu-toggle-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+    <nav class="sidebar" id="header-nav">
+        <ul style="font-family: 'Press Start 2P', cursive; font-size: 0.8rem;">
+            <li><a href="/littlethings/amiga/index.html" id="nav-projects" class="">PROJECTS</a></li>
+            <li><a href="/littlethings/amiga/walkthroughs.html" id="nav-tutorials" class="">TUTORIALS</a></li>
+            <li><a href="/littlethings/amiga/resources.html" id="nav-resources" class="">RESOURCES</a></li>
+            <li><a href="/littlethings/amiga/about.html" id="nav-about" class="">ABOUT</a></li>
+        </ul>
+    </nav>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const menuToggle = document.getElementById('menu-toggle-btn');
+      const sidebar = document.querySelector('#header-nav ul');
+      if (menuToggle && sidebar) {
+          if (window.innerWidth < 768) sidebar.classList.add('hidden');
+          menuToggle.addEventListener('click', () => sidebar.classList.toggle('hidden'));
+          window.addEventListener('resize', () => {
+              if (window.innerWidth >= 768) {
+                  sidebar.classList.remove('hidden');
+              } else {
+                  sidebar.classList.add('hidden');
+              }
+          });
+      }
+  });
+</script>
+
+      
+    
+
+    <main class="content-page">
+      
+<section>
+  <h2>Amiga ROM Explorer at a glance</h2>
+  <p>
+  <strong>Amiga ROM Explorer 2.0 (Build 9)</strong> is a native macOS Kickstart ROM workbench and firmware atlas for Commodore Amiga preservationists, developers, and emulator users.
+</p>
+<p><img
+src="../images/tools/amiga-rom-explorer-screenshot.png"
+alt="Amiga ROM Explorer 2.0 main window"
+style="max-width: 100%; border-radius: 12px; margin: 16px 0;"
+/></p>
+<p>Requires <strong>macOS 15 or later</strong> (universal Apple silicon &amp; Intel binary):</p>
+<ul>
+<li><a href="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v2.0.9/AmigaROMExplorer-2.0_9.dmg">Download Amiga ROM Explorer 2.0 (Build 9) DMG</a></li>
+<li><a href="https://github.com/GINNOV/AmigaROMExplorer/releases/tag/v2.0.9">All releases &amp; Sparkle ZIP</a> · <a href="https://github.com/GINNOV/AmigaROMExplorer/blob/master/CHANGELOG.md">Release history (CHANGELOG)</a> · <a href="https://github.com/GINNOV/AmigaROMExplorer">Source on GitHub</a></li>
+</ul>
+<h2 id="whats-new-in-v20">What&rsquo;s new in v2.0</h2>
+<ul>
+<li><strong>68k Binary ROM Inspector:</strong> Kickstart headers (<code>$1111</code>/<code>$1114</code>/<code>$1116</code>), Exec version/revision, native Amiga 32-bit additive checksum verification, <code>$4AFC</code> <code>Resident</code> module scanning (libraries, devices, resources, tasks), MD5/SHA-1/CRC32 with copy buttons, 16-bit byte-swapped EPROM detection, split-ROM chip hints, and Cloanto <code>AMIROMTYPE1</code> decryption when <code>rom.key</code> is present.</li>
+<li><strong>Drag-and-Drop Instant Identifier (<code>⌘I</code>) &amp; In-Memory <code>.zip</code> Scanning:</strong> Drop any <code>.rom</code>, <code>.bin</code>, <code>.adf</code>, or <code>.zip</code> archive onto the window to inspect and match it immediately; local scans inspect <code>.zip</code> archives in memory.</li>
+<li><strong>Quick Look Preview Extension:</strong> Press <strong>Spacebar</strong> on <code>.rom</code> files in Finder to preview Kickstart version, encoding, checksum validity, hashes, and embedded <code>$4AFC</code> Resident modules.</li>
+<li><strong>Machine Readiness &amp; Canonical Recommendations:</strong> Readiness dashboard across all 13 Amiga models with Wikimedia Commons hardware photography and star badges on canonical recommended ROMs.</li>
+<li><strong>Emulator &amp; WHDLoad Export Presets:</strong> Export or symlink matched ROMs into exact layouts expected by <strong>vAmiga</strong>, <strong>FS-UAE</strong>, <strong>Amiberry</strong>, <strong>RetroArch (PUAE)</strong>, and <strong>WHDLoad (<code>Devs:Kickstarts</code>)</strong>.</li>
+<li><strong>Side-by-Side ROM Diff:</strong> Compare metadata, checksums, Resident module version changes, and patched byte ranges.</li>
+<li><strong>Expanded Catalog (148 profiles):</strong> Adds Hyperion Kickstart <strong>3.1.4</strong>, <strong>3.2</strong>, <strong>3.2.1</strong>, <strong>3.2.2</strong>, <strong>DiagROM v1.2.1 / v1.3</strong>, <strong>AROS m68k</strong>, and <strong>EmuTOS for Amiga</strong>.</li>
+<li><strong>Multi-Folder Scanning, Filters &amp; Audit Export:</strong> Filter by status/quality/chipset, sort by title/version/year/category, scan multiple folders, and export audit reports to Markdown, CSV, or JSON.</li>
+<li><strong>Upgraded Ollama Integration:</strong> Auto-discover models via <code>/api/tags</code>, ground prompts in verified binary telemetry, per-ROM re-research &amp; profile reset, and cancel button for bulk research.</li>
+</ul>
+<p><em>Amiga ROM Explorer never distributes copyrighted ROM images.</em></p>
+
+</section>
+
+
+
+    </main>
+
+    
+      
+        <footer>
+    <p>🍕 <a href="https://about.me/marioesposito" class="link" style="text-decoration: underline;">windrago</a> was here.</p>
+    <div class="footer-buttons">
+        <a href="https://ginnov.github.io/" class="footer-btn"><i class="fas fa-th"></i> Main Projects Page</a>
+        <button id="theme-toggle" class="footer-btn">Toggle Theme</button>
+    </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+          const applyTheme = (theme) => {
+              if (theme === 'dark') {
+                  document.documentElement.classList.add('dark-theme');
+                  document.body.classList.add('dark-theme');
+                  themeToggle.textContent = 'Light Mode';
+              } else {
+                  document.documentElement.classList.remove('dark-theme');
+                  document.body.classList.remove('dark-theme');
+                  themeToggle.textContent = 'Dark Mode';
+              }
+          };
+          
+          const savedTheme = localStorage.getItem('theme') || 
+                             (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          applyTheme(savedTheme);
+          
+          themeToggle.addEventListener('click', () => {
+              const newTheme = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
+              localStorage.setItem('theme', newTheme);
+              applyTheme(newTheme);
+          });
+      }
+  });
+</script>
+
+      
+    
+
+    
+    <script src="/littlethings/common/js/copy-code.js"></script>
+  </body>
+</html>
