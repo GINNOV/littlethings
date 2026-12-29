@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amiga ROM Explorer — User Guide &amp; Practical Recipes - Back to Amiga Dev Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798546349" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Outfit', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('theme') || 
+                           (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          document.body?.classList.add('dark-theme');
+        } else {
+          document.documentElement.classList.remove('dark-theme');
+          document.body?.classList.remove('dark-theme');
+        }
+      })();
+    </script>
+  </head>
+  <body class="dark-theme ">
+    
+    
+      
+        <header>
+    <div class="header-content">
+        <a href="/littlethings/amiga/index.html">
+            <img src="/littlethings/images/back_to_the_amiga.png" alt="Back to Amiga Dev Hub Logo" class="header-logo" onerror="this.onerror=null;this.src='https://placehold.co/180x50/003366/FF8800?text=Amiga+Dev+Hub&font=press-start-2p';this.alt='Amiga Dev Hub';">
+        </a>
+        <button class="menu-toggle" id="menu-toggle-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+    <nav class="sidebar" id="header-nav">
+        <ul style="font-family: 'Press Start 2P', cursive; font-size: 0.8rem;">
+            <li><a href="/littlethings/amiga/index.html" id="nav-projects" class="">PROJECTS</a></li>
+            <li><a href="/littlethings/amiga/walkthroughs.html" id="nav-tutorials" class="">TUTORIALS</a></li>
+            <li><a href="/littlethings/amiga/resources.html" id="nav-resources" class="">RESOURCES</a></li>
+            <li><a href="/littlethings/amiga/about.html" id="nav-about" class="">ABOUT</a></li>
+        </ul>
+    </nav>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const menuToggle = document.getElementById('menu-toggle-btn');
+      const sidebar = document.querySelector('#header-nav ul');
+      if (menuToggle && sidebar) {
+          if (window.innerWidth < 768) sidebar.classList.add('hidden');
+          menuToggle.addEventListener('click', () => sidebar.classList.toggle('hidden'));
+          window.addEventListener('resize', () => {
+              if (window.innerWidth >= 768) {
+                  sidebar.classList.remove('hidden');
+              } else {
+                  sidebar.classList.add('hidden');
+              }
+          });
+      }
+  });
+</script>
+
+      
+    
+
+    <main class="content-page">
+      
+<section>
+  <h2>Amiga ROM Explorer — User Guide &amp; Practical Recipes</h2>
+  <h1 id="amiga-rom-explorer--user-guide">Amiga ROM Explorer — User Guide</h1>
+<p>Amiga ROM Explorer is a native macOS Kickstart ROM workbench, firmware atlas, and Quick Look previewer for Commodore Amiga preservationists, retro-hardware owners, and emulator users.</p>
+<blockquote>
+<p><strong>Legal note:</strong> Amiga ROM Explorer never bundles, downloads, or redistributes copyrighted Commodore or Hyperion ROM images. All inspection, patching, and custom building operate strictly on files you legally own locally.</p>
+</blockquote>
+<hr>
+<h2 id="1-quick-start">1. Quick Start</h2>
+<p>On first launch, the Setup Wizard lets you choose between two modes:</p>
+<ul>
+<li><strong>Reference Catalog Mode (default):</strong> Browse all <strong>148 researched firmware profiles</strong> immediately — including Kickstart <code>0.7</code>–<code>3.1</code>, modern Hyperion <code>3.1.4</code> / <code>3.2</code> / <code>3.2.1</code> / <code>3.2.2</code>, <code>DiagROM v1.2.1</code> / <code>v1.3</code>, <code>AROS m68k</code>, <code>EmuTOS</code>, CDTV/CD32/A570 Extended ROMs, A3000 Boot ROMs, A1000 Bootstrap, and classic freezer cartridges.</li>
+<li><strong>Local Library Mode:</strong> Point <strong>Settings → Local library</strong> at <strong>one or more folders</strong> on your Mac (e.g., Amiga Forever, FS-UAE, Downloads). Amiga ROM Explorer scans recursively in a single pass, hashes <code>.rom</code>, <code>.bin</code>, <code>.adf</code>, and <strong>in-memory <code>.zip</code> archives</strong> using streaming MD5, and links every recognized file to its catalog entry.</li>
+</ul>
+<hr>
+<h2 id="2-catalog-filters--hardware-readiness">2. Catalog, Filters &amp; Hardware Readiness</h2>
+<ul>
+<li><strong>Sidebar Collections:</strong> Browse by firmware type (<code>Kickstart</code>, <code>Extended ROM</code>, <code>Boot ROM</code>, <code>Bootstrap</code>, <code>Cartridges</code>) or by Amiga hardware model (<code>A1000</code> through <code>A4000T</code>, <code>CDTV</code>, <code>CD32</code>, <code>A570</code>).</li>
+<li><strong>Filter Chips &amp; Sorting:</strong> Narrow the ROM list by:
+<ul>
+<li><strong>Status:</strong> <code>All</code>, <code>On Disk</code>, <code>Missing</code></li>
+<li><strong>Quality:</strong> <code>All</code>, <code>Verified Good</code>, <code>Recommended</code> (star badge = canonical ROM for that machine)</li>
+<li><strong>Chipset:</strong> <code>All</code>, <code>OCS</code>, <code>ECS</code>, <code>AGA</code></li>
+<li>Sort by <strong>Title</strong>, <strong>Version</strong>, <strong>Year</strong>, or <strong>Category</strong>.</li>
+</ul>
+</li>
+<li><strong>Hardware Readiness Dashboard:</strong> Select <strong>Hardware Readiness</strong> in the sidebar to see a visual grid of all 13 Amiga systems with real museum photography and a live checklist (<code>Ready</code>, <code>Partial</code>, <code>Missing ROMs</code>).</li>
+</ul>
+<hr>
+<h2 id="3-binary-inspection--finder-quick-look">3. Binary Inspection &amp; Finder Quick Look</h2>
+<p>Selecting any on-disk ROM — or dropping any <code>.rom</code>, <code>.bin</code>, <code>.adf</code>, or <code>.zip</code> file onto the window (<strong>File → Identify ROM File…</strong>, <code>⌘I</code>) — runs the 68k binary inspector:</p>
+<ul>
+<li><strong>Kickstart Header:</strong> Reads <code>$1111</code> (256 KB), <code>$1114</code> (512 KB), and <code>$1116</code> (Extended/CD32) magic headers, ROM version/revision, Exec version/revision, and initial PC.</li>
+<li><strong>Native Amiga Checksum:</strong> Verifies the 32-bit big-endian additive end-around-carry checksum at <code>end − $18</code>. Invalid dumps are flagged immediately.</li>
+<li><strong><code>$4AFC</code> Resident Modules:</strong> Scans and lists embedded libraries, devices, resources, and tasks with their ROM address, version, and type.</li>
+<li><strong>Automatic Format Detection:</strong> Detects <strong>16-bit byte-swapped</strong> EPROM dumps, <strong>Cloanto <code>AMIROMTYPE1</code></strong> encrypted images (decrypting automatically when <code>rom.key</code> sits nearby), and <strong>split HI/LO chip pairs</strong> (<code>U6A</code>/<code>U6B</code>, <code>ROM0</code>/<code>ROM1</code>).</li>
+<li><strong>Hashes with One-Click Copy:</strong> Copy MD5, SHA-1, and CRC32 directly from the detail or inspector sheet.</li>
+<li><strong>Finder Quick Look:</strong> After launching the app once, select any <code>.rom</code> file in Finder and press <strong>Spacebar</strong> for an instant preview of its header, checksum status, hashes, and embedded modules.</li>
+</ul>
+<hr>
+<h2 id="4-rom-workshop-e">4. ROM Workshop (<code>⌘E</code>)</h2>
+<p>Every edit in the <strong>ROM Workshop</strong> happens non-destructively in memory with full <strong>Undo / Redo</strong>, <strong>Reset</strong>, live <strong>Amiga checksum status</strong>, and <strong>Export ROM…</strong> (always writes to a new file).</p>
+<h3 id="tab-1--eprom-prep">Tab 1 — EPROM Prep</h3>
+<ul>
+<li><strong>Repair Amiga Checksum:</strong> Recomputes and writes a valid checksum at <code>end − $18</code>.</li>
+<li><strong>16-bit Byte-Swap:</strong> Converts between emulator big-endian order and EPROM programmer byte order (e.g., XGecu / TL866).</li>
+<li><strong>Double 256 KB → 512 KB:</strong> Mirrors a Kickstart 1.2/1.3 image twice so it burns cleanly onto 27C400 / 27C4096 chips.</li>
+<li><strong>Split → HI (<code>U6A</code>) + LO (<code>U6B</code>):</strong> Splits a 32-bit 512 KB ROM into paired 16-bit chip dumps for A1200/A3000/A4000 hardware.</li>
+<li><strong>Join HI + LO → Single ROM:</strong> Interleaves two 16-bit chip dumps back into one emulator-ready <code>.rom</code>.</li>
+<li><strong>Decrypt Cloanto ROM:</strong> Decrypts an <code>AMIROMTYPE1</code> ROM using your local <code>rom.key</code>.</li>
+</ul>
+<h3 id="tab-2--patch--hex">Tab 2 — Patch &amp; Hex</h3>
+<ul>
+<li><strong>Apply <code>.ips</code> / <code>.bps</code> Patch:</strong> Applies standard IPS (including RLE &amp; truncation) and BPS v1 patches (with CRC32 verification of source, target, and patch). Optional <strong>Auto-repair checksum</strong> keeps the Amiga checksum valid.</li>
+<li><strong>Export <code>.ips</code> Patch:</strong> Generates a shareable <code>.ips</code> diff between the original ROM and your modified working buffer.</li>
+<li><strong>Bounded String Editor:</strong> Searches printable ASCII strings inside the ROM and lets you edit them <strong>strictly in-place</strong> with a live byte-length counter so pointers are never shifted.</li>
+<li><strong>Hex Patcher:</strong> Write hex bytes at any offset (<code>0x...</code> or <code>$...</code>) with a live <strong>Diff vs Original</strong> panel showing exact changed byte ranges.</li>
+</ul>
+<h3 id="tab-3--module-builder-native-macos-remus-style">Tab 3 — Module Builder (Native macOS Remus-style)</h3>
+<ul>
+<li>Choose a target layout: <strong>256 KB (<code>$FC0000</code>)</strong>, <strong>512 KB (<code>$F80000</code>)</strong>, or <strong>1 MB Extended (<code>$E00000</code> + <code>$F80000</code>)</strong>.</li>
+<li><strong>Extract</strong> any <code>$4AFC</code> Resident module from your base ROM, or <strong>Strip / Restore</strong> modules non-destructively.</li>
+<li><strong>Add AmigaDOS Hunk Modules</strong> (<code>.library</code>, <code>.device</code>, filesystems) — the built-in relocator parses <code>HUNK_HEADER</code>, <code>HUNK_CODE</code>, <code>HUNK_DATA</code>, <code>HUNK_BSS</code>, <code>HUNK_RELOC32</code>, and <code>HUNK_RELOC32SHORT</code> and relocates 32-bit addresses directly to the target ROM base address.</li>
+<li>Check the live <strong>Capacity Gauge</strong> and <strong>Pre-Flight Checks</strong> (warns about missing <code>exec.library</code>, duplicates, or space overflow).</li>
+<li>Click <strong>Build Custom ROM</strong>, then <strong>Test in Emulator</strong> (auto-detects <code>vAmiga</code>, <code>FS-UAE</code>, <code>Amiberry</code>, or reveals the staged ROM in Finder), <strong>Export ROM…</strong>, or <strong>Export 1 MB Extended + Standard Pair…</strong>.</li>
+</ul>
+<hr>
+<h2 id="5-emulator--whdload-export--audit-reports">5. Emulator &amp; WHDLoad Export + Audit Reports</h2>
+<ul>
+<li>Open <strong>File → Export for Emulator…</strong> to copy or symlink your matched on-disk ROMs into exact layouts expected by <strong>vAmiga</strong>, <strong>FS-UAE</strong>, <strong>Amiberry</strong>, <strong>RetroArch (PUAE)</strong>, and <strong>WHDLoad (<code>Devs:Kickstarts</code>)</strong>. ROMs stored inside <code>.zip</code> archives are automatically extracted and copied.</li>
+<li>In <strong>Settings</strong>, click <strong>Export Report</strong> beside your scan summary to save a Markdown (<code>.md</code>), CSV (<code>.csv</code>), or JSON (<code>.json</code>) audit of mismatches, unrecognized files, and skipped archives.</li>
+</ul>
+<hr>
+<h2 id="6-optional-local-ollama-enrichment">6. Optional Local Ollama Enrichment</h2>
+<p>Amiga ROM Explorer works 100% offline using its shipped 148-profile research cache. To generate deeper AI notes for uncached or custom ROMs:</p>
+<ol>
+<li>Install <a href="https://ollama.com/download">Ollama</a> and pull a model (e.g., <code>ollama pull llama3.2</code>).</li>
+<li>Enable <strong>LLM sub-agents</strong> in <strong>Settings</strong> and click <strong>Test Ollama Connection</strong> — installed models populate automatically in the model picker.</li>
+<li>For on-disk ROMs, prompts are grounded in verified binary telemetry (header, checksum status, and actual <code>$4AFC</code> Resident modules).</li>
+<li>Use <strong>Re-research with Ollama</strong> per ROM or <strong>Refresh Missing Research</strong> / <strong>Cancel</strong> in the sidebar.</li>
+</ol>
+<hr>
+<p>Ready for concrete walkthroughs? See <strong><a href="#amiga-rom-explorer--practical-recipes">Practical Recipes</a></strong>.</p>
+<hr>
+<h1 id="amiga-rom-explorer--practical-recipes">Amiga ROM Explorer — Practical Recipes</h1>
+<p>Step-by-step walkthroughs for real-world Amiga ROM tasks using <strong>Amiga ROM Explorer 3.0</strong>.</p>
+<hr>
+<h2 id="recipe-1-identify-an-unknown-rom-or-zip-file">Recipe 1: Identify an Unknown <code>.rom</code> or <code>.zip</code> File</h2>
+<p><strong>Goal:</strong> Find out which Kickstart version an unknown file is, whether its dump is healthy, and what modules are inside — without adding it to your library.</p>
+<ol>
+<li>Drag the <code>.rom</code>, <code>.bin</code>, <code>.adf</code>, or <code>.zip</code> file anywhere onto the <strong>Amiga ROM Explorer</strong> window (or press <code>⌘I</code> / <strong>File → Identify ROM File…</strong>).</li>
+<li>In the <strong>ROM Inspector</strong> sheet, read the <strong>Header &amp; Checksums</strong> card:
+<ul>
+<li>Check <strong>Kickstart Version</strong> and <strong>ROM Layout</strong> (e.g., <code>v34.5 · 256 KB Kickstart</code>).</li>
+<li>Verify <strong>Native Checksum</strong> shows a green <strong>Valid</strong> badge.</li>
+<li>If the file is encrypted by Cloanto, place your <code>rom.key</code> in the same folder and re-open it.</li>
+</ul>
+</li>
+<li>If the MD5 matches a known entry, click <strong>Show in Catalog</strong> to jump directly to its hardware compatibility and history notes.</li>
+<li>Use the filter box under <strong>Resident Modules</strong> (e.g., type <code>scsi</code> or <code>dos</code>) to inspect exact embedded library/device versions.</li>
+</ol>
+<blockquote>
+<p><strong>Quick tip:</strong> Select any <code>.rom</code> file in Finder and press <strong>Spacebar</strong> to see the same telemetry via Quick Look.</p>
+</blockquote>
+<hr>
+<h2 id="recipe-2-prep-a-kickstart-13-rom-for-a-27c400-eprom-amiga-500">Recipe 2: Prep a Kickstart 1.3 ROM for a 27C400 EPROM (Amiga 500)</h2>
+<p><strong>Goal:</strong> Convert a standard 256 KB big-endian Kickstart 1.3 ROM into a 512 KB byte-swapped image ready for an XGecu/TL866 EPROM programmer.</p>
+<ol>
+<li>Select your on-disk Kickstart 1.3 ROM in the catalog and click <strong>Open in Workshop</strong> (or press <code>⌘E</code> and load it manually).</li>
+<li>Confirm the top status pill says <strong>Checksum valid</strong> (<code>256 KB</code>).</li>
+<li>On the <strong>EPROM Prep</strong> tab:
+<ul>
+<li>Click <strong>Run</strong> on <strong>Double 256 KB → 512 KB</strong>. The buffer becomes <code>512 KB</code> (<code>27C400</code>/<code>27C4096</code> ready) and the checksum remains valid.</li>
+<li>Click <strong>Run</strong> on <strong>16-bit Byte-Swap</strong> so each 16-bit word matches little-endian EPROM programmer expectations.</li>
+</ul>
+</li>
+<li>Click <strong>Export ROM…</strong> and save as <code>kick13-27c400-swapped.bin</code>.</li>
+<li>Burn to your erased 27C400/27C4096 EPROM and verify against the exported file.</li>
+</ol>
+<hr>
+<h2 id="recipe-3-split-a-512-kb-amiga-1200-kickstart-into-u6a-hi--u6b-lo-chips">Recipe 3: Split a 512 KB Amiga 1200 Kickstart into <code>U6A</code> (HI) &amp; <code>U6B</code> (LO) Chips</h2>
+<p><strong>Goal:</strong> Prepare paired 16-bit EPROM images for a 32-bit Amiga (<code>A1200</code>, <code>A3000</code>, <code>A4000</code>).</p>
+<ol>
+<li>Open your verified-good 512 KB Kickstart 3.1 (<code>r40.068</code>) in <strong>ROM Workshop</strong>.</li>
+<li>On the <strong>EPROM Prep</strong> tab, click <strong>Run</strong> on <strong>Split → HI (U6A) + LO (U6B)</strong>.</li>
+<li>Choose an output folder. The app writes:
+<ul>
+<li><code>&lt;name&gt;-HI-U6A.bin</code> (256 KB, even 16-bit words)</li>
+<li><code>&lt;name&gt;-LO-U6B.bin</code> (256 KB, odd 16-bit words)</li>
+</ul>
+</li>
+<li><em>(Optional programmer step)</em> Load each <code>.bin</code> back into the workshop, run <strong>16-bit Byte-Swap</strong>, and re-export if your programmer expects byte-swapped input.</li>
+<li><strong>Sanity check:</strong> Click <strong>Join HI + LO → Single ROM</strong>, pick both unswapped chips, and confirm the top badge returns to <strong>Checksum valid</strong> with the exact original MD5!</li>
+</ol>
+<hr>
+<h2 id="recipe-4-decrypt-an-amiga-forever-cloanto-rom-with-your-romkey">Recipe 4: Decrypt an Amiga Forever Cloanto ROM with Your <code>rom.key</code></h2>
+<p><strong>Goal:</strong> Convert a legally purchased Cloanto <code>AMIROMTYPE1</code> encrypted ROM into a plain unencrypted <code>.rom</code> for MiSTer FPGA, vAmiga, or real hardware.</p>
+<ol>
+<li>Open the encrypted <code>.rom</code> file in <strong>ROM Workshop</strong> (<code>⌘E</code>). The <strong>Encoding</strong> row displays <code>Cloanto Encrypted (Needs rom.key)</code>.</li>
+<li>On the <strong>EPROM Prep</strong> tab, click <strong>Run</strong> on <strong>Decrypt Cloanto ROM</strong>.</li>
+<li>Select your <code>rom.key</code> file when prompted.</li>
+<li>Confirm the status updates to <strong>Checksum valid</strong> and the Kickstart header version appears.</li>
+<li>Click <strong>Export ROM…</strong> to save the unencrypted <code>.rom</code>.</li>
+</ol>
+<hr>
+<h2 id="recipe-5-apply-a-community-ipsbps-patch-or-create-your-own-ips-patch">Recipe 5: Apply a Community <code>.ips</code>/<code>.bps</code> Patch (or Create Your Own <code>.ips</code> Patch)</h2>
+<p><strong>Goal:</strong> Safely patch a Kickstart ROM and verify every modified byte before saving.</p>
+<h3 id="applying-a-patch">Applying a patch</h3>
+<ol>
+<li>Load your clean base ROM in <strong>ROM Workshop</strong> and switch to <strong>Patch &amp; Hex</strong>.</li>
+<li>Leave <strong>Auto-repair checksum</strong> turned on.</li>
+<li>Click <strong>Apply .ips / .bps Patch…</strong> and choose the patch file.
+<ul>
+<li>For <code>.bps</code> patches, CRC32 checksums of both the source ROM and patched output are verified automatically.</li>
+</ul>
+</li>
+<li>Review the <strong>Live Diff vs Original</strong> card to inspect differing byte counts and exact <code>$OFFSET</code> ranges.</li>
+<li>Click <strong>Test in Emulator</strong> or <strong>Export ROM…</strong>.</li>
+</ol>
+<h3 id="creating-a-shareable-ips-patch">Creating a shareable <code>.ips</code> patch</h3>
+<ol>
+<li>Start from the clean original ROM in <strong>ROM Workshop</strong>.</li>
+<li>Make your edits (string edit, hex patch, or module change).</li>
+<li>Click <strong>Export .ips Patch…</strong> to save only the binary delta — share the <code>.ips</code> file without ever redistributing copyrighted ROM bytes.</li>
+</ol>
+<hr>
+<h2 id="recipe-6-build-a-custom-1-mb-kickstart-rom-e00000--f80000">Recipe 6: Build a Custom 1 MB Kickstart ROM (<code>$E00000 + $F80000</code>)</h2>
+<p><strong>Goal:</strong> Inject modern AmigaDOS hunk modules (e.g., <code>compactflash.device</code>, <code>PFS3AIO</code>, updated <code>icon.library</code>) into a custom 1 MB extended Kickstart build.</p>
+<ol>
+<li>Open your 512 KB base Kickstart ROM (e.g., <code>3.1 r40.068</code> for A1200) in <strong>ROM Workshop</strong> and switch to the <strong>Module Builder</strong> tab.</li>
+<li>Under <strong>Custom Kickstart Layout</strong>, select <strong>1 MB Extended ($E00000 + $F80000)</strong>.
+<ul>
+<li>Standard 512 KB stays intact in the upper <code>$F80000</code> half; your new modules are relocated to <code>$E00000</code> in the lower half.</li>
+</ul>
+</li>
+<li><em>(Optional)</em> In <strong>Base ROM Resident Modules</strong>, click <strong>Extract</strong> to save any existing module, or <strong>Strip</strong> to disable an unwanted resident (such as <code>workbench.library</code> if loading it from disk).</li>
+<li>Click <strong>Add Module…</strong> and select one or more AmigaDOS hunk binaries (<code>.library</code>, <code>.device</code>, filesystem). Check the <strong>Capacity Gauge</strong> and <strong>Pre-Flight Checks</strong> panel.</li>
+<li>Click <strong>Build Custom ROM</strong>. The app relocates all <code>HUNK_RELOC32</code> / <code>HUNK_RELOC32SHORT</code> pointers to exact ROM addresses and computes valid native Amiga checksums for both halves.</li>
+<li>Click <strong>Test in Emulator</strong> to verify boot in <code>vAmiga</code> / <code>FS-UAE</code>, then click <strong>Export 1 MB Extended + Standard Pair…</strong> (or split each 512 KB half to HI/LO EPROM chips).</li>
+</ol>
+<hr>
+<h2 id="recipe-7-set-up-whdload-vamiga-fs-uae--retroarch-in-one-shot">Recipe 7: Set Up WHDLoad, vAmiga, FS-UAE &amp; RetroArch in One Shot</h2>
+<p><strong>Goal:</strong> Organize ROMs from multiple folders into exact filenames expected by your emulators and WHDLoad.</p>
+<ol>
+<li>Open <strong>Settings</strong> (<code>⌘,</code>) → <strong>Local library</strong> and click <strong>Add Folder…</strong> for each ROM folder you own (e.g., Amiga Forever, Downloads, archive <code>.zip</code> folder).</li>
+<li>Review the scan summary and optionally click <strong>Export Report</strong> (<code>.md</code>, <code>.csv</code>, or <code>.json</code>) to keep an audit log of mismatches or unrecognized files.</li>
+<li>Open <strong>Hardware Readiness</strong> in the sidebar to verify each Amiga system shows <strong>Ready</strong> (e.g., A1200 has <code>KS 3.1 r40.068</code>, CD32 has both Kickstart and Extended ROM).</li>
+<li>Choose <strong>File → Export for Emulator…</strong>.</li>
+<li>Pick a preset (<code>WHDLoad (Devs:Kickstarts)</code>, <code>vAmiga</code>, <code>FS-UAE</code>, <code>Amiberry</code>, or <code>RetroArch (PUAE)</code>), choose <strong>Copy files</strong> or <strong>Create symlinks</strong> (zipped ROMs extract automatically), and click <strong>Export…</strong>.</li>
+</ol>
+<hr>
+<h2 id="recipe-8-customize-a-rom-banner-string-safely-no-pointer-corruption">Recipe 8: Customize a ROM Banner String Safely (No Pointer Corruption)</h2>
+<p><strong>Goal:</strong> Change an ASCII version banner or label inside a ROM without shifting offsets or breaking the checksum.</p>
+<ol>
+<li>Open your ROM in <strong>ROM Workshop</strong> and switch to <strong>Patch &amp; Hex</strong>.</li>
+<li>In <strong>Bounded String Editor</strong>, type a search term (e.g., <code>Kickstart</code> or <code>exec</code>) and click <strong>Scan</strong>.</li>
+<li>Click the matching string row. Notice the live byte counter (e.g., <code>18 / 24 bytes</code>).</li>
+<li>Enter your replacement text — the <strong>Apply</strong> button stays disabled if you exceed the original slot&rsquo;s byte budget, protecting every downstream pointer in the ROM.</li>
+<li>With <strong>Auto-repair checksum</strong> enabled, click <strong>Apply</strong>.</li>
+<li>Use <strong>Undo</strong> / <strong>Redo</strong> anytime, verify <strong>Live Diff vs Original</strong>, test in an emulator, and export via <strong>Export ROM…</strong>.</li>
+</ol>
+
+</section>
+
+
+
+    </main>
+
+    
+      
+        <footer>
+    <p>🍕 <a href="https://about.me/marioesposito" class="link" style="text-decoration: underline;">windrago</a> was here.</p>
+    <div class="footer-buttons">
+        <a href="https://ginnov.github.io/" class="footer-btn"><i class="fas fa-th"></i> Main Projects Page</a>
+        <button id="theme-toggle" class="footer-btn">Toggle Theme</button>
+    </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+          const applyTheme = (theme) => {
+              if (theme === 'dark') {
+                  document.documentElement.classList.add('dark-theme');
+                  document.body.classList.add('dark-theme');
+                  themeToggle.textContent = 'Light Mode';
+              } else {
+                  document.documentElement.classList.remove('dark-theme');
+                  document.body.classList.remove('dark-theme');
+                  themeToggle.textContent = 'Dark Mode';
+              }
+          };
+          
+          const savedTheme = localStorage.getItem('theme') || 
+                             (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          applyTheme(savedTheme);
+          
+          themeToggle.addEventListener('click', () => {
+              const newTheme = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
+              localStorage.setItem('theme', newTheme);
+              applyTheme(newTheme);
+          });
+      }
+  });
+</script>
+
+      
+    
+
+    
+    <script src="/littlethings/common/js/copy-code.js"></script>
+  </body>
+</html>
