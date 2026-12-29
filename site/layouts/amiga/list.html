@@ -348,17 +348,18 @@
             cryptic filenames.
           </p>
           <p>
-            Amiga ROM Explorer 2.0 is a full native macOS ROM workbench with
-            148 researched profiles (including Kickstart 3.1.4/3.2.x, DiagROM,
-            AROS m68k, and EmuTOS), a 68k binary inspector with native checksums
-            and <code>$4AFC</code> Resident module scanning, drag-and-drop and
-            in-memory <code>.zip</code> identification, Finder Quick Look
-            previews, side-by-side diffs, emulator/WHDLoad export presets, and
-            optional Ollama enrichment. Sparkle keeps updates flowing.
+            Amiga ROM Explorer 3.0 is a complete native macOS ROM workbench —
+            148 researched profiles (including Kickstart 3.1.4–3.2.2, DiagROM,
+            AROS m68k, and EmuTOS), 68k binary inspection, Finder Quick Look,
+            and the new <strong>ROM Workshop</strong> (EPROM HI/LO split/join,
+            256→512 KB doubling, byte-swap, Cloanto decrypt, IPS/BPS patching,
+            safe string/hex editing, and AmigaDOS hunk relocation for custom
+            512 KB / 1 MB Kickstarts). Includes a full User Guide and 8 practical
+            recipes.
           </p>
           <div class="project-button-container">
             <a
-              href="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v2.0.9/AmigaROMExplorer-2.0_9.dmg"
+              href="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.0.10/AmigaROMExplorer-3.0_10.dmg"
               target="_blank"
               class="download-button project-button icon-only"
               aria-label="Download"
@@ -372,6 +373,13 @@
               aria-label="Source code"
             >
               <i class="fab fa-github"></i>
+            </a>
+            <a
+              href="{{ "amiga/amigaromexplorer_guide.html" | relURL }}"
+              class="changelog-button project-button"
+              aria-label="User Guide"
+            >
+              <i class="fas fa-graduation-cap"></i>Guide
             </a>
             <a
               href="{{ "amiga/amigaromexplorer_learnmore.html" | relURL }}"
