@@ -1,15 +1,78 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
-    <channel>
-        <title>Amiga ROM Explorer Changelog</title>
-        <item>
-            <title>Version 3.2.1</title>
-            <description><![CDATA[
-Amiga ROM Explorer 3.2.1 (build 13)
+  <channel>
+    <title>Amiga ROM Explorer Changelog</title>
+    <item>
+      <title>Version 3.2.1 (Build 13)</title>
+      <description><![CDATA[
+<h4>Modal ROM Workshop &amp; Navigation Fix</h4>
+<ul>
+    <li><strong>Modal ROM Workshop Dialog:</strong> Moved <strong>ROM Workshop</strong> out of the 3-column split-view detail pane into its own spacious modal sheet (<code>980×680</code> min / <code>1080×740</code> ideal) with <strong>Done</strong> (<code>Esc</code>), matching <code>Compare ROMs</code>, <code>Export for Emulator</code>, and <code>Settings</code>. Opening and closing the Workshop now preserves your active sidebar and detail navigation state.</li>
+    <li><strong>Hardware Readiness Navigation Fix:</strong> Clicking any ROM in the list while viewing <strong>Hardware Readiness</strong> now immediately switches the detail pane to that ROM.</li>
+</ul>
 ]]></description>
-            <sparkle:releaseNotesLink>https://github.com/GINNOV/AmigaROMExplorer/releases</sparkle:releaseNotesLink>
-            <pubDate>Tue, 29 Dec 2026 16:40:30 +0000</pubDate>
-            <enclosure url="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.2.1.13/AmigaROMExplorer-3.2.1_13.zip" sparkle:version="13" sparkle:shortVersionString="3.2.1" sparkle:edSignature="ss8fk+/JEqxSvz2rxTIKb0ulnh1r/0KxzmVkth57IAy7YgcFhJneWRyVqoYf1ZnDaxIjpL4zY33NAdd1nLEBBA==" length="6097867" type="application/octet-stream" />
-        </item>
-    </channel>
+      <pubDate>Tue, 29 Dec 2026 16:40:30 +0000</pubDate>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.2.1.13/AmigaROMExplorer-3.2.1_13.zip" sparkle:version="13" sparkle:shortVersionString="3.2.1" sparkle:edSignature="ss8fk+/JEqxSvz2rxTIKb0ulnh1r/0KxzmVkth57IAy7YgcFhJneWRyVqoYf1ZnDaxIjpL4zY33NAdd1nLEBBA==" length="6097867" type="application/octet-stream" />
+    </item>
+    <item>
+      <title>Version 3.2 (Build 12)</title>
+      <description><![CDATA[
+<h4>Welcome Dashboard, Modal Settings, Built-In MCP Server &amp; Scanner Fixes</h4>
+<ul>
+    <li><strong>Interactive Welcome Dashboard:</strong> Replaced the sparse empty state with an 8-card launchpad straight into every tool, plus upgraded Setup Wizard, About window, and direct Workshop tab routing.</li>
+    <li><strong>Modal 3-Tab Settings (<code>⌘,</code>):</strong> Converted Settings into a modal sheet organized into <strong>Library</strong>, <strong>Ollama AI</strong>, and <strong>MCP Server</strong> tabs with auto-save footer and <strong>Done</strong> button.</li>
+    <li><strong>Built-In Headless Stdio MCP Server (<code>--mcp-server</code>):</strong> Connect Claude Desktop, Cursor, Codex, or Antigravity directly with zero Dock icon or window. Exposes 9 tools (<code>search_catalog</code>, <code>inspect_rom</code>, <code>scan_library</code>, <code>hardware_readiness</code>, <code>compare_roms</code>, <code>save_research_profile</code>, <code>prep_eprom</code>, <code>patch_rom</code>, <code>kickstart13_boot_screen</code>) plus copyable config snippets and a live handshake tester.</li>
+    <li><strong>Space-Efficient Ollama Default:</strong> Switched recommended model from <code>llama3.2</code> (~2.0 GB) to <strong><code>qwen2.5:1.5b</code> (~986 MB)</strong> and hardened JSON decoding for compact 1B–1.5B models.</li>
+    <li><strong>Scanner &amp; Catalog Fixes:</strong> Scans <code>.adf</code> and WHDLoad machine suffixes (<code>.a500</code>–<code>.a4000t</code>, <code>.cd32</code>, <code>.cdtv</code>) loose and inside <code>.zip</code>s, stops skipping <code>Encrypted-Needs-rom.key</code> folders as Keynote bundles, deduplicates loose and zipped duplicates, and adds missing bootable beta <code>.adf</code> MD5s to <code>checksums.tsv</code>.</li>
+</ul>
+]]></description>
+      <pubDate>Tue, 29 Dec 2026 16:09:22 +0000</pubDate>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.2.12/AmigaROMExplorer-3.2_12.zip" sparkle:version="12" sparkle:shortVersionString="3.2" sparkle:edSignature="SOvGyo9mUJFs2JI2ou7aIOmosEpWQsiPuDJIRwJQtAofMO80Gl3KqfkW2ud0T/xM798iQKMm7xNNzJk09B+CDQ==" length="6090597" type="application/octet-stream" />
+    </item>
+    <item>
+      <title>Version 3.1 (Build 11)</title>
+      <description><![CDATA[
+<h4>Kickstart 1.3 Boot Screen Palette &amp; Vector Editor</h4>
+<ul>
+    <li><strong>Live 320×200 Software Renderer:</strong> Pixel-accurate preview of the classic Kickstart 1.3 (<code>r34.005</code>) hand-and-disk screen (256 KB &amp; doubled 512 KB <code>27C400</code> images) with toggles for <strong>Nodes</strong>, <strong>Text Layer</strong>, and <strong>4:3 CRT</strong> aspect ratio.</li>
+    <li><strong>4-Color 12-bit <code>$0RGB</code> Palette Editor &amp; Presets:</strong> Native color pickers, <code>R</code>/<code>G</code>/<code>B</code> nibble steppers, coalesced Undo/Redo, and one-click presets (<strong>Original</strong>, <strong>Midnight Dark</strong>, <strong>Amber CRT</strong>, <strong>Phosphor Green</strong>, <strong>Synthwave</strong>, <strong>WB 2.x Grey</strong>).</li>
+    <li><strong>Interactive Vector &amp; Flood-Fill Canvas + SVG Round-Trip:</strong> Move vertices/seeds, draw polyline strokes, place flood-fill seeds, monitor live <code>412 B</code> / <code>310 B</code> budgets, and export/import SVGs compatible with Inkscape and <code>AmigaBootLogo</code>.</li>
+</ul>
+]]></description>
+      <pubDate>Tue, 29 Dec 2026 15:44:20 +0000</pubDate>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.1.11/AmigaROMExplorer-3.1_11.zip" sparkle:version="11" sparkle:shortVersionString="3.1" sparkle:edSignature="0f9Ackke5Bce/i50Y5TjP+e7R8Qf4rtp+o8MZfSkf8cCl9wUo0iQE7j1EmWNpvrccn0EvB2nF2P5w8dAZ2Y+CA==" length="5879348" type="application/octet-stream" />
+    </item>
+    <item>
+      <title>Version 3.0 (Build 10)</title>
+      <description><![CDATA[
+<h4>ROM Workshop &amp; Custom Kickstart Builder</h4>
+<ul>
+    <li><strong>EPROM Hardware Prep:</strong> Repair native Amiga checksums, 16-bit byte-swap, double 256 KB → 512 KB (<code>27C400</code>/<code>27C4096</code>), split/join <code>HI (U6A)</code> + <code>LO (U6B)</code> chips, and decrypt Cloanto <code>AMIROMTYPE1</code> images with <code>rom.key</code>.</li>
+    <li><strong>IPS &amp; BPS Patcher + Safe Hex/String Editor:</strong> Apply <code>.ips</code>/<code>.bps</code> patches, export <code>.ips</code> deltas, edit ASCII strings strictly in-place, patch hex bytes, Undo/Redo, and review live byte diffs.</li>
+    <li><strong>AmigaDOS Hunk Relocator &amp; Builder:</strong> Extract/strip base <code>$4AFC</code> Residents, relocate hunk modules into custom 256 KB, 512 KB, or 1 MB Extended ROMs, and test-launch in <strong>vAmiga</strong>, <strong>FS-UAE</strong>, or <strong>Amiberry</strong>.</li>
+    <li><strong>Documentation:</strong> Added User Guide and practical step-by-step recipes (including online guide on <code>ginnov.github.io</code>).</li>
+</ul>
+]]></description>
+      <pubDate>Tue, 29 Dec 2026 12:11:22 +0000</pubDate>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.0.10/AmigaROMExplorer-3.0_10.zip" sparkle:version="10" sparkle:shortVersionString="3.0" sparkle:edSignature="B4n6RvqRYCD2pYA8s00+g+21uRsT/0n6vwAy6mg34meV65k/BxcXw+IEszTeqvz5eUJDPNFQR+MNe4ogAYkrAA==" length="5659752" type="application/octet-stream" />
+    </item>
+    <item>
+      <title>Version 2.0 (Build 9)</title>
+      <description><![CDATA[
+<h4>68k Binary Inspector, Quick Look &amp; Modern ROM Catalog</h4>
+<ul>
+    <li><strong>68k Binary Inspector &amp; Finder Quick Look:</strong> Parse Kickstart headers, native checksums, <code>$4AFC</code> Resident modules, MD5/SHA-1/CRC32, byte-swapped/split/Cloanto detection, drag-and-drop identifier (<code>⌘I</code>), in-memory <code>.zip</code> scanning, and Finder Spacebar previews.</li>
+    <li><strong>Hardware Readiness &amp; Emulator Export:</strong> Checklists across 13 Amiga models, canonical ROM badges, side-by-side ROM diff, and copy/symlink presets for <strong>vAmiga</strong>, <strong>FS-UAE</strong>, <strong>Amiberry</strong>, <strong>RetroArch</strong>, and <strong>WHDLoad</strong>.</li>
+    <li><strong>Expanded Catalog (148 profiles):</strong> Added Hyperion Kickstart 3.1.4–3.2.2, DiagROM, AROS m68k, EmuTOS, museum hardware photos, and upgraded Ollama integration.</li>
+</ul>
+]]></description>
+      <pubDate>Tue, 29 Dec 2026 12:00:48 +0000</pubDate>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v2.0.9/AmigaROMExplorer-2.0_9.zip" sparkle:version="9" sparkle:shortVersionString="2.0" sparkle:edSignature="n7CIISg/hOTOcXsOHiPxeR74Alber4A6qyde2zW15Dm8p/hSxqiACUD5scTbgDhocn8bPITXaKZ2wo4yEKiXCA==" length="5335594" type="application/octet-stream" />
+    </item>
+  </channel>
 </rss>
