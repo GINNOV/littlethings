@@ -4,7 +4,7 @@ layout: "single"
 ---
 
 <p>
-  <strong>Amiga ROM Explorer 3.2.1 (Build 13)</strong> is a native macOS Kickstart ROM workbench, firmware atlas, EPROM prep tool, IPS/BPS patcher, visual Kickstart 1.3 boot screen editor, built-in MCP server for AI agents, and custom 512 KB / 1 MB Kickstart builder for Commodore Amiga preservationists, retro-hardware owners, and emulator users.
+  <strong>Amiga ROM Explorer 3.2.2 (Build 14)</strong> is a native macOS Kickstart ROM workbench, firmware atlas, EPROM prep tool, IPS/BPS patcher, visual Kickstart 1.3 boot screen editor, built-in MCP server for AI agents, and custom 512 KB / 1 MB Kickstart builder for Commodore Amiga preservationists, retro-hardware owners, and emulator users.
 </p>
 
 <img
@@ -15,9 +15,15 @@ layout: "single"
 
 Requires **macOS 15 or later** (universal Apple silicon & Intel binary):
 
-- [Download Amiga ROM Explorer 3.2.1 (Build 13) DMG](https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.2.1.13/AmigaROMExplorer-3.2.1_13.dmg)
+- [Download Amiga ROM Explorer 3.2.2 (Build 14) DMG](https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.2.2.14/AmigaROMExplorer-3.2.2_14.dmg)
 - **[Read the User Guide & 9 Practical Recipes](amigaromexplorer_guide.html)**
-- [All releases & Sparkle ZIP](https://github.com/GINNOV/AmigaROMExplorer/releases/tag/v3.2.1.13) · [Release history (CHANGELOG)](https://github.com/GINNOV/AmigaROMExplorer/blob/master/CHANGELOG.md) · [Source on GitHub](https://github.com/GINNOV/AmigaROMExplorer)
+- [All releases & Sparkle ZIP](https://github.com/GINNOV/AmigaROMExplorer/releases/tag/v3.2.2.14) · [Release history (CHANGELOG)](https://github.com/GINNOV/AmigaROMExplorer/blob/master/CHANGELOG.md) · [Source on GitHub](https://github.com/GINNOV/AmigaROMExplorer)
+
+## What's new in v3.2.2
+
+- **Binary-Aware Split-Chip & Variant Scanning:** Automatically pairs `EVEN`/`ODD` (`HI`/`LO`, `U6A`/`U6B`, `ROM0`/`ROM1`) 16-bit chips to match combined catalog ROMs, plus alternate MD5 matching for byte-swapped, doubled 512 KB (`27C400`), and Cloanto-decrypted dumps.
+- **Valid ROMs Not in Catalog & One-Click Inspect:** Valid unlisted/experimental/patched Kickstarts and split chips appear cleanly in green with detected version, size, and checksum status plus **Inspect** buttons.
+- **Segmented Picker Polish:** Removed the stray `"Settings Section"` label and hid redundant labels on segmented pickers across the app.
 
 ## What's new in v3.2.1
 

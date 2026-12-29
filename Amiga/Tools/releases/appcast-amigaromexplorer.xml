@@ -3,6 +3,21 @@
   <channel>
     <title>Amiga ROM Explorer Changelog</title>
     <item>
+      <title>Version 3.2.2 (Build 14)</title>
+      <description><![CDATA[
+<h4>What's New</h4>
+<ul>
+    <li><strong>Binary-Aware Split-Chip &amp; Variant Scanning:</strong> Automatically pairs split 16-bit <code>EVEN</code>/<code>ODD</code> (<code>HI</code>/<code>LO</code>, <code>U6A</code>/<code>U6B</code>, <code>ROM0</code>/<code>ROM1</code>) chips in memory to match combined catalog ROMs, and matches 16-bit byte-swapped, doubled 512 KB (<code>27C400</code>), and Cloanto-decrypted (with <code>rom.key</code>) variants via alternate MD5s.</li>
+    <li><strong>Valid ROMs Not in Catalog Section:</strong> Classifies valid unlisted, experimental, or patched Kickstarts and split chips cleanly with detected version, size, and native checksum status — plus one-click <strong>Inspect</strong> buttons — instead of flagging them as false checksum mismatches or mystery unrecognized files.</li>
+    <li><strong>Segmented Picker Polish:</strong> Added <code>.labelsHidden()</code> to Settings, ROM Workshop, Boot Screen Editor, and Emulator Export segmented pickers (removing the stray <code>"Settings Section"</code> label).</li>
+    <li><strong>Tests:</strong> Added 3 regression unit tests (<strong>73/73 passing</strong>).</li>
+</ul>
+]]></description>
+      <pubDate>Tue, 29 Dec 2026 17:01:42 +0000</pubDate>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.2.2.14/AmigaROMExplorer-3.2.2_14.zip" sparkle:version="14" sparkle:shortVersionString="3.2.2" sparkle:edSignature="uyd/r1xzTXJTD0V2SG7AaMj89ceYBPa+JgG/l0II4y4w74jiP1OEx17kKz5bKayepXuYDi3ndkCmDEd2jXX2Cg==" length="6132255" type="application/octet-stream" />
+    </item>
+    <item>
       <title>Version 3.2.1 (Build 13)</title>
       <description><![CDATA[
 <h4>Modal ROM Workshop &amp; Navigation Fix</h4>
