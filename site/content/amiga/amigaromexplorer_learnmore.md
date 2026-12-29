@@ -16,7 +16,7 @@ layout: "single"
 Requires **macOS 15 or later** (universal Apple silicon & Intel binary):
 
 - [Download Amiga ROM Explorer 3.0 (Build 10) DMG](https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.0.10/AmigaROMExplorer-3.0_10.dmg)
-- **[Read the User Guide & 8 Practical Recipes](amigaromexplorer_guide.html)**
+- **[Read the User Guide & 9 Practical Recipes](amigaromexplorer_guide.html)**
 - [All releases & Sparkle ZIP](https://github.com/GINNOV/AmigaROMExplorer/releases/tag/v3.0.10) · [Release history (CHANGELOG)](https://github.com/GINNOV/AmigaROMExplorer/blob/master/CHANGELOG.md) · [Source on GitHub](https://github.com/GINNOV/AmigaROMExplorer)
 
 ## What's new in v3.0
@@ -24,7 +24,7 @@ Requires **macOS 15 or later** (universal Apple silicon & Intel binary):
 - **ROM Workshop (`⌘E`) — EPROM Prep:** Repair native Amiga 32-bit checksums, 16-bit byte-swap for XGecu/TL866 programmers, double 256 KB → 512 KB (`27C400`/`27C4096`), split 32-bit Kickstarts into `HI (U6A)` + `LO (U6B)` chips, join them back together, and decrypt Cloanto `AMIROMTYPE1` ROMs with your `rom.key`.
 - **IPS & BPS Patcher + Bounded String / Hex Editor:** Apply `.ips` (including RLE) and `.bps` (`BPS1` with full CRC32 verification) patches, export `.ips` deltas, edit ASCII strings strictly in-place with a live byte budget, patch hex bytes, Undo/Redo, and review a live byte-level diff.
 - **AmigaDOS Hunk Relocator & Custom Kickstart Builder:** Extract or non-destructively strip base `$4AFC` Resident modules, inject & relocate AmigaDOS hunk binaries (`HUNK_RELOC32` / `HUNK_RELOC32SHORT`), build **256 KB (`$FC0000`)**, **512 KB (`$F80000`)**, or **1 MB Extended (`$E00000 + $F80000`)** ROMs with live capacity gauge & pre-flight checks, and test-launch directly in **vAmiga**, **FS-UAE**, or **Amiberry**.
-- **User Guide & 8 Practical Recipes:** Easy-to-follow walkthroughs for burning A500 Kickstart 1.3 EPROMs, splitting A1200 `U6A`/`U6B` chips, decrypting Cloanto ROMs, applying/creating patches, building a 1 MB extended Kickstart, and one-click WHDLoad/emulator setup.
+- **User Guide & 9 Practical Recipes:** Intro to why you would build a custom Amiga ROM, plus easy-to-follow walkthroughs for burning A500 Kickstart 1.3 EPROMs, splitting A1200 `U6A`/`U6B` chips, decrypting Cloanto ROMs, applying/creating patches, building a 1 MB extended Kickstart, one-click WHDLoad/emulator setup, and recoloring/altering the Kickstart 1.3 hand-and-disk boot screen.
 
 ## Highlights from v2.0
 
