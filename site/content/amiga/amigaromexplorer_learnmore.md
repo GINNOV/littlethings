@@ -4,7 +4,7 @@ layout: "single"
 ---
 
 <p>
-  <strong>Amiga ROM Explorer 3.2 (Build 12)</strong> is a native macOS Kickstart ROM workbench, firmware atlas, EPROM prep tool, IPS/BPS patcher, visual Kickstart 1.3 boot screen editor, built-in MCP server for AI agents, and custom 512 KB / 1 MB Kickstart builder for Commodore Amiga preservationists, retro-hardware owners, and emulator users.
+  <strong>Amiga ROM Explorer 3.2.1 (Build 13)</strong> is a native macOS Kickstart ROM workbench, firmware atlas, EPROM prep tool, IPS/BPS patcher, visual Kickstart 1.3 boot screen editor, built-in MCP server for AI agents, and custom 512 KB / 1 MB Kickstart builder for Commodore Amiga preservationists, retro-hardware owners, and emulator users.
 </p>
 
 <img
@@ -15,9 +15,14 @@ layout: "single"
 
 Requires **macOS 15 or later** (universal Apple silicon & Intel binary):
 
-- [Download Amiga ROM Explorer 3.2 (Build 12) DMG](https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.2.12/AmigaROMExplorer-3.2_12.dmg)
+- [Download Amiga ROM Explorer 3.2.1 (Build 13) DMG](https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.2.1.13/AmigaROMExplorer-3.2.1_13.dmg)
 - **[Read the User Guide & 9 Practical Recipes](amigaromexplorer_guide.html)**
-- [All releases & Sparkle ZIP](https://github.com/GINNOV/AmigaROMExplorer/releases/tag/v3.2.12) · [Release history (CHANGELOG)](https://github.com/GINNOV/AmigaROMExplorer/blob/master/CHANGELOG.md) · [Source on GitHub](https://github.com/GINNOV/AmigaROMExplorer)
+- [All releases & Sparkle ZIP](https://github.com/GINNOV/AmigaROMExplorer/releases/tag/v3.2.1.13) · [Release history (CHANGELOG)](https://github.com/GINNOV/AmigaROMExplorer/blob/master/CHANGELOG.md) · [Source on GitHub](https://github.com/GINNOV/AmigaROMExplorer)
+
+## What's new in v3.2.1
+
+- **Modal ROM Workshop Dialog:** **ROM Workshop** now opens in its own spacious modal dialog (`980×680` min / `1080×740` ideal) with **Done** (`Esc`) so browsing and editing never collide, and preserves your active view when closed.
+- **Hardware Readiness Navigation Fix:** Selecting a ROM in the list while viewing **Hardware Readiness** now immediately displays that ROM's details.
 
 ## What's new in v3.2
 
