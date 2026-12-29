@@ -35,17 +35,14 @@
             today, I am coding".
           </p>
           <p>
-            <br />ADF.inder allows you to operate on Amiga Disk images like
-            there's no tomorrow. You can add/remove files, edit content, create
-            images, I mean I haven't found a limitation yet. Click the Details
-            button to see the current list of features.
+            <br />Now at <strong>v1.4.0</strong>, ADF.inder includes <strong>X-Copy Pro</strong> (<code>DOSCOPY</code>, <code>RAW COPY</code> + <code>VERIFY</code>, <code>CHECKDISK</code>, <code>DIFF</code>, <code>FORMAT</code>, <code>BATCH</code>), <strong>NDOS / custom trackloader</strong> inspection, <strong>PixDeluxe IFF Quick Look &amp; Edit in PixDeluxe save-back</strong>, Finder <strong>Open With</strong>, DD/HD floppies &amp; multi-partition RDB HDFs, Bootblock Manager, hex/text editing, inline search, filenotes, and drag-and-drop with Finder.
           </p>
           <p>
             macOS may quarantine the app the first time you open it. Further updates can install automatically without issue. To remove the auto-quarantine, <a href="#remove-quarantine">see this guide</a>.
           </p>
           <div class="project-button-container">
             <a
-              href="https://github.com/GINNOV/ADFinder/releases/download/v1.4.0/ADFinder-1.4.0_1245-arm64.dmg"
+              href="https://github.com/GINNOV/ADFinder/releases/latest"
               target="_blank"
               rel="noopener noreferrer"
               class="download-button project-button icon-only"
@@ -92,8 +89,8 @@
         <div class="md-img-container">
           <img
             src="{{ "images/tools/pixDeluxe.jpg" | relURL }}"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x350/0F172A/FF8800?text=PixDeluxe&font=press-start-2p';this.alt='Hanle IFF Amiga files';"
-            alt="Command line file manager for ADFs"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x350/0F172A/FF8800?text=PixDeluxe&font=press-start-2p';this.alt='Handle IFF Amiga files';"
+            alt="PixDeluxe Amiga IFF pixel-art editor and viewer"
             class="project-image"
           />
         </div>
@@ -101,14 +98,11 @@
           <h3>PixDeluxe</h3>
           <p>
             Say that you have a large collection of Amiga images and you want to
-            easily browse them, or you want to convert them to a different
-            format, or snop meta details, or you want to apply a filter to them.
-            You probably got the point.
+            easily browse them, convert them to a different format, inspect
+            metadata, or draw new pixel art straight into IFF.
           </p>
           <p>
-            Well...well, my dear fellow Amiganian. PixDeluxe is here to save the
-            day. It opens IFF images, it can convert them to PNG, show image
-            format details and more.
+            Now at <strong>v1.3.1</strong>, PixDeluxe includes a <strong>built-in Amiga pixel-art editor</strong>, <strong>bundled Finder Quick Look previews &amp; thumbnails</strong> (open it once to register), a folder browser, metadata &amp; hexdump inspector, batch PNG/JPEG &harr; IFF conversion, and <strong>Edit in PixDeluxe</strong> save-back with ADFinder. Powered by <a href="https://github.com/GINNOV/swiftlibIFF" target="_blank" rel="noopener noreferrer">swiftlibIFF</a>.
           </p>
           <p>
             macOS may quarantine the app the first time you open it. Further updates can install automatically without issue. To remove the auto-quarantine, <a href="#remove-quarantine">see this guide</a>.
@@ -160,7 +154,7 @@
         <div class="md-img-container">
           <img
             src="{{ "images/tools/pixDeluxeQL.png" | relURL }}"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x350/0F172A/FF8800?text=PixDeluxeQL&font=press-start-2p';this.alt='Hanle IFF Amiga files for quickview';"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x350/0F172A/FF8800?text=PixDeluxeQL&font=press-start-2p';this.alt='Handle IFF Amiga files for Quick Look';"
             alt="Preview IFF Amiga files with Quick Look"
             class="project-image"
           />
@@ -177,12 +171,16 @@
             <a href="https://github.com/dalton-tulou/ql-iff">12 years</a> now
             but it doesn't work reliably anymore. So I brought it back to life.
             Download, move the app inside your Applications folder and then run
-            it once. The rest will be history.
+            it once. Note: <strong>PixDeluxe 1.2+</strong> now bundles these same Quick Look extensions &mdash; install this standalone app only if you want Quick Look without PixDeluxe.
+          </p>
+          <p>
+            macOS may quarantine the app the first time you open it. To remove the auto-quarantine, <a href="#remove-quarantine">see this guide</a>.
           </p>
           <div class="project-button-container">
             <a
               href="https://github.com/GINNOV/IFFViewer/releases/download/v1.1.41/IFFViewer-1.1_41.dmg"
               target="_blank"
+              rel="noopener noreferrer"
               class="download-button project-button icon-only"
               aria-label="Download"
             >
@@ -190,10 +188,20 @@
             </a>
             <a
               href="https://github.com/GINNOV/IFFViewer"
+              target="_blank"
+              rel="noopener noreferrer"
               class="source-button project-button icon-only"
               aria-label="Source code"
             >
               <i class="fab fa-github"></i>
+            </a>
+            <a
+              href="https://github.com/GINNOV/IFFViewer/blob/master/CHANGELOG.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="learn-button project-button"
+            >
+              <i class="fas fa-list-ul"></i>LOG
             </a>
             <a
               href="https://youtu.be/VLCZ00ZfSTI"
@@ -224,10 +232,7 @@
             player that can handle all of them. I tried some players but they didn't have the macOS ethos I was looking for.
           </p>
           <p>
-            I wanted a modern player that can handle all Amiga audio formats
-            and that can be used as a Quick Look plugin as well. So I built
-            AuDeluxe. It supports all formats exposed by
-            <a href="https://github.com/OpenMPT/openmpt">OpenMPT</a>. Happy listening!
+            Now at <strong>v2.1</strong>, AuDeluxe brings an authentic <strong>Amiga ProTracker 2.3D tracker view</strong> with a live <strong>Paula oscilloscope</strong>, <strong>A500 filter</strong>, and <strong>channel mute/solo</strong> &mdash; plus <strong>playable Finder Quick Look</strong>, native <strong>IFF 8SVX</strong> support, an <strong>ADF audio extractor</strong> (OFS/FFS &amp; NDOS ripping), offline WAV export, local AI playlists, and Finder <strong>Open With</strong> (including <code>.mod</code> alongside VLC). Powered by <a href="https://github.com/OpenMPT/openmpt">OpenMPT</a>.
           </p>
           <p>
             macOS may quarantine the app the first time you open it. Further updates can install automatically without issue. To remove the auto-quarantine, <a href="#remove-quarantine">see this guide</a>.
@@ -299,10 +304,14 @@
             (140/140 first-shot compile on the sealed harness). Ask for a copper list,
             assemble it, export a disk, and run it in FS-UAE, vAmiga, or the embedded web emulator.
           </p>
+          <p>
+            macOS may quarantine the app the first time you open it. Further updates can install automatically without issue via Sparkle. To remove the auto-quarantine, <a href="#remove-quarantine">see this guide</a>.
+          </p>
           <div class="project-button-container">
             <a
               href="https://github.com/GINNOV/AmigaPlayground/releases/download/v1.0.0-b43/AmigaPlayground-1.0.0_43.dmg"
               target="_blank"
+              rel="noopener noreferrer"
               class="download-button project-button icon-only"
               aria-label="Download"
             >
@@ -311,14 +320,22 @@
             <a
               href="https://github.com/GINNOV/AmigaPlayground"
               target="_blank"
+              rel="noopener noreferrer"
               class="source-button project-button icon-only"
               aria-label="Source code"
             >
               <i class="fab fa-github"></i>
             </a>
             <a
-              href="https://huggingface.co/bmove/amiga-playground-asm"
+              href="https://github.com/GINNOV/AmigaPlayground/blob/master/CHANGELOG.md"
               target="_blank"
+              rel="noopener noreferrer"
+              class="learn-button project-button"
+            >
+              <i class="fas fa-list-ul"></i>LOG
+            </a>
+            <a
+              href="{{ "amiga/amigaplayground_learnmore.html" | relURL }}"
               class="learn-button project-button"
             >
               <i class="fas fa-book"></i>Details
@@ -348,22 +365,24 @@
             cryptic filenames.
           </p>
           <p>
-            Amiga ROM Explorer 3.2 is a complete native macOS ROM workbench —
+            Amiga ROM Explorer 3.2.2 is a complete native macOS ROM workbench —
             148 researched profiles (including Kickstart 3.1.4–3.2.2, DiagROM,
-            AROS m68k, and EmuTOS), 68k binary inspection, Finder Quick Look,
-            an interactive welcome launchpad, a built-in headless
-            <strong>MCP server</strong> (9 tools for Claude, Cursor, Codex &amp;
-            Antigravity), and the <strong>ROM Workshop</strong> (EPROM HI/LO
-            split/join, 256→512 KB doubling, byte-swap, Cloanto decrypt, IPS/BPS
-            patching, visual Kickstart 1.3 boot screen palette &amp; vector
-            editor with SVG round-trip, safe string/hex editing, and AmigaDOS
-            hunk relocation for custom 512 KB / 1 MB Kickstarts). Includes a
-            full User Guide and 9 practical recipes.
+            AROS m68k, and EmuTOS), binary-aware split-chip &amp; variant ROM
+            scanning, 68k binary inspection, Finder Quick Look, an interactive
+            welcome launchpad, a built-in headless <strong>MCP server</strong>
+            (9 tools for Claude, Cursor, Codex &amp; Antigravity), and a modal
+            <strong>ROM Workshop</strong> (EPROM HI/LO split/join, 256→512 KB
+            doubling, byte-swap, Cloanto decrypt, IPS/BPS patching, visual
+            Kickstart 1.3 boot screen palette &amp; vector editor with SVG
+            round-trip, safe string/hex editing, and AmigaDOS hunk relocation
+            for custom 512 KB / 1 MB Kickstarts). Includes a full User Guide and
+            9 practical recipes.
           </p>
           <div class="project-button-container">
             <a
               href="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.2.2.14/AmigaROMExplorer-3.2.2_14.dmg"
               target="_blank"
+              rel="noopener noreferrer"
               class="download-button project-button icon-only"
               aria-label="Download"
             >
@@ -372,10 +391,19 @@
             <a
               href="https://github.com/GINNOV/AmigaROMExplorer"
               target="_blank"
+              rel="noopener noreferrer"
               class="source-button project-button icon-only"
               aria-label="Source code"
             >
               <i class="fab fa-github"></i>
+            </a>
+            <a
+              href="https://github.com/GINNOV/AmigaROMExplorer/blob/master/CHANGELOG.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="learn-button project-button"
+            >
+              <i class="fas fa-list-ul"></i>LOG
             </a>
             <a
               href="{{ "amiga/amigaromexplorer_guide.html" | relURL }}"
@@ -515,6 +543,101 @@
       </article>
       <!-- AmigaLoginScreen END -->
 
+      <section class="quarantine-guide" id="libraries-and-learning">
+        <h2>Libraries, AI &amp; Learning</h2>
+        <p>
+          Companion open-source libraries, AI fine-tuning tools, and 68k assembly learning resources that power the macOS suite above.
+        </p>
+
+        <h3>aMiLa (v0.1.0)</h3>
+        <p>
+          Amiga 68k AI fine-tuning pipeline, Apple Silicon MLX runtime, <code>vasm</code>-verified ASM/C dataset corpus, and <code>vAmigaWeb</code> MCP server &mdash; companion to Amiga Playground.
+        </p>
+        <div class="project-button-container">
+          <a
+            href="https://github.com/GINNOV/aMiLa"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="source-button project-button icon-only"
+            aria-label="Source code"
+          >
+            <i class="fab fa-github"></i>
+          </a>
+          <a
+            href="https://github.com/GINNOV/aMiLa/releases/latest"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="download-button project-button"
+          >
+            <i class="fas fa-tag"></i>Release
+          </a>
+          <a
+            href="https://huggingface.co/bmove/amiga-playground-asm"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="learn-button project-button"
+          >
+            <i class="fas fa-brain"></i>Model
+          </a>
+        </div>
+
+        <h3>swiftlibIFF (1.0.0)</h3>
+        <p>
+          Memory-safe, zero-dependency Swift Package (<code>CSafeIFF</code> + <code>SwiftLibIFF</code>) powering Amiga IFF/ILBM/PBM decoding in PixDeluxe and IFFViewer.
+        </p>
+        <div class="project-button-container">
+          <a
+            href="https://github.com/GINNOV/swiftlibIFF"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="source-button project-button icon-only"
+            aria-label="Source code"
+          >
+            <i class="fab fa-github"></i>
+          </a>
+          <a
+            href="https://github.com/GINNOV/swiftlibIFF/releases/latest"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="download-button project-button"
+          >
+            <i class="fas fa-tag"></i>Release
+          </a>
+          <a
+            href="https://github.com/GINNOV/swiftlibIFF/blob/master/CHANGELOG.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="learn-button project-button"
+          >
+            <i class="fas fa-list-ul"></i>LOG
+          </a>
+        </div>
+
+        <h3>Amiga Tutorials</h3>
+        <p>
+          Commodore Amiga 68k assembly tutorials, Paul Overaa's preserved <em>Total Amiga Assembler</em> course archive, and an NDK 3.9 C/ASM starter project.
+        </p>
+        <div class="project-button-container">
+          <a
+            href="https://github.com/GINNOV/amiga-tutorials"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="source-button project-button icon-only"
+            aria-label="Source code"
+          >
+            <i class="fab fa-github"></i>
+          </a>
+          <a
+            href="https://github.com/GINNOV/amiga-tutorials/blob/master/amiga-assembler-class/README.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="learn-button project-button"
+          >
+            <i class="fas fa-book"></i>Course
+          </a>
+        </div>
+      </section>
+
       <section class="quarantine-guide" id="remove-quarantine">
         <h2>Removing macOS Quarantine</h2>
         <p>
@@ -527,7 +650,7 @@
           <li>Move the downloaded app into your Applications folder.</li>
           <li>Open Terminal and run this command, replacing the path if needed:</li>
         </ol>
-        <pre><code>xattr -dr com.apple.quarantine "/Applications/PixDeluxe.app"</code></pre>
+        <pre><code>xattr -rc "/Applications/PixDeluxe.app"</code></pre>
         <p>
           You can also drag the app from Finder into the Terminal window to insert
           its exact path, then press Return. Open the app again normally.

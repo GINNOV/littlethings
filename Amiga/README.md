@@ -12,17 +12,17 @@ Each Amiga project now lives in its own repository under [`GINNOV`](https://gith
 
 | Repository | Purpose |
 | --- | --- |
-| [GINNOV/ADFinder](https://github.com/GINNOV/ADFinder) | Native macOS ADF and HDF disk image manager (built on ADFlib). |
-| [GINNOV/AmigaLoginScreen](https://github.com/GINNOV/AmigaLoginScreen) | macOS droplet & CLI utility to set classic Kickstart boot screens as wallpaper/lock screen. |
-| [GINNOV/AmigaPlayground](https://github.com/GINNOV/AmigaPlayground) | Native macOS 68k assembly IDE with local MLX AI assistant, compiler, and emulator integration. |
-| [GINNOV/AmigaROMExplorer](https://github.com/GINNOV/AmigaROMExplorer) | Native macOS Amiga Kickstart ROM and firmware atlas with local ROM matching. |
-| [GINNOV/AuDeluxe](https://github.com/GINNOV/AuDeluxe) | Native macOS player & QuickLook preview for Amiga audio formats via OpenMPT. |
-| [GINNOV/IFFViewer](https://github.com/GINNOV/IFFViewer) | Modern macOS QuickLook preview extension for Amiga IFF images in Finder. |
-| [GINNOV/PixDeluxe](https://github.com/GINNOV/PixDeluxe) | Native macOS IFF image manager, format inspector, and PNG batch converter. |
-| [GINNOV/send2adf](https://github.com/GINNOV/send2adf) | Lightweight C CLI tool to package files and directories into bootable ADFs. |
-| [GINNOV/aMiLa](https://github.com/GINNOV/aMiLa) | Amiga 68k AI fine-tuning suite, dataset corpus, and vAmigaWeb MCP server. |
-| [GINNOV/amiga-tutorials](https://github.com/GINNOV/amiga-tutorials) | Amiga 68k assembly tutorials, *Total Amiga Assembler* archive, and starter project. |
-| [GINNOV/swiftlibIFF](https://github.com/GINNOV/swiftlibIFF) | Swift Package wrapper setup for `libiff` and `libilbm` on macOS. |
+| [GINNOV/ADFinder](https://github.com/GINNOV/ADFinder) | Finder-style macOS manager for ADF/HDF disks — X-Copy Pro, NDOS trackloaders, DD/HD & RDB partitions, Bootblock Manager & Edit in PixDeluxe |
+| [GINNOV/AmigaROMExplorer](https://github.com/GINNOV/AmigaROMExplorer) | macOS Kickstart ROM workbench, custom ROM builder, visual KS 1.3 boot screen editor, split-chip/EPROM prep, Quick Look & MCP server |
+| [GINNOV/AuDeluxe](https://github.com/GINNOV/AuDeluxe) | macOS tracker player with ProTracker 2.3D view & Paula scope, IFF 8SVX, ADF audio extractor, WAV export & playable Quick Look |
+| [GINNOV/PixDeluxe](https://github.com/GINNOV/PixDeluxe) | macOS Amiga pixel-art editor, IFF/ILBM/PBM viewer, folder browser, batch PNG/JPEG converter & built-in Finder Quick Look |
+| [GINNOV/IFFViewer](https://github.com/GINNOV/IFFViewer) | Standalone macOS Finder thumbnails & Spacebar Quick Look previews for Amiga IFF images |
+| [GINNOV/AmigaPlayground](https://github.com/GINNOV/AmigaPlayground) | Native macOS 68k assembly IDE with local Apple Silicon MLX AI, `vasm`, ADF export & emulator integration |
+| [GINNOV/AmigaLoginScreen](https://github.com/GINNOV/AmigaLoginScreen) | Universal macOS droplet & CLI for classic Kickstart boot screens or pixel art on desktop & macOS 14+ lock screen |
+| [GINNOV/send2adf](https://github.com/GINNOV/send2adf) | Lightweight C CLI to package files & folders into bootable 880 KB Amiga ADF disk images |
+| [GINNOV/swiftlibIFF](https://github.com/GINNOV/swiftlibIFF) | Memory-safe zero-dependency Swift Package (`CSafeIFF` + `SwiftLibIFF`) for decoding Amiga IFF/ILBM/PBM images |
+| [GINNOV/aMiLa](https://github.com/GINNOV/aMiLa) | Amiga 68k AI fine-tuning pipeline, MLX runtime, verified ASM/C dataset corpus & vAmigaWeb MCP server |
+| [GINNOV/amiga-tutorials](https://github.com/GINNOV/amiga-tutorials) | Commodore Amiga 68k assembly tutorials, *Total Amiga Assembler* archive & NDK 3.9 starter project |
 
 ## What Remains Here
 
