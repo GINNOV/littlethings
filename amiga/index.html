@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798563740" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798564922" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -128,7 +128,7 @@
           </p>
           <div class="project-button-container">
             <a
-              href="https://github.com/GINNOV/ADFinder/releases/download/v1.3.1/ADFinder-1.3.1_1243-arm64.dmg"
+              href="https://github.com/GINNOV/ADFinder/releases/download/v1.4.0/ADFinder-1.4.0_1245-arm64.dmg"
               target="_blank"
               rel="noopener noreferrer"
               class="download-button project-button icon-only"
@@ -545,25 +545,26 @@
           <img
             src="/littlethings/images/tools/amiga-login-screen.png"
             onerror="this.onerror=null;this.src='https://placehold.co/600x350/0F172A/FF8800?text=AmigaLoginScreen&font=press-start-2p';this.alt='AmigaLoginScreen';"
-            alt="AmigaLoginScreen Kickstart 1.3 Wallpaper Droplet"
+            alt="Amiga Login Screen Kickstart 1.3 Wallpaper Droplet"
             class="project-image"
           />
         </div>
         <div class="md-text-container">
           <h3>Amiga Login Screen</h3>
           <p>
-            I saw this discussion on <a href="https://www.reddit.com/r/amiga/comments/1vsvdsz/how_do_you_like_my_lock_screen/" target="_blank" rel="noopener noreferrer">r/amiga</a> so I figured let's make this accessible to a wider audience and for free. 12 euros for an app that leverages what ships with the mac sounded too much, so I built a macOS Droplet and command-line utility that formats and sets classic Commodore Amiga boot screens (or any custom image / animated GIF) as your Mac desktop wallpaper and lock screen.
+            I saw this discussion on <a href="https://www.reddit.com/r/amiga/comments/1vsvdsz/how_do_you_like_my_lock_screen/" target="_blank" rel="noopener noreferrer">r/amiga</a> so I figured let's make this accessible to a wider audience and for free. A native macOS Droplet and command-line utility that formats and sets classic Commodore Amiga boot screens (or any custom image / animated GIF) as your Mac desktop wallpaper and lock screen.
           </p>
           <p>
-            Drag and drop any image onto the app icon for instant 1:1 sharp pixel scaling, or double-click to choose built-in presets: <strong>Kickstart 1.3</strong> (hand holding disk), <strong>Kickstart 2.04</strong>, or <strong>Kickstart 3.1</strong>. Automatically samples background edge colors (e.g. Amiga Blue) to pad widescreen monitors cleanly. Native Universal Binary (Apple Silicon + Intel).
+            Drag and drop any image onto the app icon for crisp 1:1 pixel scaling, double-click to choose built-in presets (<strong>Kickstart 1.3</strong>, <strong>Kickstart 2.04</strong>, or <strong>Kickstart 3.1</strong>), or script it from Terminal with <code>--preset</code> and <code>--target</code>. Automatically samples background edge colors (e.g. Amiga Blue) to pad widescreen monitors cleanly, with independent Lock Screen support on macOS 14+. Native Universal Binary (Apple silicon + Intel).
           </p>
           <p>
-            macOS may quarantine the app the first time you open it. To remove the auto-quarantine, <a href="#remove-quarantine">see this guide</a>.
+            macOS may quarantine the app the first time you open it. Further updates can install automatically without issue via Sparkle. To remove the auto-quarantine, <a href="#remove-quarantine">see this guide</a>.
           </p>
           <div class="project-button-container">
             <a
-              href="https://github.com/GINNOV/AmigaLoginScreen/releases/download/v1.0.1-b8/AmigaLoginScreen-1.0.1_8.dmg"
+              href="https://github.com/GINNOV/AmigaLoginScreen/releases/latest"
               target="_blank"
+              rel="noopener noreferrer"
               class="download-button project-button icon-only"
               aria-label="Download"
             >
@@ -572,6 +573,7 @@
             <a
               href="https://github.com/GINNOV/AmigaLoginScreen"
               target="_blank"
+              rel="noopener noreferrer"
               class="source-button project-button icon-only"
               aria-label="Source code"
             >
@@ -586,8 +588,7 @@
               <i class="fas fa-list-ul"></i>LOG
             </a>
             <a
-              href="https://github.com/GINNOV/AmigaLoginScreen/blob/master/README.md"
-              target="_blank"
+              href="/littlethings/amiga/amigaloginscreen_learnmore.html"
               class="learn-button project-button"
             >
               <i class="fas fa-book"></i>Details
