@@ -1,15 +1,15 @@
 <?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
-  <channel>
-    <title>Amiga ROM Explorer Changelog</title>
-    <item>
-      <title>Version 3.0</title>
-      <description><![CDATA[
-Amiga ROM Explorer 3.0 (build 10)
+    <channel>
+        <title>Amiga ROM Explorer Changelog</title>
+        <item>
+            <title>Version 3.1</title>
+            <description><![CDATA[
+Amiga ROM Explorer 3.1 (build 11)
 ]]></description>
-      <sparkle:releaseNotesLink>https://github.com/GINNOV/AmigaROMExplorer/releases/tag/v3.0.10</sparkle:releaseNotesLink>
-      <pubDate>Tue, 29 Dec 2026 12:11:22 +0000</pubDate>
-      <enclosure url="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.0.10/AmigaROMExplorer-3.0_10.zip" sparkle:version="10" sparkle:shortVersionString="3.0" sparkle:edSignature="B4n6RvqRYCD2pYA8s00+g+21uRsT/0n6vwAy6mg34meV65k/BxcXw+IEszTeqvz5eUJDPNFQR+MNe4ogAYkrAA==" length="5659752" type="application/octet-stream" />
-    </item>
-  </channel>
+            <sparkle:releaseNotesLink>https://github.com/GINNOV/AmigaROMExplorer/releases</sparkle:releaseNotesLink>
+            <pubDate>Tue, 29 Dec 2026 15:44:20 +0000</pubDate>
+            <enclosure url="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.1.11/AmigaROMExplorer-3.1_11.zip" sparkle:version="11" sparkle:shortVersionString="3.1" sparkle:edSignature="0f9Ackke5Bce/i50Y5TjP+e7R8Qf4rtp+o8MZfSkf8cCl9wUo0iQE7j1EmWNpvrccn0EvB2nF2P5w8dAZ2Y+CA==" length="5879348" type="application/octet-stream" />
+        </item>
+    </channel>
 </rss>

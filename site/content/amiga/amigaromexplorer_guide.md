@@ -63,7 +63,14 @@ Every edit in the **ROM Workshop** happens non-destructively in memory with full
 - **Bounded String Editor:** Searches printable ASCII strings inside the ROM and lets you edit them **strictly in-place** with a live byte-length counter so pointers are never shifted.
 - **Hex Patcher:** Write hex bytes at any offset (`0x...` or `$...`) with a live **Diff vs Original** panel showing exact changed byte ranges.
 
-### Tab 3 — Module Builder (Native macOS Remus-style)
+### Tab 3 — Boot Screen (Kickstart 1.3 Visual Editor)
+- Works on standard **Kickstart 1.3 (`r34.005`) 256 KB** ROMs and **doubled 512 KB** (`27C400`) copies — automatically mirroring edits across both halves and repairing native Amiga checksums.
+- **Live 320×200 Preview:** Renders the hand-and-disk `strap` vector/flood-fill stream and 1-bit text bitmaps accurately with toggles for **Nodes**, **Text Layer**, and **4:3 CRT** aspect ratio.
+- **4-Color 12-bit `$0RGB` Palette:** Edit colors visually with native color pickers or `R`/`G`/`B` nibble steppers (`0`–`F`), or apply one-click presets (**Original**, **Midnight Dark**, **Amber CRT**, **Phosphor Green**, **Synthwave**, **WB 2.x Grey**).
+- **Interactive Vector & Flood-Fill Canvas:** Drag vertices/seeds in **Move** mode, add polyline strokes in **Draw Line** mode, or drop flood-fill seeds in **Flood Fill** mode while watching the live **412-byte Vector** and **310-byte Bitmap** budget gauges.
+- **SVG Round-Trip & IPS Sharing:** **Export SVG…** / **Import SVG…** directly (compatible with Inkscape and `AmigaBootLogo`), or click **Export .ips Patch…** to share your theme legally without redistributing ROM bytes.
+
+### Tab 4 — Module Builder (Native macOS Remus-style)
 - Choose a target layout: **256 KB (`$FC0000`)**, **512 KB (`$F80000`)**, or **1 MB Extended (`$E00000` + `$F80000`)**.
 - **Extract** any `$4AFC` Resident module from your base ROM, or **Strip / Restore** modules non-destructively.
 - **Add AmigaDOS Hunk Modules** (`.library`, `.device`, filesystems) — the built-in relocator parses `HUNK_HEADER`, `HUNK_CODE`, `HUNK_DATA`, `HUNK_BSS`, `HUNK_RELOC32`, and `HUNK_RELOC32SHORT` and relocates 32-bit addresses directly to the target ROM base address.
@@ -96,7 +103,7 @@ Ready for concrete walkthroughs? See **[Practical Recipes](#amiga-rom-explorer--
 
 # Amiga ROM Explorer — Practical Recipes
 
-Step-by-step walkthroughs for real-world Amiga ROM tasks using **Amiga ROM Explorer 3.0**.
+Step-by-step walkthroughs for real-world Amiga ROM tasks using **Amiga ROM Explorer 3.1**.
 
 ---
 
@@ -247,40 +254,31 @@ Contrary to popular myth, the Kickstart 1.2/1.3 hand-and-disk image is **not** a
 
 > **Revision note:** The exact offsets above are for standard **Kickstart 1.3 `r34.005` (256 KB, A500/A1000/A2000)**. Always confirm your dump's version and checksum in the ROM Inspector first, and test changes in an emulator before burning an EPROM.
 
-### Part A — Recolor the Hand & Disk in 60 Seconds (100% Inside ROM Workshop)
+### Part A — Recolor the Hand & Disk Visually (Zero Hex Editing)
 
-1. Open your clean 256 KB **Kickstart 1.3 (`r34.005`)** in **ROM Workshop** (`⌘E`) and switch to **Patch & Hex**.
-2. Leave **Auto-repair checksum** turned on.
-3. In **Hex Patcher**, set **Offset** to `0x2872A`.
-4. Enter 8 hex bytes representing four 12-bit `$0RGB` colors (each 2-byte word is `0R GB`, where `R`, `G`, `B` are `0`–`F`, e.g., `0F FF` = white, `00 00` = black, `00 6F` = blue):
-   - **Midnight / Dark Mode:** `01 13 00 00 0E EF 03 8F` (deep navy background with bright, high-contrast hand and disk tones — tweak individual 2-byte slots and use **Undo** / **Redo** to dial in your exact look).
-   - **Amber CRT Terminal:** `01 00 04 20 0F A0 0F D4`
-5. Click **Write Bytes**. Amiga ROM Explorer patches the 8 bytes and automatically updates the native 32-bit checksum (**Checksum valid**).
-6. Click **Test in Emulator** (`vAmiga` / `FS-UAE`) to boot straight into your themed Kickstart 1.3 screen!
-7. Click **Export .ips Patch…** to share your color theme legally as a tiny ~25-byte patch, or switch to **EPROM Prep** ([Recipe 2](#recipe-2-prep-a-kickstart-13-rom-for-a-27c400-eprom-amiga-500)) to double and byte-swap it for a real Amiga 500 `27C400` chip.
+1. Open your clean 256 KB **Kickstart 1.3 (`r34.005`)** (or a doubled 512 KB `27C400` copy) in **ROM Workshop** (`⌘E`) and switch to the **Boot Screen** tab.
+2. You'll immediately see a live **320×200** pixel-accurate preview of the hand-and-disk screen with toggles for **Nodes**, **Text Layer**, and **4:3 CRT** aspect ratio.
+3. Click any **Preset** (**Midnight Dark**, **Amber CRT**, **Phosphor Green**, **Synthwave**, **WB 2.x Grey**, or **Original**) — or tweak each of the 4 colors with the native color picker or `R`/`G`/`B` (`0`–`F`) nibble steppers. Every edit automatically updates the native 32-bit checksum (and mirrors across both halves if you loaded a doubled 512 KB ROM).
+4. Click **Test in Emulator** (`vAmiga` / `FS-UAE`) to boot straight into your themed Kickstart 1.3 screen!
+5. Click **Export .ips Patch…** to share your color theme legally as a tiny ~25-byte patch, or switch to **EPROM Prep** ([Recipe 2](#recipe-2-prep-a-kickstart-13-rom-for-a-27c400-eprom-amiga-500)) to double and byte-swap it for a real Amiga 500 `27C400` chip.
 
-### Part B — Redraw the Vector Artwork Itself (SVG → Kickstart 1.3)
+### Part B — Redraw the Vector Artwork (Interactive Canvas or SVG Round-Trip)
 
-Because the hand and disk are a 412-byte vector/flood-fill program (`0x289D0`–`0x28B6B`), you can extract and redraw them in any SVG editor (such as Inkscape) using the open-source [`AmigaBootLogo`](https://github.com/JensRestemeier/AmigaBootLogo) scripts (`kick2svg.py` and `svg2kick.py`, requires Python 3 + Pillow):
+Edit the 412-byte vector/flood-fill stream directly inside the **Boot Screen** tab — no command line required:
 
-```bash
-# 1. Extract the original Kickstart 1.3 artwork to SVG
-python3 kick2svg.py --svg hand.svg kick13.rom
+1. **Direct canvas editing:**
+   - Choose **Move** to drag any existing vertex or flood-fill seed (diamond handle) on the canvas.
+   - Choose **Draw Line**, pick a pen color dot (`0`–`3`), click to place polyline vertices, and click **Finish Stroke** when done.
+   - Choose **Flood Fill** to drop fill seeds inside closed shapes.
+   - Watch the live **Vectors (`XXX / 412 B`)** and **Bitmaps (`YYY / 310 B`)** pills, and use **Vector Operations** to select or delete individual strokes/fills.
+2. **SVG round-trip (Inkscape / `AmigaBootLogo`):**
+   - Click **Export SVG…** to save your artwork as a clean 320×200 SVG (`<line>`, `<polyline>`, `<polygon>`, and `<circle>` flood-fill seeds).
+   - Edit it in Inkscape (or with [`AmigaBootLogo`](https://github.com/JensRestemeier/AmigaBootLogo)) using up to **4 colors** and straight lines/polygons within the **412-byte** vector budget.
+   - Click **Import SVG…** to load it straight back into the Workshop — checksums repair automatically!
+   - Optional: click **Clear Text** if you want a pure custom logo without the default Kickstart 1.3 bitmap text.
+3. Click **Test in Emulator** to preview live, **Export .ips Patch…** to share legally, or prep for hardware in **EPROM Prep** ([Recipe 2](#recipe-2-prep-a-kickstart-13-rom-for-a-27c400-eprom-amiga-500)).
 
-# 2. Edit hand.svg in Inkscape (up to 4 colors, straight lines/polygons,
-#    small circles for flood-fill seeds, staying within the 412-byte budget)
-
-# 3. Patch your edited SVG into a copy of your ROM
-python3 svg2kick.py --out kick13-custom.rom kick13.rom hand.svg
-```
-
-Then bring the result back into **Amiga ROM Explorer**:
-
-1. Open `kick13-custom.rom` in **ROM Workshop** (`⌘E`) to confirm **Checksum valid** and click **Test in Emulator** to preview your custom logo live.
-2. Open **Compare ROMs** (`⌘D`) against your clean `kick13.rom` to verify only the expected ranges (`0x2872A` palette and `0x289D0`+ vector/image area, plus checksum at `end − $18`) changed.
-3. Prep `kick13-custom.rom` on the **EPROM Prep** tab ([Recipe 2](#recipe-2-prep-a-kickstart-13-rom-for-a-27c400-eprom-amiga-500)) if you plan to burn it to hardware. *(Note: **Export .ips Patch…** diffs edits made inside the current Workshop session against the loaded original; for external `svg2kick.py` outputs, use ROM Workshop to verify, test, and prep EPROMs, and Compare ROMs to inspect exact byte changes.)*
-
-> **Quick hex experiment:** Inside **Patch & Hex**, try writing `FF FF` at `0x289D0` to hide the vector hand and disk while leaving the bitmap labels visible — or `FF FF` at `0x28B6C` to hide the bitmap labels while keeping the hand and disk. Click **Undo** or **Reset** when finished!
+> **Under-the-hood hex experiment:** If you prefer raw hex on the **Patch & Hex** tab, the palette sits at `0x2872A` (e.g., Midnight Dark `01 13 00 00 0E EF 03 8F`), vectors start at `0x289D0`, and bitmaps start at `0x28B6C`. Try writing `FF FF` at `0x289D0` to hide the vector hand and disk while leaving the bitmap labels — or `FF FF` at `0x28B6C` to hide the bitmap labels while keeping the hand and disk! Click **Undo** or **Reset** when finished.
 
 ### Part C — What About Kickstart 2.04 / 3.0 / 3.1 (Animated Floppy Screen)?
 
