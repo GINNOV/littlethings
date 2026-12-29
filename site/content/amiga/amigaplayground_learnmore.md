@@ -1,17 +1,33 @@
 ---
 title: "Amiga Playground at a glance"
 layout: "single"
+slideshow: true
 ---
 
 <p>
   <strong>Amiga Playground</strong> is a native macOS workspace for writing, generating, assembling, and testing Motorola 68000 Commodore Amiga programs — bringing an editor, local Apple Silicon MLX AI assistant, <code>vasm</code> assembler, bootable ADF export, and emulator launchers into one place.
 </p>
 
-<img
-  src="../images/tools/amiga-playground.png"
-  alt="Amiga Playground editor and emulator workspace"
-  style="max-width: 100%; border-radius: 12px; margin: 16px 0;"
-/>
+<div class="slideshow-container" data-source="../images/slideshow/amigaplayground">
+  <div class="slide">
+    <img
+      src=""
+      alt="Slideshow Image"
+      class="slide-image"
+      id="slideImage"
+    />
+    <div class="slide-description" id="slideDescription"></div>
+  </div>
+
+  <a class="slide-prev" id="prevBtn">&#10094;</a>
+  <a class="slide-next" id="nextBtn">&#10095;</a>
+</div>
+
+<div class="slide-controls">
+  <button id="playPauseBtn" class="project-button learn-button">
+    <i class="fas fa-pause"></i><span>Pause</span>
+  </button>
+</div>
 
 Requires **macOS 14 or later**:
 

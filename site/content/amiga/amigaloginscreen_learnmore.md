@@ -1,17 +1,33 @@
 ---
 title: "Amiga Login Screen at a glance"
 layout: "single"
+slideshow: true
 ---
 
 <p>
   <strong>Amiga Login Screen</strong> is a zero-dependency universal macOS droplet and command-line utility that formats classic Commodore Amiga Kickstart boot screens — or any custom pixel art or animated GIF — for crisp 1:1 desktop wallpapers and macOS Lock Screens.
 </p>
 
-<img
-  src="../images/tools/amiga-login-screen.png"
-  alt="Amiga Login Screen Kickstart 1.3 preset"
-  style="max-width: 100%; border-radius: 12px; margin: 16px 0;"
-/>
+<div class="slideshow-container" data-source="../images/slideshow/amigaloginscreen">
+  <div class="slide">
+    <img
+      src=""
+      alt="Slideshow Image"
+      class="slide-image"
+      id="slideImage"
+    />
+    <div class="slide-description" id="slideDescription"></div>
+  </div>
+
+  <a class="slide-prev" id="prevBtn">&#10094;</a>
+  <a class="slide-next" id="nextBtn">&#10095;</a>
+</div>
+
+<div class="slide-controls">
+  <button id="playPauseBtn" class="project-button learn-button">
+    <i class="fas fa-pause"></i><span>Pause</span>
+  </button>
+</div>
 
 Requires **macOS 12 or later** (universal Apple silicon &amp; Intel binary; independent Lock Screen targeting requires **macOS 14 Sonoma or later**):
 

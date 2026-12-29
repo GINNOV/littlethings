@@ -31,6 +31,15 @@ function initSlideshow(folderPath) {
       slides = data;
       if (slides && slides.length > 0) {
         showSlide(0);
+
+        if (slides.length === 1) {
+          prevButton.style.display = 'none';
+          nextButton.style.display = 'none';
+          const controls = document.querySelector('.slide-controls');
+          if (controls) controls.style.display = 'none';
+          return;
+        }
+
         playSlideshow();
         
         // Clone and replace buttons to remove any old event listeners

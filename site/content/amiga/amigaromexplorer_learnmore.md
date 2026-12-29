@@ -1,17 +1,33 @@
 ---
 title: "Amiga ROM Explorer at a glance"
 layout: "single"
+slideshow: true
 ---
 
 <p>
   <strong>Amiga ROM Explorer 3.2.2 (Build 14)</strong> is a native macOS Kickstart ROM workbench, firmware atlas, EPROM prep tool, IPS/BPS patcher, visual Kickstart 1.3 boot screen editor, built-in MCP server for AI agents, and custom 512 KB / 1 MB Kickstart builder for Commodore Amiga preservationists, retro-hardware owners, and emulator users.
 </p>
 
-<img
-  src="../images/tools/amiga-rom-explorer-screenshot.png"
-  alt="Amiga ROM Explorer 3.2 main window"
-  style="max-width: 100%; border-radius: 12px; margin: 16px 0;"
-/>
+<div class="slideshow-container" data-source="../images/slideshow/amigaromexplorer">
+  <div class="slide">
+    <img
+      src=""
+      alt="Slideshow Image"
+      class="slide-image"
+      id="slideImage"
+    />
+    <div class="slide-description" id="slideDescription"></div>
+  </div>
+
+  <a class="slide-prev" id="prevBtn">&#10094;</a>
+  <a class="slide-next" id="nextBtn">&#10095;</a>
+</div>
+
+<div class="slide-controls">
+  <button id="playPauseBtn" class="project-button learn-button">
+    <i class="fas fa-pause"></i><span>Pause</span>
+  </button>
+</div>
 
 Requires **macOS 15 or later** (universal Apple silicon & Intel binary):
 

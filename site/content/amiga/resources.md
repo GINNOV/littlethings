@@ -13,6 +13,61 @@ layout: "single"
 
 <div class="space-y-8">
   <div>
+    <h3 class="text-xl font-semibold mb-3">Libraries, AI &amp; Learning</h3>
+    <ul class="list-disc list-inside space-y-2">
+      <li>
+        <a
+          href="https://github.com/GINNOV/aMiLa"
+          target="_blank"
+          rel="noopener noreferrer"
+          >aMiLa (v0.1.0)</a
+        >: Amiga 68k AI fine-tuning pipeline, Apple Silicon MLX runtime, <code>vasm</code>-verified ASM/C dataset corpus, and <code>vAmigaWeb</code> MCP server — companion to Amiga Playground. (<a
+          href="https://github.com/GINNOV/aMiLa/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Release</a
+        > · <a
+          href="https://huggingface.co/bmove/amiga-playground-asm"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Hugging Face model</a
+        >)
+      </li>
+      <li>
+        <a
+          href="https://github.com/GINNOV/swiftlibIFF"
+          target="_blank"
+          rel="noopener noreferrer"
+          >swiftlibIFF (1.0.0)</a
+        >: Memory-safe, zero-dependency Swift Package (<code>CSafeIFF</code> + <code>SwiftLibIFF</code>) powering Amiga IFF/ILBM/PBM decoding in PixDeluxe and IFFViewer. (<a
+          href="https://github.com/GINNOV/swiftlibIFF/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Release</a
+        > · <a
+          href="https://github.com/GINNOV/swiftlibIFF/blob/master/CHANGELOG.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Changelog</a
+        >)
+      </li>
+      <li>
+        <a
+          href="https://github.com/GINNOV/amiga-tutorials"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Amiga Tutorials</a
+        >: Commodore Amiga 68k assembly tutorials, Paul Overaa's preserved <em>Total Amiga Assembler</em> course archive, and an NDK 3.9 C/ASM starter project. (<a
+          href="https://github.com/GINNOV/amiga-tutorials/blob/master/amiga-assembler-class/README.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Course</a
+        >)
+      </li>
+    </ul>
+  </div>
+
+  <div>
     <h3 class="text-xl font-semibold mb-3">Emulators</h3>
     <ul class="list-disc list-inside space-y-2">
       <li>
@@ -127,7 +182,7 @@ layout: "single"
           target="_blank"
           rel="noopener noreferrer"
           >A great soundtracker</a
-        >: For background white noise and ocassional f-yeah moments!.
+        >: For background white noise and occasional f-yeah moments!.
       </li>
       <li>
         <a
