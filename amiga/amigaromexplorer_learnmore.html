@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798559098" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798560614" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -89,20 +89,27 @@
 <section>
   <h2>Amiga ROM Explorer at a glance</h2>
   <p>
-  <strong>Amiga ROM Explorer 3.1 (Build 11)</strong> is a native macOS Kickstart ROM workbench, firmware atlas, EPROM prep tool, IPS/BPS patcher, visual Kickstart 1.3 boot screen editor, and custom 512 KB / 1 MB Kickstart builder for Commodore Amiga preservationists, retro-hardware owners, and emulator users.
+  <strong>Amiga ROM Explorer 3.2 (Build 12)</strong> is a native macOS Kickstart ROM workbench, firmware atlas, EPROM prep tool, IPS/BPS patcher, visual Kickstart 1.3 boot screen editor, built-in MCP server for AI agents, and custom 512 KB / 1 MB Kickstart builder for Commodore Amiga preservationists, retro-hardware owners, and emulator users.
 </p>
 <p><img
 src="../images/tools/amiga-rom-explorer-screenshot.png"
-alt="Amiga ROM Explorer 3.1 main window"
+alt="Amiga ROM Explorer 3.2 main window"
 style="max-width: 100%; border-radius: 12px; margin: 16px 0;"
 /></p>
 <p>Requires <strong>macOS 15 or later</strong> (universal Apple silicon &amp; Intel binary):</p>
 <ul>
-<li><a href="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.1.11/AmigaROMExplorer-3.1_11.dmg">Download Amiga ROM Explorer 3.1 (Build 11) DMG</a></li>
+<li><a href="https://github.com/GINNOV/AmigaROMExplorer/releases/download/v3.2.12/AmigaROMExplorer-3.2_12.dmg">Download Amiga ROM Explorer 3.2 (Build 12) DMG</a></li>
 <li><strong><a href="amigaromexplorer_guide.html">Read the User Guide &amp; 9 Practical Recipes</a></strong></li>
-<li><a href="https://github.com/GINNOV/AmigaROMExplorer/releases/tag/v3.1.11">All releases &amp; Sparkle ZIP</a> · <a href="https://github.com/GINNOV/AmigaROMExplorer/blob/master/CHANGELOG.md">Release history (CHANGELOG)</a> · <a href="https://github.com/GINNOV/AmigaROMExplorer">Source on GitHub</a></li>
+<li><a href="https://github.com/GINNOV/AmigaROMExplorer/releases/tag/v3.2.12">All releases &amp; Sparkle ZIP</a> · <a href="https://github.com/GINNOV/AmigaROMExplorer/blob/master/CHANGELOG.md">Release history (CHANGELOG)</a> · <a href="https://github.com/GINNOV/AmigaROMExplorer">Source on GitHub</a></li>
 </ul>
-<h2 id="whats-new-in-v31">What&rsquo;s new in v3.1</h2>
+<h2 id="whats-new-in-v32">What&rsquo;s new in v3.2</h2>
+<ul>
+<li><strong>Interactive Welcome Dashboard &amp; Modal 3-Tab Settings:</strong> Clickable 8-card launchpad straight into every tool (plus upgraded Setup Wizard &amp; About), and a modal Settings sheet (<code>⌘,</code>) organized into <strong>Library</strong>, <strong>Ollama AI</strong>, and <strong>MCP Server</strong> tabs.</li>
+<li><strong>Built-In Headless Stdio MCP Server (<code>--mcp-server</code>):</strong> Connect Claude Desktop, Cursor, Codex, or Antigravity with zero Dock icon or background daemon. Exposes <strong>9 tools</strong> (<code>search_catalog</code>, <code>inspect_rom</code>, <code>scan_library</code>, <code>hardware_readiness</code>, <code>compare_roms</code>, <code>save_research_profile</code>, <code>prep_eprom</code>, <code>patch_rom</code>, <code>kickstart13_boot_screen</code>), copyable JSON/Codex setup snippets, and a live handshake tester.</li>
+<li><strong>Space-Efficient Ollama Default:</strong> Switched recommended local model to <strong><code>qwen2.5:1.5b</code> (~986 MB)</strong> and hardened JSON decoding for compact 1B–1.5B models.</li>
+<li><strong>Improved ROM Folder &amp; Archive Scanning:</strong> Scans <code>.adf</code> and WHDLoad machine suffixes (<code>.a500</code>–<code>.a4000t</code>, <code>.cd32</code>, <code>.cdtv</code>) inside <code>.zip</code> archives, fixes macOS skipping <code>Encrypted-Needs-rom.key</code> folders as Keynote <code>.key</code> bundles, deduplicates loose + zipped copies, and adds missing bootable beta <code>.adf</code> MD5s.</li>
+</ul>
+<h2 id="highlights-from-v31">Highlights from v3.1</h2>
 <ul>
 <li><strong>Visual Kickstart 1.3 Boot Screen Palette &amp; Vector Editor (<code>ROM Workshop → Boot Screen</code>):</strong> Pixel-accurate live <strong>320×200</strong> preview of the classic Kickstart 1.3 (<code>r34.005</code>) hand-and-disk screen (supports 256 KB ROMs and doubled 512 KB <code>27C400</code> images, automatically mirroring edits across both halves).</li>
 <li><strong>4-Color 12-bit <code>$0RGB</code> Palette Editor &amp; Presets:</strong> Native macOS color pickers, <code>R</code>/<code>G</code>/<code>B</code> nibble steppers (<code>0</code>–<code>F</code>), coalesced Undo/Redo, and one-click presets (<strong>Original</strong>, <strong>Midnight Dark</strong>, <strong>Amber CRT</strong>, <strong>Phosphor Green</strong>, <strong>Synthwave</strong>, <strong>WB 2.x Grey</strong>).</li>

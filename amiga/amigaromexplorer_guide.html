@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798559098" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798560614" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -170,16 +170,42 @@
 <h2 id="6-optional-local-ollama-enrichment">6. Optional Local Ollama Enrichment</h2>
 <p>Amiga ROM Explorer works 100% offline using its shipped 148-profile research cache. To generate deeper AI notes for uncached or custom ROMs:</p>
 <ol>
-<li>Install <a href="https://ollama.com/download">Ollama</a> and pull a model (e.g., <code>ollama pull llama3.2</code>).</li>
+<li>Install <a href="https://ollama.com/download">Ollama</a> and pull a compact model (e.g., <code>ollama pull qwen2.5:1.5b</code> — ~986 MB; or <code>gemma3:1b</code> at ~815 MB for minimal disk footprint).</li>
 <li>Enable <strong>LLM sub-agents</strong> in <strong>Settings</strong> and click <strong>Test Ollama Connection</strong> — installed models populate automatically in the model picker.</li>
 <li>For on-disk ROMs, prompts are grounded in verified binary telemetry (header, checksum status, and actual <code>$4AFC</code> Resident modules).</li>
 <li>Use <strong>Re-research with Ollama</strong> per ROM or <strong>Refresh Missing Research</strong> / <strong>Cancel</strong> in the sidebar.</li>
 </ol>
 <hr>
+<h2 id="7-built-in-mcp-server-claude-cursor-codex--antigravity">7. Built-In MCP Server (Claude, Cursor, Codex &amp; Antigravity)</h2>
+<p>When you prefer an external AI agent instead of running Ollama locally, <strong>Amiga ROM Explorer</strong> ships with a headless stdio MCP server (<code>--mcp-server</code>) — zero Dock icon, zero background daemon.</p>
+<p>Open <strong>Settings (<code>⌘,</code>) → MCP Server</strong> to copy your exact config snippet and run <strong>Test MCP Server</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;mcpServers&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;amiga-rom-explorer&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;command&#34;</span>: <span style="color:#e6db74">&#34;/Applications/AmigaROMExplorer.app/Contents/MacOS/AmigaROMExplorer&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;args&#34;</span>: [<span style="color:#e6db74">&#34;--mcp-server&#34;</span>]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Or add it directly in Codex CLI:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>codex mcp add amiga-rom-explorer -- <span style="color:#e6db74">&#34;/Applications/AmigaROMExplorer.app/Contents/MacOS/AmigaROMExplorer&#34;</span> --mcp-server
+</span></span></code></pre></div><h3 id="exposed-mcp-tools-9">Exposed MCP Tools (9)</h3>
+<ul>
+<li><code>search_catalog</code> — Search bundled ROM profiles by keyword, category, or machine.</li>
+<li><code>inspect_rom</code> — Inspect headers, native checksums, encoding, hashes, catalog match, and <code>$4AFC</code> Resident modules (supports <code>.zip</code>).</li>
+<li><code>scan_library</code> — Scan local ROM folders and report matches, skipped archives, mismatches, and unrecognized files.</li>
+<li><code>hardware_readiness</code> — Check canonical Kickstart &amp; Extended ROM readiness across all 13 Amiga models.</li>
+<li><code>compare_roms</code> — Diff two ROMs (metadata, Resident version changes, and changed byte ranges).</li>
+<li><code>save_research_profile</code> — Save AI-generated research straight into Amiga ROM Explorer&rsquo;s local cache.</li>
+<li><code>prep_eprom</code> — Run <code>repair_checksum</code>, <code>byte_swap</code>, <code>double_256_to_512</code>, <code>split_hi_lo</code>, or <code>decrypt_cloanto</code>.</li>
+<li><code>patch_rom</code> — Apply <code>.ips</code>/<code>.bps</code> patches or create shareable <code>.ips</code> binary deltas.</li>
+<li><code>kickstart13_boot_screen</code> — Inspect, recolor (by preset or 4 <code>$0RGB</code> colors), or export SVG for Kickstart 1.3 (<code>r34.005</code>).</li>
+</ul>
+<hr>
 <p>Ready for concrete walkthroughs? See <strong><a href="#amiga-rom-explorer--practical-recipes">Practical Recipes</a></strong>.</p>
 <hr>
 <h1 id="amiga-rom-explorer--practical-recipes">Amiga ROM Explorer — Practical Recipes</h1>
-<p>Step-by-step walkthroughs for real-world Amiga ROM tasks using <strong>Amiga ROM Explorer 3.1</strong>.</p>
+<p>Step-by-step walkthroughs for real-world Amiga ROM tasks using <strong>Amiga ROM Explorer 3.2</strong>.</p>
 <hr>
 <h2 id="why-create-or-customize-your-own-amiga-rom">Why Create or Customize Your Own Amiga ROM?</h2>
 <p>Most Amiga owners start with stock Commodore Kickstarts, which still work wonderfully for classic floppy software — so why build, patch, or modify your own ROM?</p>
