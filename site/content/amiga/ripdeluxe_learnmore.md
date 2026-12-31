@@ -5,7 +5,7 @@ slideshow: true
 ---
 
 <p>
-  <strong>RipDeluxe 1.0.0 (Build 1)</strong> is a native macOS raw Amiga asset ripper — built to pull planar graphics, BOBs with blitter masks, hardware &amp; attached sprites, bitmap fonts, Copper/<code>$0RGB</code> palettes, embedded <code>FORM</code>/<code>HUNK</code> containers, and raw Paula 8-bit signed PCM audio straight out of `.adf` floppies, Kickstart ROMs, and raw binaries.
+  <strong>RipDeluxe 1.1.0 (Build 2)</strong> is a native macOS raw Amiga asset ripper — built to pull planar graphics, BOBs with blitter masks, hardware &amp; attached sprites, bitmap fonts, Copper/<code>$0RGB</code> palettes, embedded <code>FORM</code>/<code>HUNK</code> containers, and raw Paula 8-bit signed PCM audio straight out of `.adf` floppies, Kickstart ROMs, and raw binaries.
 </p>
 
 <div class="slideshow-container" data-source="../images/slideshow/ripdeluxe">
@@ -31,8 +31,16 @@ slideshow: true
 
 Requires **macOS 15 or later** (universal Apple silicon &amp; Intel binary):
 
-- [Download RipDeluxe 1.0.0 (Build 1) DMG](https://github.com/GINNOV/RipDeluxe/releases/download/v1.0.0.1/RipDeluxe-1.0.0_1.dmg)
-- [All releases &amp; Sparkle ZIP](https://github.com/GINNOV/RipDeluxe/releases/tag/v1.0.0.1) · [Release history (CHANGELOG)](https://github.com/GINNOV/RipDeluxe/blob/master/CHANGELOG.md) · [Source on GitHub](https://github.com/GINNOV/RipDeluxe)
+- [Download RipDeluxe 1.1.0 (Build 2) DMG](https://github.com/GINNOV/RipDeluxe/releases/download/v1.1.0.2/RipDeluxe-1.1.0_2.dmg)
+- [All releases &amp; Sparkle ZIP](https://github.com/GINNOV/RipDeluxe/releases/tag/v1.1.0.2) · [Release history (CHANGELOG)](https://github.com/GINNOV/RipDeluxe/blob/master/CHANGELOG.md) · [Source on GitHub](https://github.com/GINNOV/RipDeluxe)
+
+## What's new in v1.1.0
+
+- **Interactive Guides Side Rail (`⇧⌘G`):** Collapsible trailing rail with track picker, numbered step pills, completion tracking, **Apply Step**, **Bookmark**, and **Previous / Next** navigation.
+- **Built-In Practice Disk:** One-click synthetic binary (`RipDeluxe_Practice.bin`) containing a ByteRun1 `FORM ILBM`, Copper `COLOR00..15` list, 4 sequential `32×32` 4-bpl tiles with inline `$0RGB` palettes, 4 `32×16` BOB+mask frames, 8 rotating `16×16` 2-bpl sprites, 16 `8×7` font glyphs, an embedded `HUNK`, a Paula SFX, and a looping arpeggio.
+- **Amegas (1987) Dissection Track (8 steps):** Exact one-click presets for the 880 KB ADF (Stage 1 splash, PAL screen, 12 bg tiles, 41 paddle BOBs, 54 hardware sprites, `8×7` font, level `HUNK`, and Karsten Obarski's looping track at period `716` PAL).
+- **Field Manual Track (5 steps):** Concise playbook for triaging entropy bands, locking planar alignment, hunting palettes, auditioning raw Paula PCM, and saving `.ripdeluxe.json` recipes.
+- **Styled DMG Background Fix:** Switched `gendmg.sh` to `dmgbuild` so the `BACK TO THE AMIGA` background and icon layout bind reliably without Finder AppleEvents.
 
 ## Key Capabilities
 
