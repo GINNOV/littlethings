@@ -666,13 +666,51 @@ a[download] {
     nav.sidebar ul li { margin: 0 0.75rem; }
     nav.sidebar ul li a { padding: 0.25rem 0; }
     .project-card { flex-direction: row; }
+    .project-card:not(.tutorial-card) { align-items: stretch; }
     .project-card.tutorial-card { flex-direction: column; }
     .project-card.reverse { flex-direction: row-reverse; }
     .md-img-container { width: 40%; margin-bottom: 0; }
+    .project-card:not(.tutorial-card) .md-img-container {
+        flex: 0 0 46%;
+        width: 46%;
+        margin-bottom: 0;
+        display: flex;
+        align-items: stretch;
+    }
+    .project-card:not(.tutorial-card) .project-image {
+        aspect-ratio: auto;
+        width: 100%;
+        height: 100%;
+        min-height: 280px;
+        object-fit: cover;
+        object-position: center;
+    }
+    .project-card:not(.tutorial-card) .project-image.img-focus-right {
+        object-position: 82% center;
+    }
+    .project-card:not(.tutorial-card) .project-image.img-contain-dark {
+        object-fit: contain;
+        padding: 0.65rem;
+        background: radial-gradient(circle at center, #1E293B 0%, #0B1120 100%);
+    }
+    .project-card:not(.tutorial-card) .project-image.img-contain-light {
+        object-fit: contain;
+        padding: 0.65rem;
+        background: linear-gradient(180deg, #E2E8F0 0%, #F8FAFC 50%, #E2E8F0 100%);
+    }
     .project-card.reverse .md-img-container { padding-left: 1.5rem; padding-right: 0; }
     .project-card:not(.reverse) .md-img-container { padding-right: 1.5rem; padding-left: 0; }
     .tutorial-card .md-img-container { width: 100%; margin-bottom: 1.5rem; padding-left: 0; padding-right: 0; }
     .md-text-container { width: 60%; }
+    .project-card:not(.tutorial-card) .md-text-container {
+        flex: 1 1 54%;
+        width: 54%;
+        display: flex;
+        flex-direction: column;
+    }
+    .project-card:not(.tutorial-card) .project-button-container {
+        margin-top: auto;
+    }
     .tutorial-card .md-text-container { width: 100%; }
     .project-button-container { flex-direction: row; gap: 1rem; }
     .project-button-container .project-button {

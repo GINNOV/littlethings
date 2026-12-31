@@ -8,7 +8,7 @@ For the Amiga, the most polished entries are collected on the project [site](htt
 
 | Folder | What is in it | Notes |
 | --- | --- | --- |
-| `Amiga/` | Shared Amiga environment scripts, docs, and legacy update/tutorial bridge files. | Individual projects moved to standalone repos (see [`Amiga/README.md`](Amiga/README.md)). |
+| `Amiga/` | Shared Amiga environment scripts and index of standalone Amiga repositories. | Individual projects moved to standalone repos (see [`Amiga/README.md`](Amiga/README.md)). |
 | `Hardware/` | Raspberry Pi, SensorTag, Flume, Sleepia, and robotics projects. | Small hardware experiments and notes. |
 | `Animations/` | Animation experiments and media assets. | Sketches, renders, and supporting files. |
 | `Apple_Watch_Apps/` | Small Apple Watch experiments. | Small, silly, and useful watchOS projects. |

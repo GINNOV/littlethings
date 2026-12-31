@@ -17,6 +17,8 @@ Each Amiga project now lives in its own repository under [`GINNOV`](https://gith
 | [GINNOV/AuDeluxe](https://github.com/GINNOV/AuDeluxe) | macOS tracker player with ProTracker 2.3D view & Paula scope, IFF 8SVX, ADF audio extractor, WAV export & playable Quick Look |
 | [GINNOV/PixDeluxe](https://github.com/GINNOV/PixDeluxe) | macOS Amiga pixel-art editor, IFF/ILBM/PBM viewer, folder browser, batch PNG/JPEG converter & built-in Finder Quick Look |
 | [GINNOV/IFFViewer](https://github.com/GINNOV/IFFViewer) | Standalone macOS Finder thumbnails & Spacebar Quick Look previews for Amiga IFF images |
+| [GINNOV/RipDeluxe](https://github.com/GINNOV/RipDeluxe) | Native macOS raw Amiga asset, planar graphics, Copper palette & Paula audio ripper with PixDeluxe/AuDeluxe handoff & built-in MCP server |
+| [GINNOV/DisDeluxe](https://github.com/GINNOV/DisDeluxe) | Native macOS measured 68k reverse-engineering workbench with non-destructive IRA .cnf round-trip, hwscan, Copper analysis, vAmiga RPC bridge & MCP server |
 | [GINNOV/AmigaPlayground](https://github.com/GINNOV/AmigaPlayground) | Native macOS 68k assembly IDE with local Apple Silicon MLX AI, `vasm`, ADF export & emulator integration |
 | [GINNOV/AmigaLoginScreen](https://github.com/GINNOV/AmigaLoginScreen) | Universal macOS droplet & CLI for classic Kickstart boot screens or pixel art on desktop & macOS 14+ lock screen |
 | [GINNOV/send2adf](https://github.com/GINNOV/send2adf) | Lightweight C CLI to package files & folders into bootable 880 KB Amiga ADF disk images |
@@ -28,11 +30,8 @@ Each Amiga project now lives in its own repository under [`GINNOV`](https://gith
 
 | Folder | Purpose |
 | --- | --- |
-| [`Tools/releases/`](Tools/releases/) | Sparkle `appcast-*.xml` bridge feeds (pointing to each standalone repo's GitHub Releases) and legacy `changelogs.html`. |
-| [`aMiLa/AmigaPlayground/tutorials/`](aMiLa/AmigaPlayground/tutorials/) | Legacy read-only tutorial mirror for Amiga Playground Build 43 and earlier. |
-| [`setup_env/`](setup_env/) | Shared Amiga environment setup scripts. |
+| [`setup_env/`](setup_env/) | Shared Amiga m68k environment setup scripts. |
 | `docker_toolchain.sh` | Helper script for the Amiga Docker toolchain. |
-| `vamiga_upgrade.md` | Notes on vAmiga integration upgrades. |
 | [`.github/workflows/`](../.github/workflows/) | Shared reusable GitHub Actions workflows for standalone Amiga repositories. |
 
 ## Shared CI Workflows
