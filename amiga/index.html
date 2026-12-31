@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798720035" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798731961" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -518,7 +518,67 @@
       
 
       
-      <article class="project-card reverse">
+      <article class="project-card reverse" id="disdeluxe">
+        <div class="md-img-container">
+          <img
+            src="/littlethings/images/tools/disdeluxe.png"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x350/0F172A/33D9F2?text=DisDeluxe&font=press-start-2p';this.alt='DisDeluxe';"
+            alt="DisDeluxe measured 68k reverse-engineering workbench"
+            class="project-image"
+          />
+        </div>
+        <div class="md-text-container">
+          <h3>DisDeluxe</h3>
+          <p>
+            When taking Amiga games apart, editing raw disassembly loses labels
+            and breaks byte-exact builds. <strong>DisDeluxe</strong> unites
+            non-destructive config-driven round-trip disassembly (IRA
+            <code>.cnf</code> / <em>Aira Force</em> style) with strict
+            measurement-first hardware analysis and live emulation.
+          </p>
+          <p>
+            Opens <code>.adf</code> disks (with entropy map &amp; mirrored-track
+            detection), AmigaDOS <code>HUNK</code> executables, raw binaries,
+            AREK <code>bpstate</code>, and UAE <code>.uss</code> snapshots.
+            Includes bit-exact <code>vasmm68k_mot -no-opt</code> verification,
+            odd-byte <code>$DFFxxx</code> &amp; LVO auto-labeling, semantic
+            anchors, transitive <code>hwscan</code>, Copper RGB12 analyzer,
+            vAmiga RPC bridge, RAM diffing, handoff to
+            <strong>AmigaPlayground</strong> &amp; <strong>RipDeluxe</strong>,
+            and a 16-tool headless <strong>MCP server</strong>.
+          </p>
+          <div class="project-button-container">
+            <a
+              href="https://github.com/GINNOV/DisDeluxe/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="download-button project-button icon-only"
+              aria-label="Download"
+            >
+              <i class="fas fa-download"></i>
+            </a>
+            <a
+              href="https://github.com/GINNOV/DisDeluxe"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="source-button project-button icon-only"
+              aria-label="Source code"
+            >
+              <i class="fab fa-github"></i>
+            </a>
+            <a
+              href="/littlethings/amiga/disdeluxe_learnmore.html"
+              class="learn-button project-button"
+            >
+              <i class="fas fa-book"></i>Details
+            </a>
+          </div>
+        </div>
+      </article>
+      
+
+      
+      <article class="project-card">
         <div class="md-img-container">
           <img
             src="/littlethings/images/tools/send2adf.png"
@@ -570,7 +630,7 @@
       
 
       
-      <article class="project-card" id="amiga-login-screen">
+      <article class="project-card reverse" id="amiga-login-screen">
         <div class="md-img-container">
           <img
             src="/littlethings/images/tools/amiga-login-screen.png"

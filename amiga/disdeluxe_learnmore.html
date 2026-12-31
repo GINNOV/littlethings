@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DisDeluxe at a glance - Back to Amiga Dev Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798731961" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Outfit', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('theme') || 
+                           (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          document.body?.classList.add('dark-theme');
+        } else {
+          document.documentElement.classList.remove('dark-theme');
+          document.body?.classList.remove('dark-theme');
+        }
+      })();
+    </script>
+  </head>
+  <body class="dark-theme ">
+    
+    
+      
+        <header>
+    <div class="header-content">
+        <a href="/littlethings/amiga/index.html">
+            <img src="/littlethings/images/back_to_the_amiga.png" alt="Back to Amiga Dev Hub Logo" class="header-logo" onerror="this.onerror=null;this.src='https://placehold.co/180x50/003366/FF8800?text=Amiga+Dev+Hub&font=press-start-2p';this.alt='Amiga Dev Hub';">
+        </a>
+        <button class="menu-toggle" id="menu-toggle-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+    <nav class="sidebar" id="header-nav">
+        <ul style="font-family: 'Press Start 2P', cursive; font-size: 0.8rem;">
+            <li><a href="/littlethings/amiga/index.html" id="nav-projects" class="">PROJECTS</a></li>
+            <li><a href="/littlethings/amiga/walkthroughs.html" id="nav-tutorials" class="">TUTORIALS</a></li>
+            <li><a href="/littlethings/amiga/resources.html" id="nav-resources" class="">RESOURCES</a></li>
+            <li><a href="/littlethings/amiga/about.html" id="nav-about" class="">ABOUT</a></li>
+        </ul>
+    </nav>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const menuToggle = document.getElementById('menu-toggle-btn');
+      const sidebar = document.querySelector('#header-nav ul');
+      if (menuToggle && sidebar) {
+          if (window.innerWidth < 768) sidebar.classList.add('hidden');
+          menuToggle.addEventListener('click', () => sidebar.classList.toggle('hidden'));
+          window.addEventListener('resize', () => {
+              if (window.innerWidth >= 768) {
+                  sidebar.classList.remove('hidden');
+              } else {
+                  sidebar.classList.add('hidden');
+              }
+          });
+      }
+  });
+</script>
+
+      
+    
+
+    <main class="content-page">
+      
+<section>
+  <h2>DisDeluxe at a glance</h2>
+  <p>
+  <strong>DisDeluxe 1.0.0 (Build 1)</strong> is a native macOS measured Motorola 68000 reverse-engineering workbench for the Commodore Amiga — combining non-destructive config-driven round-trip disassembly (IRA <code>.cnf</code> / <em>Aira Force</em> style) with bit-exact <code>vasmm68k_mot -no-opt</code> verification, semantic anchors, transitive <code>hwscan</code>, Copper analysis, live vAmiga RPC debugging, and RAM diffing.
+</p>
+<div class="slideshow-container" data-source="../images/slideshow/disdeluxe">
+  <div class="slide">
+    <img
+      src=""
+      alt="Slideshow Image"
+      class="slide-image"
+      id="slideImage"
+    />
+    <div class="slide-description" id="slideDescription"></div>
+  </div>
+<p><a class="slide-prev" id="prevBtn">❮</a>
+<a class="slide-next" id="nextBtn">❯</a></p>
+</div>
+<div class="slide-controls">
+  <button id="playPauseBtn" class="project-button learn-button">
+    <i class="fas fa-pause"></i><span>Pause</span>
+  </button>
+</div>
+<p>Requires <strong>macOS 15 or later</strong> (universal Apple silicon &amp; Intel binary):</p>
+<ul>
+<li><a href="https://github.com/GINNOV/DisDeluxe/releases/download/v1.0.0.1/DisDeluxe-1.0.0_1.dmg">Download DisDeluxe 1.0.0 (Build 1) DMG</a></li>
+<li><a href="https://github.com/GINNOV/DisDeluxe/releases/tag/v1.0.0.1">All releases &amp; Sparkle ZIP</a> · <a href="https://github.com/GINNOV/DisDeluxe/blob/main/CHANGELOG.md">Release history (CHANGELOG)</a> · <a href="https://github.com/GINNOV/DisDeluxe">Source on GitHub</a></li>
+</ul>
+<h2 id="key-capabilities">Key Capabilities</h2>
+<ul>
+<li><strong>Multi-Format Amiga Inputs:</strong> Opens <code>.adf</code> disk images (DD/HD bootblock checksum, OFS/FFS traversal, per-track Shannon entropy, mirrored-track detector, NDOS slicing), AmigaDOS <code>HUNK</code> executables (<code>RELOC32</code>/<code>RELOC32SHORT</code>/<code>SYMBOL</code>), raw load-at-address binaries with embedded signature scanning (<code>FORM</code>, <code>HUNK</code>, <code>$44894489</code>, packers), AREK <code>bpstate</code> snapshots, and uncompressed UAE <code>.uss</code> snapshots.</li>
+<li><strong>Non-Destructive Config &amp; Bit-Exact Round-Trip:</strong> Stores all annotations inside a <code>.disdeluxe</code> JSON bundle with two-way IRA <code>.cnf</code> import/export. Reclassifying ranges between Code, Data, Text, Jump Table, Copper List, Struct, or Embedded Hunk never deletes labels, comments, or banners. One-click <code>vasmm68k_mot -no-opt</code> verification (<code>⌘B</code>) maps any byte mismatch straight to the offending source line.</li>
+<li><strong>Auto-Labeling &amp; Semantic Anchors:</strong> Annotates <code>$DFF000..$DFF1FF</code> (including odd-byte accesses like <code>INTREQR+1</code>), CIA-A/B registers, and Kickstart LVOs with per-block constant address-register tracking (<code>lea $dff000,a5</code>). One-click semantic anchor index jumps straight to <code>VPOSR</code> PAL/NTSC detection, <code>VHPOSR</code> RNG, Paula audio drivers, <code>COPxLC</code> setup, <code>CLXDAT</code> collisions, input polling, Blitter, disk sync words, and OS calls.</li>
+<li><strong>Transitive <code>hwscan</code>, Call Graph &amp; Copper Analyzer:</strong> Propagates hardware boundaries across the call graph (<code>Pure RAM</code> vs Blitter/Copper/Paula/Input/IRQ/Disk/OS), flags and resolves indirect <code>jsr</code>/<code>jmp</code> targets, and disassembles Copper lists with inline RGB12 palette swatches, <code>BPLCON0</code> summary, and bitplane pointers.</li>
+<li><strong>Live vAmiga RPC Bridge &amp; RAM Diff:</strong> Connects to vAmiga RetroShell over TCP JSON-RPC 2.0 (with <code>vAmiga.ini</code> backup/restore), parses CPU registers with clickable <code>PC</code>, exports AREK-compatible <code>bpstate</code> snapshots, and diffs two RAM dumps or snapshots with correlated labels and code xrefs.</li>
+<li><strong>Suite Handoff &amp; 16-Tool MCP Server (<code>--mcp-server</code>):</strong> Exports buildable <code>.s</code> files to <strong>AmigaPlayground</strong>, raw slices + <code>.rip-manifest.json</code> hints to <strong>RipDeluxe</strong>, reveals source disks in <strong>ADFinder</strong>, and exposes 16 JSON-RPC 2.0 MCP tools (<code>inventory_input</code>, <code>disassemble_range</code>, <code>reclassify_region</code>, <code>set_label</code>, <code>set_comment</code>, <code>verify_roundtrip</code>, <code>import_ira_config</code>, <code>export_ira_config</code>, <code>search_anchors</code>, <code>hwscan_summary</code>, <code>xrefs</code>, <code>resolve_indirect</code>, <code>disassemble_copper</code>, <code>vamiga_run_probe</code>, <code>ram_diff</code>, <code>export_handoff</code>) plus the <code>disdeluxe</code> CLI.</li>
+</ul>
+<h2 id="keyboard-shortcuts">Keyboard Shortcuts</h2>
+<ul>
+<li><code>C</code> Code · <code>D</code> Data · <code>T</code> Text · <code>J</code> Jump Table · <code>P</code> Copper List</li>
+<li><code>Space</code> follow reference · <code>Esc</code> navigate back</li>
+<li><code>⌘B</code> verify round-trip · <code>⌘J</code> toggle bottom drawer · <code>⌘S</code> save project</li>
+</ul>
+<h2 id="sparkle-auto-updates">Sparkle Auto-Updates</h2>
+<p>DisDeluxe checks for updates via <strong>DisDeluxe → Check for Updates…</strong> using EdDSA-signed Sparkle 2 appcasts. Because the app is not notarized with Apple, run <code>xattr -rc &quot;/Applications/DisDeluxe.app&quot;</code> or unquarantine via <a href="https://github.com/alienator88/Sentinel">Sentinel</a> after the first install.</p>
+<p><em>DisDeluxe never distributes copyrighted game disks or ROM images.</em></p>
+
+</section>
+
+
+<script src="/littlethings/common/js/slideshow.js"></script>
+
+
+    </main>
+
+    
+      
+        <footer>
+    <p>🍕 <a href="https://about.me/marioesposito" class="link" style="text-decoration: underline;">windrago</a> was here.</p>
+    <div class="footer-buttons">
+        <a href="https://ginnov.github.io/" class="footer-btn"><i class="fas fa-th"></i> Main Projects Page</a>
+        <button id="theme-toggle" class="footer-btn">Toggle Theme</button>
+    </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+          const applyTheme = (theme) => {
+              if (theme === 'dark') {
+                  document.documentElement.classList.add('dark-theme');
+                  document.body.classList.add('dark-theme');
+                  themeToggle.textContent = 'Light Mode';
+              } else {
+                  document.documentElement.classList.remove('dark-theme');
+                  document.body.classList.remove('dark-theme');
+                  themeToggle.textContent = 'Dark Mode';
+              }
+          };
+          
+          const savedTheme = localStorage.getItem('theme') || 
+                             (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          applyTheme(savedTheme);
+          
+          themeToggle.addEventListener('click', () => {
+              const newTheme = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
+              localStorage.setItem('theme', newTheme);
+              applyTheme(newTheme);
+          });
+      }
+  });
+</script>
+
+      
+    
+
+    
+    <script src="/littlethings/common/js/copy-code.js"></script>
+  </body>
+</html>
