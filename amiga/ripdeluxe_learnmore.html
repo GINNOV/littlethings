@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798719002" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798720035" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -89,7 +89,7 @@
 <section>
   <h2>RipDeluxe at a glance</h2>
   <p>
-  <strong>RipDeluxe 1.0.0 (Build 1)</strong> is a native macOS raw Amiga asset ripper — built to pull planar graphics, BOBs with blitter masks, hardware &amp; attached sprites, bitmap fonts, Copper/<code>$0RGB</code> palettes, embedded <code>FORM</code>/<code>HUNK</code> containers, and raw Paula 8-bit signed PCM audio straight out of `.adf` floppies, Kickstart ROMs, and raw binaries.
+  <strong>RipDeluxe 1.1.0 (Build 2)</strong> is a native macOS raw Amiga asset ripper — built to pull planar graphics, BOBs with blitter masks, hardware &amp; attached sprites, bitmap fonts, Copper/<code>$0RGB</code> palettes, embedded <code>FORM</code>/<code>HUNK</code> containers, and raw Paula 8-bit signed PCM audio straight out of `.adf` floppies, Kickstart ROMs, and raw binaries.
 </p>
 <div class="slideshow-container" data-source="../images/slideshow/ripdeluxe">
   <div class="slide">
@@ -111,8 +111,16 @@
 </div>
 <p>Requires <strong>macOS 15 or later</strong> (universal Apple silicon &amp; Intel binary):</p>
 <ul>
-<li><a href="https://github.com/GINNOV/RipDeluxe/releases/download/v1.0.0.1/RipDeluxe-1.0.0_1.dmg">Download RipDeluxe 1.0.0 (Build 1) DMG</a></li>
-<li><a href="https://github.com/GINNOV/RipDeluxe/releases/tag/v1.0.0.1">All releases &amp; Sparkle ZIP</a> · <a href="https://github.com/GINNOV/RipDeluxe/blob/master/CHANGELOG.md">Release history (CHANGELOG)</a> · <a href="https://github.com/GINNOV/RipDeluxe">Source on GitHub</a></li>
+<li><a href="https://github.com/GINNOV/RipDeluxe/releases/download/v1.1.0.2/RipDeluxe-1.1.0_2.dmg">Download RipDeluxe 1.1.0 (Build 2) DMG</a></li>
+<li><a href="https://github.com/GINNOV/RipDeluxe/releases/tag/v1.1.0.2">All releases &amp; Sparkle ZIP</a> · <a href="https://github.com/GINNOV/RipDeluxe/blob/master/CHANGELOG.md">Release history (CHANGELOG)</a> · <a href="https://github.com/GINNOV/RipDeluxe">Source on GitHub</a></li>
+</ul>
+<h2 id="whats-new-in-v110">What&rsquo;s new in v1.1.0</h2>
+<ul>
+<li><strong>Interactive Guides Side Rail (<code>⇧⌘G</code>):</strong> Collapsible trailing rail with track picker, numbered step pills, completion tracking, <strong>Apply Step</strong>, <strong>Bookmark</strong>, and <strong>Previous / Next</strong> navigation.</li>
+<li><strong>Built-In Practice Disk:</strong> One-click synthetic binary (<code>RipDeluxe_Practice.bin</code>) containing a ByteRun1 <code>FORM ILBM</code>, Copper <code>COLOR00..15</code> list, 4 sequential <code>32×32</code> 4-bpl tiles with inline <code>$0RGB</code> palettes, 4 <code>32×16</code> BOB+mask frames, 8 rotating <code>16×16</code> 2-bpl sprites, 16 <code>8×7</code> font glyphs, an embedded <code>HUNK</code>, a Paula SFX, and a looping arpeggio.</li>
+<li><strong>Amegas (1987) Dissection Track (8 steps):</strong> Exact one-click presets for the 880 KB ADF (Stage 1 splash, PAL screen, 12 bg tiles, 41 paddle BOBs, 54 hardware sprites, <code>8×7</code> font, level <code>HUNK</code>, and Karsten Obarski&rsquo;s looping track at period <code>716</code> PAL).</li>
+<li><strong>Field Manual Track (5 steps):</strong> Concise playbook for triaging entropy bands, locking planar alignment, hunting palettes, auditioning raw Paula PCM, and saving <code>.ripdeluxe.json</code> recipes.</li>
+<li><strong>Styled DMG Background Fix:</strong> Switched <code>gendmg.sh</code> to <code>dmgbuild</code> so the <code>BACK TO THE AMIGA</code> background and icon layout bind reliably without Finder AppleEvents.</li>
 </ul>
 <h2 id="key-capabilities">Key Capabilities</h2>
 <ul>
