@@ -374,8 +374,69 @@
       </article>
       <!-- Amiga ROM Explorer END -->
 
+      <!-- RipDeluxe START -->
+      <article class="project-card" id="ripdeluxe">
+        <div class="md-img-container">
+          <img
+            src="{{ "images/tools/ripdeluxe.png" | relURL }}"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x350/0F172A/FF8800?text=RipDeluxe&font=press-start-2p';this.alt='RipDeluxe';"
+            alt="RipDeluxe raw Amiga asset ripper"
+            class="project-image"
+          />
+        </div>
+        <div class="md-text-container">
+          <h3>RipDeluxe</h3>
+          <p>
+            Real Amiga games rarely store assets in neat IFF or MOD files — they
+            live in raw planar Chip RAM, BOBs with blitter masks, hardware
+            sprites, Copper <code>$0RGB</code> palettes, embedded
+            <code>HUNK</code>s, and raw Paula 8-bit signed PCM buffers.
+            RipDeluxe bridges bare-metal Amiga binaries straight into
+            <strong>PixDeluxe</strong> and <strong>AuDeluxe</strong>.
+          </p>
+          <p>
+            Now at <strong>v1.0.0</strong>, RipDeluxe brings an interactive
+            nearest-neighbor planar canvas (6 layouts + multi-frame sprite
+            sheets + inline palettes), a clickable entropy heatmap &amp;
+            container carver (<code>FORM</code>, <code>HUNK</code>, Copper,
+            trackers, packers), a live PAL/NTSC Paula audio scout with
+            <code>.8svx</code>/<code>.wav</code> export, reproducible
+            <code>.ripdeluxe.json</code> recipes, Sparkle 2 auto-updates, and a
+            built-in headless <strong>MCP server</strong> (7 tools with inline
+            PNG previews).
+          </p>
+          <div class="project-button-container">
+            <a
+              href="https://github.com/GINNOV/RipDeluxe/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="download-button project-button icon-only"
+              aria-label="Download"
+            >
+              <i class="fas fa-download"></i>
+            </a>
+            <a
+              href="https://github.com/GINNOV/RipDeluxe"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="source-button project-button icon-only"
+              aria-label="Source code"
+            >
+              <i class="fab fa-github"></i>
+            </a>
+            <a
+              href="{{ "amiga/ripdeluxe_learnmore.html" | relURL }}"
+              class="learn-button project-button"
+            >
+              <i class="fas fa-book"></i>Details
+            </a>
+          </div>
+        </div>
+      </article>
+      <!-- RipDeluxe END -->
+
       <!-- Send2ADF START -->
-      <article class="project-card">
+      <article class="project-card reverse">
         <div class="md-img-container">
           <img
             src="{{ "images/tools/send2adf.png" | relURL }}"
@@ -427,7 +488,7 @@
       <!-- Send2ADF END -->
 
       <!-- AmigaLoginScreen START -->
-      <article class="project-card reverse" id="amiga-login-screen">
+      <article class="project-card" id="amiga-login-screen">
         <div class="md-img-container">
           <img
             src="{{ "images/tools/amiga-login-screen.png" | relURL }}"
