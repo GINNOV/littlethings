@@ -5,7 +5,7 @@ slideshow: true
 ---
 
 <p>
-  <strong>RipDeluxe 1.1.0 (Build 2)</strong> is a native macOS raw Amiga asset ripper — built to pull planar graphics, BOBs with blitter masks, hardware &amp; attached sprites, bitmap fonts, Copper/<code>$0RGB</code> palettes, embedded <code>FORM</code>/<code>HUNK</code> containers, and raw Paula 8-bit signed PCM audio straight out of `.adf` floppies, Kickstart ROMs, and raw binaries.
+  <strong>RipDeluxe 1.1.1 (Build 3)</strong> is a native macOS raw Amiga asset ripper — built to pull planar graphics, BOBs with blitter masks, hardware &amp; attached sprites, bitmap fonts, Copper/<code>$0RGB</code> palettes, embedded <code>FORM</code>/<code>HUNK</code> containers, and raw Paula 8-bit signed PCM audio straight out of `.adf` floppies, Kickstart ROMs, and raw binaries.
 </p>
 
 <div class="slideshow-container" data-source="../images/slideshow/ripdeluxe">
@@ -31,8 +31,16 @@ slideshow: true
 
 Requires **macOS 15 or later** (universal Apple silicon &amp; Intel binary):
 
-- [Download RipDeluxe 1.1.0 (Build 2) DMG](https://github.com/GINNOV/RipDeluxe/releases/download/v1.1.0.2/RipDeluxe-1.1.0_2.dmg)
-- [All releases &amp; Sparkle ZIP](https://github.com/GINNOV/RipDeluxe/releases/tag/v1.1.0.2) · [Release history (CHANGELOG)](https://github.com/GINNOV/RipDeluxe/blob/master/CHANGELOG.md) · [Source on GitHub](https://github.com/GINNOV/RipDeluxe)
+- [Download RipDeluxe 1.1.1 (Build 3) DMG](https://github.com/GINNOV/RipDeluxe/releases/download/v1.1.1.3/RipDeluxe-1.1.1_3.dmg)
+- [All releases &amp; Sparkle ZIP](https://github.com/GINNOV/RipDeluxe/releases/tag/v1.1.1.3) · [Release history (CHANGELOG)](https://github.com/GINNOV/RipDeluxe/blob/master/CHANGELOG.md) · [Source on GitHub](https://github.com/GINNOV/RipDeluxe)
+
+## What's new in v1.1.1
+
+- **Dynamic Visualizer Viewport & Fit Mode (`⌘9`):** Fixed stale `ScrollView` dimensions when switching files/objects, added crisp integer Fit scaling, and reset planar state cleanly on load.
+- **Native Carved `FORM ILBM` Preview (`IFFReader`):** Clicking any detected `IFF Image` row now decodes raw or ByteRun1 ILBM screens (including optional mask planes) directly at their true `BMHD` dimensions and palette.
+- **Automatic Raw Paula Audio Scout:** Detects headerless 8-bit signed PCM audio regions automatically via entropy, DC offset, dynamic range, and autocorrelation — clicking jumps straight into Audio Scout.
+- **Entropy Hover Readout, Legend & Category Filters:** Live Track/offset/classification readout on hover, 5-color legend (`Empty`, `Tables`, `Visual`, `Audio`, `Packed`), `All` / `Visual` / `Audio` / `Palette` / `Data` filter pills, distinct numbered hit names, ADF track prefixes, and tighter Copper detection.
+- **Clearer *Amegas* Guide Context:** Explains the mirrored NTSC (`0x001600`) and PAL (`0x07D400`) disk layout and why headerless tiles/BOBs/sprites/fonts don't appear in `Detected`.
 
 ## What's new in v1.1.0
 
