@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798731961" />
+    <link rel="stylesheet" href="/littlethings/common/style.css?v=1798733505" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -89,7 +89,7 @@
 <section>
   <h2>RipDeluxe at a glance</h2>
   <p>
-  <strong>RipDeluxe 1.1.0 (Build 2)</strong> is a native macOS raw Amiga asset ripper — built to pull planar graphics, BOBs with blitter masks, hardware &amp; attached sprites, bitmap fonts, Copper/<code>$0RGB</code> palettes, embedded <code>FORM</code>/<code>HUNK</code> containers, and raw Paula 8-bit signed PCM audio straight out of `.adf` floppies, Kickstart ROMs, and raw binaries.
+  <strong>RipDeluxe 1.1.1 (Build 3)</strong> is a native macOS raw Amiga asset ripper — built to pull planar graphics, BOBs with blitter masks, hardware &amp; attached sprites, bitmap fonts, Copper/<code>$0RGB</code> palettes, embedded <code>FORM</code>/<code>HUNK</code> containers, and raw Paula 8-bit signed PCM audio straight out of `.adf` floppies, Kickstart ROMs, and raw binaries.
 </p>
 <div class="slideshow-container" data-source="../images/slideshow/ripdeluxe">
   <div class="slide">
@@ -111,8 +111,16 @@
 </div>
 <p>Requires <strong>macOS 15 or later</strong> (universal Apple silicon &amp; Intel binary):</p>
 <ul>
-<li><a href="https://github.com/GINNOV/RipDeluxe/releases/download/v1.1.0.2/RipDeluxe-1.1.0_2.dmg">Download RipDeluxe 1.1.0 (Build 2) DMG</a></li>
-<li><a href="https://github.com/GINNOV/RipDeluxe/releases/tag/v1.1.0.2">All releases &amp; Sparkle ZIP</a> · <a href="https://github.com/GINNOV/RipDeluxe/blob/master/CHANGELOG.md">Release history (CHANGELOG)</a> · <a href="https://github.com/GINNOV/RipDeluxe">Source on GitHub</a></li>
+<li><a href="https://github.com/GINNOV/RipDeluxe/releases/download/v1.1.1.3/RipDeluxe-1.1.1_3.dmg">Download RipDeluxe 1.1.1 (Build 3) DMG</a></li>
+<li><a href="https://github.com/GINNOV/RipDeluxe/releases/tag/v1.1.1.3">All releases &amp; Sparkle ZIP</a> · <a href="https://github.com/GINNOV/RipDeluxe/blob/master/CHANGELOG.md">Release history (CHANGELOG)</a> · <a href="https://github.com/GINNOV/RipDeluxe">Source on GitHub</a></li>
+</ul>
+<h2 id="whats-new-in-v111">What&rsquo;s new in v1.1.1</h2>
+<ul>
+<li><strong>Dynamic Visualizer Viewport &amp; Fit Mode (<code>⌘9</code>):</strong> Fixed stale <code>ScrollView</code> dimensions when switching files/objects, added crisp integer Fit scaling, and reset planar state cleanly on load.</li>
+<li><strong>Native Carved <code>FORM ILBM</code> Preview (<code>IFFReader</code>):</strong> Clicking any detected <code>IFF Image</code> row now decodes raw or ByteRun1 ILBM screens (including optional mask planes) directly at their true <code>BMHD</code> dimensions and palette.</li>
+<li><strong>Automatic Raw Paula Audio Scout:</strong> Detects headerless 8-bit signed PCM audio regions automatically via entropy, DC offset, dynamic range, and autocorrelation — clicking jumps straight into Audio Scout.</li>
+<li><strong>Entropy Hover Readout, Legend &amp; Category Filters:</strong> Live Track/offset/classification readout on hover, 5-color legend (<code>Empty</code>, <code>Tables</code>, <code>Visual</code>, <code>Audio</code>, <code>Packed</code>), <code>All</code> / <code>Visual</code> / <code>Audio</code> / <code>Palette</code> / <code>Data</code> filter pills, distinct numbered hit names, ADF track prefixes, and tighter Copper detection.</li>
+<li><strong>Clearer <em>Amegas</em> Guide Context:</strong> Explains the mirrored NTSC (<code>0x001600</code>) and PAL (<code>0x07D400</code>) disk layout and why headerless tiles/BOBs/sprites/fonts don&rsquo;t appear in <code>Detected</code>.</li>
 </ul>
 <h2 id="whats-new-in-v110">What&rsquo;s new in v1.1.0</h2>
 <ul>
